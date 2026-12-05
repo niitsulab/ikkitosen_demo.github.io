@@ -1,0 +1,10 @@
+/* Header / footer chrome added in E1: save badge states and the notification bell.  No box sizes of the panes change. */
+#saveBadge[data-state="dirty"],#saveBadge[data-state="saving"]{color:var(--muted)}
+#saveBadge[data-state="saved"]::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--success);vertical-align:middle}
+#saveBadge[data-state="saved"][data-kept="false"]::before{background:var(--warning)}
+#saveBadge[data-state="failed"]{color:var(--danger);font-weight:600}
+footer{position:relative;padding-right:70px}
+/* hit-extended: the 20px button sits in the 24px footer; its ::after extends the click area to 28px+ */
+#notifyBell{position:absolute;right:6px;top:2px;height:20px;min-height:0;padding:0 6px;font-size:var(--fs-xs);line-height:1;border-color:transparent;background:transparent}
+#notifyBell[data-active]:not([data-active="0"]){border-color:var(--line);color:var(--fg)}
+#notifyBell::after{content:"";position:absolute;inset:-4px -4px -4px -4px}

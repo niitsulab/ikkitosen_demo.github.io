@@ -1,0 +1,31 @@
+/* Server file browser dialog (v2.0.1). */
+.fs-dialog{ width:min(860px,94vw); max-height:88vh; display:flex; flex-direction:column; }
+.fs-dialog[open]{ display:flex; }
+.fs-dialog h2{ font-size:var(--fs-lg,15px); margin:0 0 4px; }
+.fs-sub{ margin:0 0 8px; color:var(--muted); font-size:var(--fs-sm,12px); }
+.fs-bar{ display:flex; gap:6px; align-items:center; margin-bottom:6px; }
+.fs-bar .fs-path,.fs-bar .fs-filter{ flex:1 1 auto; min-width:0; font-family:var(--mono,monospace); }
+.fs-crumbs{ display:flex; flex-wrap:wrap; align-items:center; gap:2px; margin-bottom:6px; font-size:var(--fs-sm,12px); }
+.fs-crumb{ padding:1px 6px; }
+.fs-crumb.off{ color:var(--muted); }
+.fs-sep{ color:var(--muted); }
+.fs-main{ display:flex; gap:8px; min-height:260px; flex:1 1 auto; overflow:hidden; }
+.fs-side{ width:150px; flex:0 0 150px; overflow:auto; border-right:1px solid var(--line); padding-right:6px; }
+.fs-side h4{ margin:8px 0 2px; font-size:var(--fs-sm,12px); color:var(--muted); }
+.fs-place{ display:block; width:100%; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-bottom:2px; }
+.fs-listwrap{ flex:1 1 auto; display:flex; flex-direction:column; min-width:0; }
+.fs-list{ flex:1 1 auto; overflow:auto; border:1px solid var(--line); max-height:46vh; }
+.fs-row{ display:grid; grid-template-columns:18px 1fr 44px 76px 130px; gap:6px; padding:3px 6px; cursor:default; align-items:center; }
+.fs-row:hover{ background:var(--hover,rgba(127,127,127,.12)); }
+.fs-row.on{ background:var(--accent-soft,rgba(80,140,255,.28)); }
+.fs-row.active{ outline:1px solid var(--focus); outline-offset:-1px; }
+.fs-name{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.fs-dir .fs-name{ font-weight:600; }
+.fs-dim{ color:var(--muted); }
+.fs-flag,.fs-time,.fs-size{ font-size:var(--fs-sm,12px); color:var(--muted); text-align:right; white-space:nowrap; }
+.fs-info{ min-height:1.4em; margin-top:6px; font-size:var(--fs-sm,12px); color:var(--muted); }
+.fs-info.err{ color:var(--danger); }
+.fs-actions{ margin-top:8px; align-items:center; }
+.fs-sel{ font-family:var(--mono,monospace); font-size:var(--fs-sm,12px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:55%; }
+.fs-more{ margin-top:4px; }
+@media (max-width:640px){ .fs-side{ display:none; } .fs-row{ grid-template-columns:18px 1fr 70px; } .fs-flag,.fs-time{ display:none; } }

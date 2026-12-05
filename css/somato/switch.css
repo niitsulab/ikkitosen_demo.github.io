@@ -1,0 +1,6 @@
+/* 1A: the ShowGN <-> SomaTO switch button in Light mode (both directions).  Dark mode keeps the legacy glow colours.  Only --switch-* tokens are used. */
+:root[data-theme="light"] #switchButton:is(.switch-to-soma107,.switch-to-showgun107){
+  color:var(--switch-fg); background:var(--switch-bg); border:1px solid var(--switch-border); box-shadow:none;
+}
+:root[data-theme="light"] #switchButton:is(.switch-to-soma107,.switch-to-showgun107):hover{background:var(--switch-hover)}
+#switchButton:focus-visible{outline:2px solid var(--focus); outline-offset:2px}

@@ -1,0 +1,68 @@
+{
+ "schema_version": "2.0.0",
+ "dataset_id": "adk_multistate",
+ "dataset_version": "pilot3",
+ "synthetic": false,
+ "stage": "pilot (400 designs)",
+ "counts": {
+  "sequences": 401,
+  "designs": 401,
+  "structures_planned": 1203,
+  "structures_online": 1203,
+  "references": 2
+ },
+ "assets": {
+  "sequences": "sequences.tsv.gz",
+  "designs": "designs.tsv.gz",
+  "coordinates": "coordinates.tsv.gz",
+  "scores": "scores.tsv.gz",
+  "structures": "structures.tsv.gz",
+  "references": "references.tsv.gz"
+ },
+ "storage": {
+  "pages": {
+   "base": "./"
+  }
+ },
+ "structure_index": {
+  "path_pattern": "index/{shard}.json.gz",
+  "shard_rule": "first_two_hex_of_sequence_hash"
+ },
+ "units": {
+  "rmsd": "angstrom",
+  "rotation": "degree",
+  "plddt": "0-100"
+ },
+ "checksums": "checksums.sha256",
+ "provenance": "provenance.json",
+ "notice": "Structures are AlphaFold 3 outputs: see structures/TERMS_OF_USE.md",
+ "embeddings": {
+  "path": "embeddings/embeddings.json",
+  "n": 401,
+  "dim": 1280
+ },
+ "reference_structures": {
+  "REF_O": "references/4AKE_A.cif.gz",
+  "REF_C": "references/1AKE_A.cif.gz"
+ },
+ "analysis_provenance": {
+  "precomputed": [
+   "ESM2 embeddings",
+   "UMAP",
+   "t-SNE",
+   "CLANS-style layout",
+   "AF3 structures",
+   "ProteinMPNN NLL scores",
+   "structure metrics table"
+  ],
+  "recomputed_in_browser": [
+   "sequence logo",
+   "consensus difference",
+   "ESM-PCA",
+   "RMSD/superposition",
+   "structure PCA",
+   "statistics",
+   "exports"
+  ]
+ }
+}

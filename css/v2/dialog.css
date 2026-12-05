@@ -1,0 +1,10 @@
+.dlg-msg{margin:0 0 var(--sp-4);line-height:var(--lh);white-space:pre-wrap}
+.dlg-actions{justify-content:flex-end;gap:var(--sp-3)}
+.keys-table{border-collapse:collapse;width:100%;font-size:var(--fs-sm)}
+.keys-table th,.keys-table td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line)}
+.keys-table th{color:var(--muted);font-weight:600}
+.n-history-bar{margin-bottom:var(--sp-3)}
+.n-history-bar select{width:auto}
+.n-history-list{list-style:none;margin:0;padding:0;max-height:50vh;overflow:auto;font-size:var(--fs-sm)}
+.n-history-list li{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.n-h-error b{color:var(--danger)} .n-h-warning b{color:var(--warning)} .n-h-success b{color:var(--success)} .n-h-info b{color:var(--info)}

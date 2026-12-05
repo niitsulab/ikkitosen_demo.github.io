@@ -1,0 +1,34 @@
+/* 1.0.24: faster, quieter workbench presentation and export studio. */
+.workbench.showgun121.inspector-closed124{grid-template-columns:0 minmax(0,1fr)!important}
+.workbench.showgun121.inspector-closed124>.sidebar{width:0;min-width:0;border:0;overflow:hidden;opacity:0;pointer-events:none}
+.open-inspector124{flex:0 0 32px;width:32px;padding:4px 6px;font-size:15px}
+.showgun124 #dataPane121{position:relative}
+.showgun124 .sidebar>#loadProgress114{position:relative;z-index:30;flex:0 0 86px;margin-top:auto;box-shadow:0 -12px 28px rgba(3,8,15,.5);background:color-mix(in srgb,var(--panel) 95%,transparent);backdrop-filter:blur(9px)}
+.analysis-dock121.domains-off124{min-height:38px!important;height:38px!important;max-height:38px!important}
+.analysis-dock121.domains-off124+.anything{display:none}
+.analysis-dock121.domains-off124 .domain-bar121{border-bottom:0}
+.view-ribbons121[hidden]{display:none!important}
+/* Sequence main: compact ID gutter; hover reveals long names by sliding the label. */
+.showgun124 .sequence-workspace .matrix-name110{width:132px!important}
+.showgun124 .sequence-workspace .input-name114{overflow:hidden;position:relative}
+.showgun124 .sequence-workspace .input-name-text114{display:block;min-width:max-content;white-space:nowrap;transform:translateX(0);transition:transform .25s ease}
+.showgun124 .sequence-workspace .input-name114:hover .input-name-text114{animation:name-marquee124 4.8s ease-in-out .25s infinite alternate}
+@keyframes name-marquee124{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(min(0px,calc(118px - 100%)))}}
+.showgun124 .sequence-workspace .ref-pos110 small{display:none!important}
+.showgun124 .sequence-workspace .ref-pos110{background:var(--panel)!important;color:var(--muted)!important}
+.sequence-id-name121{flex-basis:118px!important;position:relative;text-overflow:clip}
+.sequence-id-name121:hover{overflow:visible;z-index:8;background:var(--panel);box-shadow:8px 0 14px var(--panel)}
+.sequence-id-name121:hover{max-width:none;width:max-content}
+/* The progress panel must remain legible while a long catalogue scrolls. */
+.load-progress114 progress{width:100%}
+/* CLANS: nodes carry cluster meaning; edges are secondary and user-selectable. */
+.landscape120 canvas{background:radial-gradient(circle at 50% 45%,#111d2d,#08101a 72%)}
+.logo-view120 #logoSVG120{min-width:100%;display:flex;justify-content:center;align-items:flex-start;padding:6px}
+.logo-view120 #logoSVG120 svg{max-width:none;filter:drop-shadow(0 8px 18px #0004)}
+/* Snapshot Studio */
+.snapshot-grow124{min-width:18px}.snapshot-button124{margin-left:auto;border-color:color-mix(in srgb,var(--accent) 70%,var(--line));color:var(--accent);font-weight:700}
+.snapshot-dialog124{min-width:min(920px,82vw);display:flex;flex-direction:column;gap:12px}.snapshot-head124{display:flex;align-items:center;justify-content:space-between;gap:20px}.snapshot-head124 h2{margin:1px 0 0;font-size:22px}.snapshot-head124 small{letter-spacing:.15em;color:var(--muted)}.snapshot-options124{display:grid;grid-template-columns:1fr 1fr auto auto;gap:9px;align-items:end}.snapshot-options124 label{margin:0}.snapshot-preview124{height:min(52vh,520px);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#080e17;padding:12px;overflow:auto}.snapshot-preview124 #snapPreview124{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted)}.snapshot-preview124 img{display:block;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 34px #0008;background:#fff}.snapshot-head124 button.active{border-color:var(--accent);color:var(--accent);background:var(--active)}
+/* Product switch: intentionally quiet, but never leave the previous UI looking frozen. */
+.module-loading124{position:fixed;z-index:10000;inset:46px 0 24px;display:flex;align-items:center;justify-content:center;background:rgba(4,8,14,.82);backdrop-filter:blur(7px);opacity:0;transition:opacity .12s ease;pointer-events:none}.module-loading124.active{opacity:1}.module-loading-card124{min-width:270px;padding:26px 30px;border:1px solid #34475d;border-radius:14px;background:linear-gradient(155deg,#101925,#07101b);box-shadow:0 24px 70px #0009;text-align:center}.module-loading-card124 b{display:block;font-size:18px;letter-spacing:.05em}.module-loading-card124 small{display:block;margin-top:7px;color:#91a7bb}.module-loading-line124{height:2px;margin-top:18px;overflow:hidden;background:#25384a;border-radius:4px}.module-loading-line124::after{content:"";display:block;width:38%;height:100%;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:loadSweep124 .85s linear infinite}@keyframes loadSweep124{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+body.mode-showgun .module-loading-line124::after{background:linear-gradient(90deg,transparent,#b89bea,transparent)}body.mode-somato .module-loading-line124::after{background:linear-gradient(90deg,transparent,#66dbf2,transparent)}
+@media(max-width:900px){.snapshot-options124{grid-template-columns:1fr 1fr}.snapshot-dialog124{min-width:0;width:78vw}}

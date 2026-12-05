@@ -1,0 +1,12 @@
+/* E5: scatter axis bar (design 03 A-1.2) and the Analysis-view cap note */
+[data-app="showgn"] .axis-bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--sp-3);padding:2px var(--sp-3);font-size:var(--fs-xs);color:var(--muted);border-top:1px solid var(--line)}
+[data-app="showgn"] .axis-bar[hidden]{display:none}
+[data-app="showgn"] .axis-bar label{display:inline-flex;align-items:center;gap:var(--sp-1);margin:0}
+[data-app="showgn"] .axis-bar select{width:auto;min-width:0;min-height:24px;padding-block:1px}
+[data-app="showgn"] .axis-bar input[type=number]{width:62px;min-height:24px;padding-block:1px}
+[data-app="showgn"] .axis-bar button{min-height:28px;padding-block:1px}
+[data-app="showgn"] .plot-tools .axis-count{color:var(--fg);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+[data-app="showgn"] .plot-tools .axis-count[hidden]{display:none}
+[data-app="showgn"] .axis-bar .ab-y[hidden]{display:none}
+[data-app="showgn"] .is-limited143{color:var(--warning)}
+[data-app="showgn"] #analysisExportAll143{margin:var(--sp-1) var(--sp-3)}

@@ -1,0 +1,26 @@
+/* E6 (design 03 5.x): cross-cutting look-and-feel layer.  New rules only; the old ui1xx.css rules are removed in E7.
+   1. Scrollbars follow the theme.  Firefox ignores ::-webkit-scrollbar and paints its default (white in a dark UI) unless scrollbar-color is set.
+      Only colours are set: scrollbar-width is left at "auto" so the 12 px gutter (and therefore every pane position) is unchanged. */
+:root{ --sb-thumb:#3a4f68; --sb-thumb-hover:#587083; --sb-track:#0d1521; }
+:root[data-theme="light"]{ --sb-thumb:#8699aa; --sb-thumb-hover:#5f7387; --sb-track:#e4eaf3; }
+*{ scrollbar-color:var(--sb-thumb) var(--sb-track); }
+::-webkit-scrollbar-track{ background:var(--sb-track); }
+::-webkit-scrollbar-thumb{ background:var(--sb-thumb); }
+::-webkit-scrollbar-thumb:hover{ background:var(--sb-thumb-hover); }
+::-webkit-scrollbar-corner{ background:var(--sb-track); }
+
+/* 2. ask() dialog (replaces window.confirm): message keeps line breaks, actions are right-aligned. */
+.ask-dialog{ width:min(520px,92vw); }
+.ask-dialog h2{ font-size:var(--fs-lg,15px); }
+.ask-dialog .dlg-msg{ white-space:pre-wrap; overflow-wrap:anywhere; margin:0 0 var(--sp-4,12px); max-height:50vh; overflow:auto; }
+.ask-dialog .dlg-actions{ justify-content:flex-end; }
+
+/* 3. header: version lives in About; the Workspace menu and the connection band are fixed overlays (no pane moves). */
+#uiBuild142{ display:none; }
+.ws-menu{ position:fixed; z-index:var(--z-popover,45); min-width:230px; display:grid; padding:4px; background:var(--raised); border:1px solid var(--line); border-radius:var(--radius,6px); box-shadow:0 8px 28px #0006; }
+.ws-menu[hidden]{ display:none; }
+.ws-menu button{ justify-content:flex-start; text-align:left; min-height:var(--hit-min,28px); border:0; background:transparent; }
+.ws-menu button:hover:not(:disabled),.ws-menu button:focus-visible{ background:var(--active); }
+.net-band{ position:fixed; z-index:var(--z-toast,1100); top:58px; left:50%; transform:translateX(-50%); display:flex; gap:10px; align-items:baseline; padding:6px 14px; background:var(--raised); color:var(--fg); border:1px solid var(--danger); border-left-width:4px; border-radius:var(--radius,6px); font-size:12px; }
+.net-band[hidden]{ display:none; }
+.gl-lost-notice{ position:absolute; inset:auto 12px 12px 12px; display:grid; gap:2px; padding:8px 12px; background:var(--raised); border:1px solid var(--warning); border-radius:var(--radius,6px); font-size:12px; z-index:3; }

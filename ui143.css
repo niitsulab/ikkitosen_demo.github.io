@@ -1,0 +1,381 @@
+/* IkkiTosen v1.40: SomaTO workflow, graph controls, and readable themes. */
+body[data-theme="light"] {
+  --seq-bg143:#ffffff;
+  --seq-text143:#1b2938;
+  --seq-border143:#8699aa;
+  --seq-muted143:#465968;
+  --seq-selected-bg143:#126f85;
+  --seq-selected-text143:#ffffff;
+  --hover-bg143:#e5edf3;
+  --focus143:#176f98;
+  --accent:#604099;
+  --muted:#485b73;
+  --line:#afbdcc;
+}
+body[data-theme="dark"] {
+  --seq-bg143:#101924;
+  --seq-text143:#e7eff6;
+  --seq-border143:#587083;
+  --seq-muted143:#b3c6d6;
+  --seq-selected-bg143:#156a84;
+  --seq-selected-text143:#ffffff;
+  --hover-bg143:#233646;
+  --focus143:#7cc8e0;
+}
+
+/* The header contains the product name and subtitle only. OS icons are unaffected. */
+.app-header .brand {gap:0}
+.app-header .brand-icon {display:none}
+
+/* Keep primary emphasis for Compute, with a quieter Add analysis action. */
+:is(.somato142,.somato143,.showgn141) .analysis-add143 {
+  color:var(--fg);
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:none;
+  border-radius:6px;
+  font-weight:500;
+  min-height:30px;
+  padding:6px 10px;
+}
+:is(.somato142,.somato143,.showgn141) .analysis-add143:hover {
+  background:var(--hover-bg143);
+}
+:is(.somato142,.somato143,.showgn141) .analysis-add143:focus-visible,
+:is(.somato142,.somato143,.showgn141) button:focus-visible,
+:is(.somato142,.somato143,.showgn141) input:focus-visible,
+:is(.somato142,.somato143,.showgn141) select:focus-visible {
+  outline:2px solid var(--focus143);
+  outline-offset:2px;
+}
+
+/* Consistent spacing and legible labels inside the left inspector. */
+:is(.somato142,.somato143) .soma-tab-pane136 {
+  min-width:0;
+  overflow-x:hidden;
+}
+:is(.somato142,.somato143) .soma-workflow141 {
+  gap:8px;
+  min-width:0;
+}
+:is(.somato142,.somato143) .soma-workflow141 > .flow-block132 {
+  padding:10px 8px;
+  min-width:0;
+}
+:is(.somato142,.somato143) .soma-workflow141 h4 {
+  font-size:12px;
+  line-height:1.3;
+  letter-spacing:.04em;
+  margin:2px 0 8px;
+  color:var(--fg);
+}
+:is(.somato142,.somato143) .soma-workflow141 label,
+:is(.somato142,.somato143) .soma-tab-pane136 label {
+  font-size:11.5px;
+  line-height:1.35;
+  color:var(--fg);
+  max-width:100%;
+}
+:is(.somato142,.somato143) .soma-workflow141 input:not([type="checkbox"]):not([type="radio"]),
+:is(.somato142,.somato143) .soma-workflow141 select,
+:is(.somato142,.somato143) .soma-tab-pane136 input:not([type="checkbox"]):not([type="radio"]),
+:is(.somato142,.somato143) .soma-tab-pane136 select {
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+  min-height:31px;
+}
+:is(.somato142,.somato143) .soma-workflow141 .field-condition142 {
+  margin:6px 0;
+}
+:is(.somato142,.somato143) .analysis-parameter-note142 {
+  color:var(--muted);
+  line-height:1.4;
+  padding:4px 0 6px;
+}
+:is(.somato142,.somato143) .analysis-title143 input {
+  margin-top:4px;
+}
+:is(.somato142,.somato143) #somaPluginParameters143 {
+  display:grid;
+  gap:7px;
+  min-width:0;
+}
+:is(.somato142,.somato143) #somaPluginParameters143[hidden] {display:none!important}
+:is(.somato142,.somato143) #somaPluginParameters143 label {
+  display:grid;
+  gap:4px;
+  margin:0;
+}
+:is(.somato142,.somato143) #somaPluginParameters143 fieldset {
+  min-width:0;
+  margin:5px 0;
+  padding:8px;
+  border:1px solid var(--line);
+  border-radius:6px;
+}
+:is(.somato142,.somato143) #somaPluginParameters143 legend {color:var(--muted);font-size:11px}
+:is(.somato142,.somato143) #somaPluginParameters143 .soma-plugin-trust143 {display:flex;align-items:center}
+:is(.somato142,.somato143) .analysis-tab-row > button:first-child {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body[data-theme="light"] :is(.somato142,.somato143) button:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+}
+
+/* Light mode sequence letters remain legible even when another residue is selected. */
+.residue-strip110 .residue.sequence-unselected143 {opacity:.22}
+body[data-theme="light"] .residue-strip110 .residue.sequence-unselected143 {opacity:.76}
+:is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue {
+  color:var(--seq-text143);
+  background:var(--seq-bg143);
+  border:1px solid var(--seq-border143);
+  opacity:1;
+}
+:is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue small,
+:is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue b {
+  color:inherit;
+}
+:is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue.sequence-unselected143 {
+  opacity:.58;
+}
+body[data-theme="light"] :is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue.sequence-unselected143 {
+  opacity:.78;
+}
+:is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue.selected {
+  color:var(--seq-selected-text143);
+  background:var(--seq-selected-bg143)!important;
+  border-color:var(--seq-selected-bg143);
+  opacity:1;
+}
+:is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue.is-gap,
+:is(.somato142,.somato143) :is(#systemSequences,.alignment-strip-panel110) .residue[data-gap="true"] {
+  color:var(--seq-muted143);
+  border-style:dashed;
+}
+body[data-theme="light"] :is(.somato142,.somato143) .sequence-title,
+body[data-theme="light"] :is(.somato142,.somato143) .timeline-info,
+body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
+  color:var(--fg);
+}
+
+/* P5: detail views share one tab bar without rebuilding their live nodes. */
+:is(.somato142,.somato143) #somaDetails143 {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  flex:0 0 auto;
+  border-top:1px solid var(--line);
+  background:var(--panel);
+}
+:is(.somato142,.somato143) #somaDetails143 .soma-detail-tabs143 {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 8px;
+  overflow-x:auto;
+  border-bottom:1px solid var(--line);
+}
+:is(.somato142,.somato143) #somaDetails143 [data-detail-tab143] {
+  min-height:28px;
+  flex:0 0 auto;
+}
+:is(.somato142,.somato143) #somaDetails143 [data-detail-tab143][aria-selected="true"] {
+  color:var(--fg);
+  background:var(--active);
+  border-color:var(--accent);
+  font-weight:650;
+}
+:is(.somato142,.somato143) #somaDetails143 [data-detail-panel143] {
+  min-height:0;
+  max-height:170px;
+  overflow:auto;
+}
+:is(.somato142,.somato143) #somaDetails143 [data-detail-panel143][hidden] {
+  display:none;
+}
+:is(.somato142,.somato143) #somaDetails143 .timeline {
+  position:static!important;
+  margin:0!important;
+  border-top:0;
+}
+:is(.somato142,.somato143) #somaDetails143 .alignment-strip-panel110 {
+  height:auto;
+  min-height:0;
+  flex:1 1 auto;
+  overflow:auto;
+}
+/* The 1.40 System-aware rows replace the legacy single alignment strip. */
+.somato143 .alignment-strip-panel110 .align-residues110 {display:none!important}
+:is(.somato142,.somato143) #somaAlignRows143 {
+  display:grid;
+  gap:4px;
+  min-width:0;
+  padding:4px 6px 7px;
+}
+:is(.somato142,.somato143) .soma-align-system143 {
+  min-width:0;
+  border-bottom:1px solid var(--line);
+}
+:is(.somato142,.somato143) .soma-align-system143 .sequence-title {
+  justify-content:space-between;
+}
+:is(.somato142,.somato143) .soma-alignment-strip143 {
+  height:40px;
+  min-height:40px;
+  overflow-x:auto;
+  flex-wrap:nowrap;
+}
+:is(.somato142,.somato143) .soma-alignment-gap143 {
+  display:grid;
+  place-items:center;
+  min-width:22px;
+  height:32px;
+  color:var(--seq-muted143);
+  border:1px dashed var(--seq-border143);
+}
+:is(.somato142,.somato143) #somaSequenceAll138 {
+  display:none!important;
+}
+
+/* P5: the real progress control lives inside the left sidebar dock. */
+:is(.somato142,.somato143) #somaProgressDock143 {
+  display:block;
+  flex:0 0 auto;
+  position:sticky;
+  bottom:0;
+  z-index:8;
+  min-width:0;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+}
+:is(.somato142,.somato143) #somaProgressDock143 #loadProgress114 {
+  display:block;
+  position:static!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:58px;
+  max-height:112px;
+  margin:0!important;
+  padding:7px 9px;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:var(--panel)!important;
+}
+:is(.somato142,.somato143) .sidebar.soma-tabs-off139 #somaProgressDock143 {
+  display:none;
+}
+:is(.somato142,.somato143) .sidebar .soma-tab-pane136:not([hidden]) {
+  padding-bottom:0;
+}
+
+/* P5 display controls and P6 independent file rows. */
+:is(.somato142,.somato143) .soma-visible-toggle143 {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:30px;
+  margin:3px 0;
+  color:var(--fg);
+}
+:is(.somato142,.somato143) .soma-visible-toggle143 button,
+:is(.somato142,.somato143) .soma-visible-toggle143 input[type="checkbox"] {
+  flex:0 0 auto;
+}
+:is(.somato142,.somato143) .soma-visibility143 {
+  display:grid;
+  gap:3px;
+  padding:7px 0;
+}
+:is(.somato142,.somato143) .soma-visibility143 .soma-visible-toggle143 {
+  justify-content:space-between;
+}
+:is(.somato142,.somato143) .soma-system-display143 {
+  min-width:0;
+  border-top:1px solid var(--line);
+  padding:8px 0;
+}
+:is(.somato142,.somato143) .soma-system-display143 details {
+  margin:5px 0;
+}
+:is(.somato142,.somato143) .soma-file-row143 {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  margin:6px 0;
+}
+:is(.somato142,.somato143) .soma-file-row143 label {
+  margin:0;
+  min-width:65px;
+}
+:is(.somato142,.somato143) .soma-file-row143 output {
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:10px;
+}
+:is(.somato142,.somato143) .soma-file-row143 button {
+  min-height:27px;
+  padding:4px 7px;
+}
+:is(.somato142,.somato143) .soma-static143 [data-time143],
+:is(.somato142,.somato143) .soma-static143 [data-field="dt"] {
+  display:none;
+}
+
+/* Plot controls use the same Distribution state for canvas, SVG, and PNG. */
+.graph-actions {position:relative}
+.plot-panel:has(.graph-settings143:not([hidden])),
+.soma-analysis:has(.graph-settings143:not([hidden])) {overflow:visible}
+.graph-actions .graph-settings143 {
+  position:absolute;
+  top:100%;
+  right:4px;
+  z-index:45;
+  width:min(255px,calc(100vw - 24px));
+  max-height:min(440px,65vh);
+  overflow:auto;
+  padding:10px;
+  color:var(--fg);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+  box-shadow:0 9px 28px #0007;
+}
+.graph-actions .graph-settings143[hidden] {display:none}
+.graph-actions .graph-settings143 label {
+  display:grid;
+  gap:4px;
+  margin:0 0 7px;
+  color:var(--fg);
+  font-size:11px;
+}
+.graph-actions .graph-settings143 label.inline {
+  display:flex;
+}
+.graph-actions .graph-settings143 input[type="checkbox"] {
+  width:14px;
+  min-height:14px;
+}
+.graph-actions .graph-settings143 .two {
+  gap:6px;
+}
+.graph-actions .graph-settings143 input,
+.graph-actions .graph-settings143 select {
+  min-height:27px;
+  width:100%;
+  font-size:11px;
+}
+@media(max-width:1000px) {
+  :is(.somato142,.somato143) #somaDetails143 [data-detail-panel143] {max-height:145px}
+  :is(.somato142,.somato143) .soma-file-row143 {grid-template-columns:auto minmax(0,1fr) auto auto}
+  .graph-actions {flex-wrap:wrap}
+}

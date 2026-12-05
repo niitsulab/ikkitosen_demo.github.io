@@ -1,0 +1,19 @@
+/* Data pane (3A): Topology / Trajectory rows are  label | file name | x | Load.  The x removes a selected-but-unregistered file (registered Systems keep their own x). */
+.somato143 .soma-file-row143{display:grid; grid-template-columns:auto minmax(0,1fr) var(--hit-min) auto; align-items:center; gap:var(--sp-1)}
+.somato143 .soma-file-row143 output{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--fs-xs)}
+.somato143 .soma-file-row143 .file-remove{width:var(--hit-min); min-width:var(--hit-min); padding:0; line-height:1}
+.somato143 .soma-file-row143 .file-remove:disabled{opacity:.4}
+/* 2A: Add analysis in compact form: only the registered-analysis list of the tools box stays; the originals remain in the DOM for the dialog */
+.somato143 .extension-tools[data-compact="true"] > :not(#pluginButtons){display:none}
+.somato143 .extension-tools[data-compact="true"]:not(:has(#pluginButtons > *)){display:none}
+.somato143 .analysis-add{width:100%; min-height:var(--hit-min)}
+/* analysis window (stage D result key `window`) shown above the graph */
+.somato143 .analysis-window{flex:0 0 auto; margin:0 0 var(--sp-2); padding:var(--sp-1) var(--sp-3); border:1px solid var(--line); border-radius:var(--radius); background:var(--soft); font-size:var(--fs-sm); color:var(--fg)}
+.somato143 .analysis-window[hidden]{display:none}
+.somato143 .analysis-window{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.somato143 .analysis-window .window-line{color:var(--muted); font-variant-numeric:tabular-nums}
+.somato143 .analysis-window .window-warn{color:var(--warning); font-weight:600}
+.somato143 .analysis-window[data-state="differ"]{border-color:var(--warning)}
+
+.somato143 .analysis-pbc{white-space:normal; overflow:visible; text-overflow:clip}
+.somato143 .analysis-pbc[data-state="warn"]{border-color:var(--warning)}

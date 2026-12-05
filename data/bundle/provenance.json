@@ -1,0 +1,18 @@
+{
+ "generator": "export_showgn.py",
+ "created_from": {
+  "designs": "design/pilot",
+  "scores": "scores/scores_pilot.tsv",
+  "embeddings": "embeddings/pilot (ESM2 650M, PCA/UMAP/t-SNE; CLANS-style layout)",
+  "structures": "metrics/structures_raw.tsv"
+ },
+ "predictor": "AlphaFold 3 2024.11 (MSA-free, custom templates, 10 recycles, 1 sample, seed 101)",
+ "mask": "config/fixed_positions.tsv",
+ "classifier": "config/structure_metrics.json",
+ "versions": {
+  "proteinmpnn": "1.0.1 commit 8907e66 (v_48_020)",
+  "alphafold3": "2024.11, MSA-free, custom templates (4AKE/1AKE), 10 recycles, 1 sample, seed 101",
+  "esm": "facebook/esm2_t33_650M_UR50D",
+  "references": "RCSB 4AKE (Open), 1AKE (Closed)"
+ }
+}

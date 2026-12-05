@@ -1,0 +1,67 @@
+/* IkkiTosen 1.0.38 */
+#sequenceAll138,#sequenceAlignOther138,#alignOtherInFit138,#somaSequenceAll138,#somaSequenceAlign138,#somaAlignOther138{white-space:nowrap}
+#sequenceAll138.active,#sequenceAlignOther138.active,#alignOtherInFit138.active,#somaSequenceAll138.active,#somaSequenceAlign138.active,#somaAlignOther138.active{font-weight:700;outline:1px solid currentColor}
+.showgn138 .structure-tools121 .sequence-compute126,.showgn138 .structure-tools121 .sequence-export126{display:none!important}
+.showgn138 #sequenceMetricsTab121[hidden],.showgn138 [data-suite-tab120="ensemble"][hidden]{display:none!important}
+.showgn138 .sequence-tools121{min-width:0}.showgn138 .structure-tools121{min-width:0}
+.somato138 .workbench{grid-template-columns:minmax(286px,350px) minmax(0,1fr)!important;transition:grid-template-columns .15s ease}
+.somato138 .workbench.soma-left-hidden138{grid-template-columns:0 minmax(0,1fr)!important}
+.somato138 .workbench.soma-left-hidden138>.sidebar{display:none!important}
+.somato138 .sidebar{display:flex!important;flex-direction:column!important;min-height:0;overflow:hidden!important}
+.somato138 .sidebar>.soma-left-tabs136{flex:0 0 auto}
+.somato138 .sidebar>.soma-tab-pane136:not([hidden]){display:block;flex:1 1 auto;min-height:0;overflow:auto}
+.somato138 .soma-progress138{flex:0 0 auto;margin-top:auto;border-top:1px solid var(--line);padding:7px 8px 8px;background:var(--panel);max-height:118px}
+.somato138 .soma-progress138 progress{width:100%;height:5px}
+.somato138 .soma-data138 .two{gap:6px}.somato138 .path-status138{display:grid;gap:2px;margin:7px 0 4px}.somato138 .soma-data138{padding-bottom:10px}
+.somato138 #somaDataSimple137,.somato138 .legacy-load137,.somato138 .legacy-lower137{display:none!important}
+.somato138 .soma-display137 #renderCustom137{display:none!important}.somato138 .soma-display137>.two{grid-template-columns:1fr 1fr}.somato138 .render-heading138{margin-top:9px}
+.somato138 .soma-sequence-title138{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:4}
+.somato138 .soma-export138{margin-top:8px}.somato138 .soma-export138 .row{flex-wrap:wrap}
+.somato138 #toggleSomaLeft138{margin-left:auto}
+/* Keep the old job box functional for callbacks but never let it duplicate the fixed progress panel. */
+.somato138 #jobBox{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(100%)!important;pointer-events:none!important}
+@media(max-width:1050px){.somato138 .workbench{grid-template-columns:260px minmax(0,1fr)!important}.somato138 .workbench.soma-left-hidden138{grid-template-columns:0 minmax(0,1fr)!important}}
+/* When the inspector is collapsed, keep a small restore handle reachable at the
+   left edge of the viewport. This avoids trapping the user with a hidden panel. */
+.somato138 .workbench.soma-left-hidden138 #toggleSomaLeft138{
+  position:fixed!important;left:8px;top:58px;z-index:250!important;margin:0!important;
+  min-width:92px;box-shadow:0 2px 12px rgba(0,0,0,.18)
+}
+
+
+/* hotfix-139 */
+.showgn138 #sequenceRows121 .sequence-id-row121:not(.ribbon-consensus132){opacity:.28}
+.showgn138 #sequenceRows121 .sequence-id-row121.sequence-selected139{opacity:1}
+.somato138 #systemSequences.soma-sequence-vertical139{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:1px;width:100%;overflow:auto}
+.somato138 #systemSequences.soma-sequence-vertical139>.system-sequence{display:block!important;width:100%;flex:0 0 auto}
+.somato138 #systemSequences .sequence-select139{margin-left:4px!important;margin-right:4px!important;min-width:74px}
+.somato138 #systemSequences .system-sequence.sequence-unselected139{opacity:.42}
+.somato138 .workbench.soma-tabs-off139{grid-template-columns:92px minmax(0,1fr)!important}
+.somato138 .sidebar.soma-tabs-off139{overflow:hidden!important}
+.somato138 .sidebar.soma-tabs-off139>.soma-left-tabs136{display:flex!important;flex-direction:column!important;padding:6px 4px;gap:4px}
+.somato138 .sidebar.soma-tabs-off139>.soma-left-tabs136 button{width:100%;font-size:9px;padding-inline:3px}
+.somato138 .sidebar.soma-tabs-off139>.soma-tab-pane136,.somato138 .sidebar.soma-tabs-off139>#somaProgress138{display:none!important}
+.somato138 #toggleSomaLeft138{display:none!important}
+
+
+/* HOTFIX-140 */
+.showgn138 #sequenceRows121 .sequence-id-row121.sequence-picked140{opacity:1!important;filter:none!important}
+.showgn138 #sequenceRows121 .sequence-id-row121.sequence-muted140{opacity:.12!important;filter:saturate(.28) brightness(.72)!important}
+.showgn138 #sequenceRows121 .sequence-id-row121.sequence-picked140 .sequence-id-name121{font-weight:700;box-shadow:inset 3px 0 0 var(--id-color,var(--accent))}
+.somato138 #somaSequenceHeader138{min-height:30px}
+.somato138 #systemSequences.soma-sequence-vertical139{overflow-x:hidden!important;overflow-y:auto!important}
+.somato138 #systemSequences .soma-sequence-shared-scroll140,.somato138 .alignment-strip-panel110 .soma-sequence-shared-scroll140{overflow-x:hidden!important;scrollbar-width:none!important}
+.somato138 #systemSequences .soma-sequence-shared-scroll140::-webkit-scrollbar,.somato138 .alignment-strip-panel110 .soma-sequence-shared-scroll140::-webkit-scrollbar{height:0!important;display:none!important}
+.somato138 .soma-sequence-scroll140{display:block;width:100%;height:15px;overflow-x:auto;overflow-y:hidden;border-top:1px solid var(--line);background:var(--panel);scrollbar-gutter:stable}
+.somato138 .soma-sequence-scroll-spacer140{height:1px;min-width:100%}
+/* Keep the task indicator visible when inspector panes are expanded.
+   The indicator is appended to ctrl.root (a sibling after .workbench),
+   not inside .sidebar. Preserve the compact tab-only state. */
+.somato138 #somaProgress138{display:block!important}
+.somato138 .workbench.soma-tabs-off139 ~ #somaProgress138{display:none!important}
+/* Anchor controls at the bottom of the center flex column, regardless of
+   the number of Sequence/Analysis panels mounted above them. */
+.somato138 .center > .timeline{order:100;flex:0 0 auto;position:relative;z-index:6}
+
+.showgn138 .sequence-v110 .matrix-row110.model-muted110{opacity:.16!important;filter:saturate(.3) brightness(.72)}
+.showgn138 .sequence-v110 .matrix-row110.model-selected110{opacity:1!important}

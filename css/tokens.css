@@ -1,0 +1,31 @@
+/* Design tokens (design 03 4.3).  Loaded BEFORE the legacy style.css on purpose: the legacy :root / body[data-theme] values keep winning
+   for the names they define (--bg, --panel, ...), so stage 1 changes no colour; the names that are new here (--focus, --success, spacing, ...) come from this file. */
+:root{
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif;
+  --fs-xs:11px; --fs-sm:12px; --fs-md:13px; --fs-lg:15px; --lh:1.4;
+  --sp-1:4px; --sp-2:6px; --sp-3:8px; --sp-4:12px; --sp-5:16px;
+  --hit-min:28px; --hit-touch:36px; --radius:6px; --radius-lg:10px;
+  --z-sticky:10; --z-dock:20; --z-popover:45; --z-dialog:60; --z-toast:1100;
+  color-scheme:dark;
+  --bg:#080e17; --panel:#101a28; --raised:#172435; --soft:#0d1521;
+  --fg:#dce5f1; --muted:#8496af; --line:#273649; --ctrl-border:#587083;
+  --accent:#b6a1fa; --active:#30284d; --danger:#ee99b0; --focus:#7cc8e0;
+  --switch-bg:#172435; --switch-fg:#dce5f1; --switch-border:#3a4f68; --switch-hover:#223449;
+  --seq-bg:#101924; --seq-text:#e7eff6; --seq-border:#587083; --seq-muted:#b3c6d6;
+  --seq-sel-bg:#156a84; --seq-sel-text:#ffffff; --seq-unsel-text:#8b97a3; --hover-bg:#233646;
+  --success:#7fd6a0; --warning:#f0c674; --info:#7cc8e0;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f8fc; --panel:#edf1f7; --raised:#e4eaf3; --soft:#ffffff;
+  --fg:#17283d; --muted:#485b73; --line:#afbdcc; --ctrl-border:#74879a;
+  --accent:#604099; --active:#e2d8f5; --danger:#a4243b; --focus:#176f98;
+  --switch-bg:#ffffff; --switch-fg:#1b2938; --switch-border:#8699aa; --switch-hover:#e5edf3;
+  --seq-bg:#ffffff; --seq-text:#1b2938; --seq-border:#74879a; --seq-muted:#465968;
+  --seq-sel-bg:#126f85; --seq-sel-text:#ffffff; --seq-unsel-text:#5a6b7a; --hover-bg:#e5edf3;
+  --success:#1f7a45; --warning:#8a5a00; --info:#176f98;
+}
+[data-app="showgn"]{--accent:#b8a0e8; --active:#2a2341}
+[data-app="somato"]{--accent:#65d7f2; --active:#123744}
+:root[data-theme="light"] [data-app="showgn"]{--accent:#604099; --active:#e2d8f5}
+:root[data-theme="light"] [data-app="somato"]{--accent:#0b6f87; --active:#d6eaf0}

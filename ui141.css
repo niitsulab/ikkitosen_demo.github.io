@@ -1,0 +1,63 @@
+/* IkkiTosen 1.0.39-r1 / 2026-10-20: shared UI fixes */
+.showgn141 .analysis-workflow141{display:flex;flex-direction:column;gap:6px}
+.showgn141 .analysis-workflow141 > .flow-block132{padding:8px 7px;border-bottom:1px solid var(--line)}
+.showgn141 .analysis-condition-help141{display:block;margin:0 0 9px;color:var(--muted);line-height:1.5}
+.showgn141 .analysis-choice141{border:1px solid var(--line);border-radius:7px;padding:8px;margin:8px 0;display:grid;gap:4px}
+.showgn141 .analysis-choice141 small{line-height:1.5;color:var(--muted)}
+.showgn141 .add-analysis141{margin-top:9px}
+/* Preserve original plugin bindings but do not duplicate the legacy button rows. */
+.showgn141 .extension-tools > .row{display:none}
+/* MainWindow analysis explorer. All data come from ctrl.values(), never inferred. */
+.showgn141 .analysis-view141{display:none;flex:1 1 auto;min-height:100px;overflow:auto;padding:13px 16px;background:var(--bg)}
+.showgn141.analysis-view141-on .analysis-view141{display:flex;flex-direction:column;gap:12px}
+.showgn141.analysis-view141-on .center > .viewport{display:none!important}
+.showgn141.analysis-view141-on .center > .sequence-workspace{display:none!important}
+.showgn141.analysis-view141-on .center > #viewRibbons121{display:none!important}
+.showgn141.analysis-view141-on .center > .analysis-divider121{display:none!important}
+.showgn141.analysis-view141-on #analysisDock121{height:34px!important;min-height:34px!important;flex:0 0 34px!important;overflow:hidden}
+.showgn141.analysis-view141-on #analysisDock121 .analysis-columns121{display:none!important}
+.showgn141.analysis-view141-on.analysis-bottom141-open #analysisDock121{height:250px!important;min-height:180px!important;flex:0 0 250px!important}
+.showgn141.analysis-view141-on.analysis-bottom141-open #analysisDock121 .analysis-columns121{display:flex!important}
+.showgn141 .analysis-view-head141{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.showgn141 .analysis-view-head141 h2{font-size:19px;margin:0 0 3px;font-weight:550}
+.showgn141 .analysis-view-head141 small{color:var(--muted)}
+.showgn141 .analysis-view-head141 label{font-size:10px}
+.showgn141 .analysis-view-controls141{display:flex;gap:12px;flex-wrap:wrap}
+.showgn141 .analysis-view-controls141 label{display:grid;gap:4px;flex:1 1 170px;min-width:135px;font-size:10px;color:var(--muted)}
+.showgn141 .analysis-view-controls141 select{width:100%;max-width:none}
+.showgn141 .analysis-view-plot141{flex:0 0 220px;height:220px;min-height:150px;border:1px solid var(--line);border-radius:7px;position:relative;background:var(--panel)}
+.showgn141 #analysisCanvas141{width:100%;height:100%}
+.showgn141 .analysis-view-count141{font-size:10px;color:var(--muted)}
+.showgn141 .analysis-view-table141{flex:1;min-height:90px;overflow:auto;border:1px solid var(--line);border-radius:7px}
+.showgn141 .analysis-view-table141 table{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}
+.showgn141 .analysis-view-table141 th{position:sticky;top:0;background:var(--panel);z-index:1;font-size:10px;font-weight:650;white-space:nowrap}
+.showgn141 .analysis-view-table141 td,.showgn141 .analysis-view-table141 th{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left}
+.showgn141 .analysis-view-table141 td:first-child{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.showgn141 .analysis-view-table141 tr{cursor:pointer}
+.showgn141 .analysis-view-table141 tr:hover{background:var(--soft)}
+.showgn141 .analysis-view-table141 tr.active{background:var(--active)}
+/* SomaTO: keep one canonical sequence display and independently toggle strips. */
+.somato141 .soma-visibility141{display:grid;gap:8px;margin-bottom:8px}
+.somato141 .soma-visible-toggle141{display:flex;align-items:center;gap:8px;font-size:11px}
+.somato141.soma-sequence-hidden141 #somaSequenceHeader138,
+.somato141.soma-sequence-hidden141 #systemSequences,
+.somato141.soma-sequence-hidden141 .soma-sequence-scroll140{display:none!important}
+.somato141.soma-align-hidden141 .alignment-strip-panel110{display:none!important}
+.somato141 .center{display:flex;flex-direction:column;min-height:0}
+.somato141 .center > .timeline-fixed141{order:999;position:sticky;bottom:0;z-index:12;flex:0 0 auto;margin-top:auto;border-top:2px solid var(--line);background:var(--panel)}
+.somato141 #somaProgress138{position:sticky;bottom:0;z-index:14;max-height:100px;margin-top:auto;background:var(--panel)}
+.somato141 .workbench.soma-tabs-off139 ~ #somaProgress138{display:none!important}
+@media(max-width:950px){.showgn141 .analysis-view141{padding:8px}.somato141 .timeline-fixed141 .row{flex-wrap:wrap}}
+/* Explicit flex ordering for the new central analysis view. */
+.showgn141 .center > .analysis-view141{order:2}
+/* Existing 1.0.39 progress is intentionally positioned at bottom-left.
+   Override only visibility, not the established compact overlay geometry. */
+.somato141 #somaProgress138{position:absolute!important;bottom:8px!important;left:10px!important}
+/* Shared four-section analysis format on SomaTO inspector. */
+.somato141 .soma-workflow141{display:flex;flex-direction:column;gap:5px}
+.somato141 .soma-workflow141 > .flow-block132{padding:8px 7px;border-bottom:1px solid var(--line)}
+.somato141 .soma-workflow141 h4{margin:4px 0 9px;font-weight:650}
+.somato141 .soma-workflow141 .extension-tools > .row{display:none}
+.somato141 .soma-analysis-nav141{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 7px}
+.somato141 .soma-analysis-nav141 button.active{background:var(--active);color:var(--accent);border-color:var(--accent)}
+.somato141 .soma-analysis-scope141{font-size:10px;color:var(--muted);line-height:1.55}

@@ -1,0 +1,31 @@
+/* Lower SubWindow (tabs Sequence view / Align residues / Analysis), splitter, graph size bar, Display ON/OFF buttons.
+   Replaces the fixed 170px pane height of ui143.css (the old rule stays until E7; these selectors have equal specificity and load later). */
+.somato143 .center > #somaDetails143{flex:0 0 var(--soma-detail-height,260px); min-height:0; display:flex; flex-direction:column; background:var(--panel); border-top:0}
+.somato143 #somaDetails143[hidden]{display:none}
+.somato143 #somaDetails143 [data-detail-panel143]{flex:1 1 auto; min-height:0; max-height:none; overflow:auto}
+.somato143 #somaDetails143 .soma-detail-tabs143 [role="tab"]{min-height:var(--hit-min)}
+.somato143 #somaDetails143 [data-detail-panel="analysis"]{display:block}
+.somato143 #somaDetails143 [data-detail-panel="analysis"][hidden]{display:none}
+.somato143 #analysisEmpty{padding:var(--sp-5); margin:0; color:var(--muted); text-align:center}
+.somato143 .soma-analysis:not([hidden]) ~ #analysisEmpty{display:none}
+.somato143 #somaDetails143 .soma-analysis{border:0; background:transparent; width:var(--graph-w,100%); min-width:0; padding:var(--sp-2) var(--sp-3)}
+.somato143 #somaDetails143 .soma-analysis .plot-holder{flex:0 0 auto; height:var(--graph-h,220px); min-height:160px}
+.somato143 .graph-size-bar{display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-3); padding:var(--sp-1) 0 var(--sp-2); font-size:var(--fs-sm); color:var(--muted)}
+.somato143 .graph-size-bar label{display:flex; align-items:center; gap:var(--sp-1); margin:0}
+.somato143 .graph-size-bar input[type=number]{width:72px; min-height:var(--hit-min)}
+.somato143 .graph-size-bar button{min-height:var(--hit-min)}
+/* splitter between the 3D view and the SubWindow */
+.somato143 .center > .soma-detail-splitter{flex:0 0 7px; height:7px; background:var(--line); cursor:ns-resize; touch-action:none; position:relative}
+.somato143 .center > .soma-detail-splitter::before{content:""; position:absolute; inset:-6px 0}
+.somato143 .center > .soma-detail-splitter:hover,.somato143 .center > .soma-detail-splitter:focus-visible,.somato143 .center > .soma-detail-splitter.dragging{background:var(--accent)}
+.somato143 .center > .soma-detail-splitter[hidden]{display:none}
+body.is-dragging-splitter{user-select:none; cursor:ns-resize}
+/* Display: the three detail ON/OFF buttons are plain members of the Protein ON grid (.component-toggles137) and take its look unchanged: no rule here */
+/* Sequence tab: the strips scroll inside the pane, the shared horizontal scrollbar stays visible below them (the old 220px cap of ui138.css is gone) */
+.somato143 #somaDetails143 [data-detail-panel="sequence"]{display:flex; flex-direction:column; overflow:hidden}
+.somato143 #somaDetails143 [data-detail-panel="sequence"] > #systemSequences{flex:1 1 auto; min-height:0}
+.somato143 #somaDetails143 [data-detail-panel="sequence"] > .soma-sequence-title138{flex:0 0 auto}
+/* the rows above the graph keep their height when the pane is short (the .plot-panel is overflow:hidden, which lets flex items shrink to nothing) */
+.somato143 #somaDetails143 .soma-analysis > :not(.plot-holder):not(.radius-holder110){flex:0 0 auto}
+/* the legacy height of .plot-panel (185px, overflow hidden) cut the graph off below the variable chips once the panel lives in the Analysis tab: let it take its content height, the tab scrolls */
+.somato143 #somaDetails143 .soma-analysis{height:auto; max-height:none; overflow:visible}

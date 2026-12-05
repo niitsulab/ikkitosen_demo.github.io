@@ -1,0 +1,54 @@
+/* IkkiTosen 1.0.39-r5 — final UI patch. Keep original data/event bindings. */
+.showgn142 .sequence-tools121.analysis-workflow142,
+.showgn142 .structure-tools121.analysis-workflow142 {display:flex;flex-direction:column;gap:6px;min-width:0;padding:6px;}
+.showgn142 .analysis-workflow142 > .flow-section142{box-sizing:border-box;width:100%;min-width:0;padding:9px 8px;border-bottom:1px solid var(--line);}
+.showgn142 .analysis-workflow142 h3{margin:5px 0 8px;line-height:1.25;font-size:13px;}
+.showgn142 .analysis-workflow142 label{max-width:100%;}
+.showgn142 .analysis-workflow142 select,
+.showgn142 .analysis-workflow142 input:not([type="checkbox"]):not([type="radio"]){max-width:100%;box-sizing:border-box;}
+.showgn142 #displaySequence132 .section,.showgn142 .display-sequence132 .flow-block132{padding:5px 8px!important;}
+.showgn142 #displaySequence132 .toolbar113{gap:4px!important;}
+.showgn142 #displaySequence132 .toolbar113 label{margin:0!important;gap:2px!important;}
+.showgn142 #displaySequence132 .toolbar113 select{min-height:28px!important;height:28px!important;}
+.showgn142 #displaySequence132 .seq-zoom-row{margin:4px 0!important;}
+.showgn142 #displaySequence132 label{margin:3px 0!important;}
+.showgn142 .analysis-parameter-note142{display:block;color:var(--muted);font-size:10px;line-height:1.45;padding:3px 0 8px;}
+.showgn142 .field-condition142[hidden],.somato142 .field-condition142[hidden]{display:none!important;}
+.showgn142 .condition-hidden142{display:none!important;}
+.showgn142 .structure-tools121 .structure-inputs132{display:grid;gap:5px;}
+.showgn142 .structure-tools121 .structure-inputs132 .two{gap:6px;}
+.showgn142 .structure-tools121 .structure-inputs132 .field-condition142{min-width:0;}
+/* Analysis view owns the central area; the original 3-D gallery is still available
+   via Structure compare / overlay. Collapse lower analyses unless explicitly open. */
+.showgn142.analysis-view141-on #analysisDock121:not(.forced-open142){height:34px!important;min-height:34px!important;flex:0 0 34px!important;}
+.showgn142.analysis-view141-on.analysis-bottom141-open #analysisDock121{height:250px!important;min-height:180px!important;flex:0 0 250px!important;}
+.showgn142.analysis-view141-on #analysisDock121 .domain-bar121{min-height:30px;}
+.showgn142.analysis-view141-on .analysis-view141{min-height:0;flex:1 1 auto;}
+/* SomaTO: remove legacy focused Sequence tab/panel but keep System sequence rows. */
+.somato142 #sequencePanel,.somato142 #somaSequenceResize{display:none!important;}
+.somato142.soma-sequence-hidden141 #somaSequenceHeader138,
+.somato142.soma-sequence-hidden141 #systemSequences,
+.somato142.soma-sequence-hidden141 #somaSequenceScroll140{display:none!important;}
+.somato142.soma-align-hidden141 .alignment-strip-panel110{display:none!important;}
+.somato142{position:relative;min-height:0;}
+.somato142 .center{display:flex!important;flex-direction:column!important;min-height:0;}
+.somato142 .center > .timeline-fixed142{order:999!important;flex:0 0 auto!important;margin-top:auto!important;position:sticky!important;bottom:0!important;z-index:15!important;background:var(--panel)!important;border-top:1px solid var(--line);}
+/* Always use the real progress control (not deleted #somaProgress138). */
+.somato142 > #loadProgress114.soma-progress-fixed142{display:block!important;position:absolute!important;left:8px!important;bottom:8px!important;width:min(330px,calc(100% - 20px));height:auto!important;min-height:62px;max-height:112px;z-index:50;background:var(--panel)!important;border:1px solid var(--line);border-radius:7px;box-shadow:0 3px 20px #0007;padding:8px 9px;box-sizing:border-box;}
+.somato142 .sidebar .soma-tab-pane136:not([hidden]){padding-bottom:92px;}
+.somato142:has(.sidebar.soma-tabs-off139) > #loadProgress114.soma-progress-fixed142{display:none!important;}
+.somato142 .soma-workflow141 > .flow-block132{padding:8px 7px;}
+.somato142 .soma-workflow141 .field-condition142{margin:5px 0;}
+.somato142 .analysis-parameter-note142{display:block;color:var(--muted);padding:6px 0 9px;line-height:1.45;font-size:10px;}
+.somato142 .soma-frame-picker142{display:flex;flex-wrap:wrap;align-items:end;gap:8px;padding:6px 9px;border-bottom:1px solid var(--line);}
+.somato142 .soma-frame-picker142[hidden]{display:none!important;}
+.somato142 .soma-frame-picker142 label{display:grid;gap:3px;flex:1 1 160px;font-size:10px;margin:0;}
+.somato142 .soma-frame-picker142 select{width:100%;max-width:none;font-size:10px;min-height:28px;}
+.somato142 .soma-frame-picker142 button{font-size:10px;white-space:normal;min-height:28px;}
+.somato142 .soma-frame-picker142 small{flex:1 1 100%;font-size:10px;color:var(--muted);}
+@media(max-width:1000px){.somato142 > #loadProgress114.soma-progress-fixed142{width:255px;}.somato142 .soma-frame-picker142{gap:4px;}}
+
+.somato142 .soma-sequence-note142{padding:7px 8px;font-size:11px;line-height:1.45;color:var(--muted);}
+.somato142 .soma-sequence-note142[hidden]{display:none!important;}
+
+#uiBuild142{font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;border:1px solid var(--line);border-radius:5px;padding:3px 5px;}

@@ -1,0 +1,24 @@
+/* E6 (design 03 5.8): click targets >= 28 px WITHOUT moving anything.  Small buttons keep their drawn size; an invisible ::before extends the hit area
+   (design 03 5.8 "data-hit-extended" technique).  Selects (no pseudo-elements) get min-height.  Dense data grids (sequence letters, heat-map cells,
+   range sliders) are exempt by design: their hit area is the grid cell.  Also: forced-colors (Windows High Contrast) and coarse pointers. */
+:root{ --hit-min:28px; }
+@media (pointer:coarse){ :root{ --hit-min:36px; } }
+:root:root:root:root :is(.sequence-analysis-tabs121,.domain-bar121,.inspector-tabs121,.sequence-title,.overlay-row114,.sequence-id-row121,.tl-main) > button,
+:root:root:root:root :is(#notifyBell,#chooseSequenceTargets121,#timelineCollapse),
+:root:root:root:root .mol-label,:root:root:root:root summary{ position:relative; }
+/* hit-extended */
+:root:root:root:root :is(.sequence-analysis-tabs121,.domain-bar121,.inspector-tabs121,.sequence-title,.overlay-row114,.sequence-id-row121,.tl-main) > button::before,
+:root:root:root:root :is(#notifyBell,#chooseSequenceTargets121,#timelineCollapse)::before,
+:root:root:root:root .mol-label::before{ content:""; position:absolute; inset:-6px; }
+/* hit-extended */
+:root:root:root:root summary::before{ content:""; position:absolute; inset:-8px 0; }
+:root:root:root:root :is(#sequenceX121,#sequenceY121,#heatMode110,#sequenceSortDir110,#sequenceSortVar110,#sortScope113,#alignTarget121,#sequenceTargetsMode121){ min-height:var(--hit-min); height:var(--hit-min); }
+@media (forced-colors:active){
+  :root{ --focus:Highlight; }
+  button,select,input,textarea{ border:1px solid ButtonText; }
+  button:disabled{ color:GrayText; border-color:GrayText; opacity:1; }
+  .matrix-cell110,.residue,.aa-letter121{ forced-color-adjust:none; }         /* data colours carry meaning; letters keep the AA-checked pairing */
+  :focus-visible{ outline:2px solid Highlight; outline-offset:2px; }
+  .toast,.ask-dialog,dialog{ border:2px solid CanvasText; }
+  progress{ forced-color-adjust:auto; }
+}

@@ -1,0 +1,19 @@
+/* E6 (design 03 5.8): nothing below 11px, a readable font stack.  The old ui1xx.css / style.css rules (8-10px) stay until E7; this file wins by specificity
+   (":root:root:root:root" = 0,4,0, no !important).  Selectors are the ones the E6 inventory found on screen (tests/ui/units/08_e6_a11y.mjs lists any left).
+   Only font-size is touched: heights/widths of the panes are not, so no pane moves. */
+:root{ --font-e6:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP","Noto Sans",Roboto,sans-serif; }
+:root:root:root:root body,
+:root:root:root:root button,:root:root:root:root input,:root:root:root:root select,:root:root:root:root textarea{ font-family:var(--font-e6); }
+:root:root:root:root :is(.toolbar,.main-views121,.sequence-title,.sequence-analysis-tabs121,.soma-left-tabs136,.esm-methods140,.two,.row,.domain-bar121,.overlay-row114,.sequence-id-row121,.sequence-toolbar110) > button,
+:root:root:root:root :is(#addSequence126,#chooseSequenceTargets121,#consensusDiffTab138,#esmCheck140,#esmCompute140,#esmExport140,#esmInstall140,#esmSelectedFasta140,#exportSnapshot124,#openInspector124,#sequenceMode,#somaDraw,#somaReset),
+:root:root:root:root :is(.overlay-name114,.sequence-display-toggle139,.sequence-select139,.sequence-id-name121,.mol-label,.matrix-cell110.ref-pos110,.matrix-name110),
+:root:root:root:root :is(.sequence-display-toggle139,.sequence-select139).active,
+:root:root:root:root :is(.sequence-title,.sequence-toolbar110,.analysis-view-controls141,.metric-axes121,.analysis-view-head141) label,
+:root:root:root:root :is(h4,.render-heading138),
+:root:root:root:root :is(.sequence-title,.residue,.align-row126,.ruler-row127,.ruler-values127,.heat-ticks110,.domain-bar121,.overlay-row114,.seq-zoom-row,.matrix-name110,.input-name114,.row.spread) :is(b,strong,small,span,output),
+:root:root:root:root :is(#loadPhase114,#loadPercent114,#loadDetail114,#analysisCount141,#brandSubtitle,#resourceStatus,#statusText,#saveBadge,#uiBuild142,#viewNote,#esmStatus140,#esmRemoteNote143,#linkedCount121,#sequenceCount110,#sequencePage121),
+:root:root:root:root :is(small,td,th,output.sort-score114,p.external-tool-status,.analysis-parameter-note142,.view-note,.align-name126,.align-source110,.pin-name113,.input-name-text114,.pill){ font-size:11px; }
+/* the brand sub-title is letter-spaced capitals: keep it compact */
+:root:root:root:root #brandSubtitle{ letter-spacing:.12em; }
+/* residue letters in the SomaTO strip carry a tiny index under the letter */
+:root:root:root:root .residue small{ font-size:11px; }

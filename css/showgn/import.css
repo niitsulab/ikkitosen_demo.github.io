@@ -1,0 +1,50 @@
+/* E5: import dialog + import report (design 03 6.2 / 6.3).  The dialog element is shared: everything is scoped to .import-dlg143 / #importReport. */
+.import-dlg143{display:grid;gap:var(--sp-4);min-width:min(720px,90vw);max-width:820px}
+.import-dlg143.busy{cursor:progress}
+.import-dlg143 .import-head143 small{color:var(--muted);letter-spacing:.06em}
+.import-dlg143 .ih-src{margin:var(--sp-1) 0 0;color:var(--muted)}
+.import-dlg143 .det-box143{border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-3);margin:0}
+.import-dlg143 .det-box143 legend{padding:0 var(--sp-2);color:var(--muted);font-size:var(--fs-sm)}
+.import-dlg143 .det-list143{display:grid;gap:var(--sp-2)}
+.import-dlg143 .det-row143{display:grid;grid-template-columns:auto minmax(120px,1.2fr) 90px 40px minmax(110px,1fr) auto;gap:var(--sp-3);align-items:center;margin:0;padding:var(--sp-2);border-radius:var(--radius);border:1px solid transparent}
+.import-dlg143 .det-row143.adopted{border-color:var(--line);background:var(--soft)}
+.import-dlg143 .det-bar{display:block;height:8px;border:1px solid var(--ctrl-border);border-radius:4px;overflow:hidden}
+.import-dlg143 .det-bar i{display:block;height:100%;background:var(--accent)}
+.import-dlg143 .det-conf{font-variant-numeric:tabular-nums}
+.import-dlg143 .det-form{color:var(--muted);font-size:var(--fs-sm)}
+.import-dlg143 .det-verified{padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:var(--fs-xs)}
+.import-dlg143 .det-verified.v-real{color:var(--success);border-color:var(--success)}
+.import-dlg143 .det-verified.v-public-spec,.import-dlg143 .det-verified.v-unverified{color:var(--warning);border-color:var(--warning)}
+.import-dlg143 .det-evidence{grid-column:2 / -1;font-size:var(--fs-sm);color:var(--muted)}
+.import-dlg143 .det-evidence ul{margin:var(--sp-1) 0 0;padding-left:var(--sp-5)}
+.import-dlg143 .det-none{margin:0;color:var(--muted)}
+.import-dlg143 .import-warn143{display:grid;gap:var(--sp-2)}
+.import-dlg143 .notice143{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--radius);border:1px solid var(--line);color:var(--muted);font-size:var(--fs-sm);line-height:var(--lh)}
+.import-dlg143 .notice143.is-warn{border-color:var(--warning);color:var(--fg)}
+.import-dlg143 .notice143.is-warn::before{content:"Check: ";font-weight:700;color:var(--warning)}
+.import-dlg143 .notice143.is-error,.import-dlg143 .ia-info.is-error{border-color:var(--danger);color:var(--danger)}
+.import-dlg143 .ia-adapter{display:flex;gap:var(--sp-3);align-items:center}
+.import-dlg143 .ia-adapter select{flex:1;min-width:0}
+.import-dlg143 .ia-info{margin:0;color:var(--muted);font-size:var(--fs-sm)}
+.import-dlg143 .import-grid143{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.import-dlg143 .import-grid143 label{display:grid;gap:var(--sp-1);min-width:0;margin:0}
+.import-dlg143 .import-grid143 :is(input:not([type=checkbox]),select){width:100%;max-width:100%;box-sizing:border-box}
+.import-dlg143 .state-gen143{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.import-dlg143 .af3-only[hidden]{display:none}
+.import-dlg143 .ia-forms{gap:var(--sp-5)}
+.import-dlg143 .ia-forms label[hidden]{display:none}
+.import-dlg143 .ia-inventory pre{max-height:180px;overflow:auto;font-size:var(--fs-xs)}
+.import-dlg143 .import-actions143{margin-top:var(--sp-2)}
+.import-dlg143 .opt143{margin-left:var(--sp-1);font-size:var(--fs-xs);color:var(--muted)}
+/* result report (inside the Data pane, under Load options) */
+[data-app="showgn"] #importReport.import-report143{margin:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--radius);background:var(--soft)}
+[data-app="showgn"] .import-report143 summary{font-weight:600;overflow-wrap:anywhere}
+[data-app="showgn"] .import-report143 .ir-facts{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-1) var(--sp-3);margin:var(--sp-3) 0;font-size:var(--fs-sm)}
+[data-app="showgn"] .import-report143 .ir-facts dt{color:var(--muted)}
+[data-app="showgn"] .import-report143 .ir-facts dd{margin:0;overflow-wrap:anywhere}
+[data-app="showgn"] .import-report143 .ir-warn{color:var(--warning)}
+[data-app="showgn"] .import-report143 .ir-reasons{margin:var(--sp-2) 0;padding-left:var(--sp-5);font-size:var(--fs-sm)}
+[data-app="showgn"] .import-report143 .ir-reasons li{margin-bottom:var(--sp-2)}
+[data-app="showgn"] .import-report143 .ir-n{font-variant-numeric:tabular-nums}
+[data-app="showgn"] .import-report143 details ul{font-size:var(--fs-xs);color:var(--muted);overflow-wrap:anywhere}
+[data-app="showgn"] .import-report143 .ir-actions{flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}

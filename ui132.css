@@ -1,0 +1,45 @@
+/* Content-first inspector, bounded scroll surfaces, no overlapping floating panels. */
+.release132 .center,.release132 .sequence-region,.release132 .sequence-v110{min-width:0!important;max-width:100%;box-sizing:border-box}
+.release132 .center{overflow:hidden}.release132 .matrix-screen114{max-width:100%;overflow:hidden}
+.display-domains132{display:flex;position:sticky;top:0;z-index:5;background:var(--panel);padding:8px;gap:7px;border-bottom:1px solid var(--line)}
+.display-domains132 button{flex:1}.release132 [hidden]{display:none!important}
+.display-sequence132,.display-structure132{min-width:0;overflow-x:hidden}
+.flow-block132{padding:12px;border-bottom:1px solid var(--line);min-width:0}
+.flow-block132>h3{font-size:12px;letter-spacing:.02em;margin:0 0 12px;color:var(--text)}
+.flow-block132 .section{padding:10px 0}.flow-block132>.row{flex-wrap:wrap}
+.flow-block132 select,.flow-block132 input:not([type=checkbox]):not([type=range]){max-width:100%;min-width:0;box-sizing:border-box}
+.flow-block132 .suite-options120,.flow-block132 .suite-controls120,.flow-block132 .suite-selection120{display:flex;flex-direction:column;align-items:stretch;padding:8px 0;gap:9px;border:0}
+.flow-block132 .suite-options120>label,.flow-block132 .suite-controls120>label,.flow-block132 .suite-selection120>label{display:flex;flex-direction:column;gap:4px}
+.flow-block132 label select,.scope-fields132 select{width:100%;max-width:100%}
+.template-fold132{padding-top:9px}.template-fold132 summary,.scientific-tools126 summary{font-size:11px;cursor:pointer;color:var(--muted)}
+.display-sequence132 .toolbar113{display:flex;flex-direction:column;align-items:stretch;background:none;padding:0;border:0;gap:5px}
+.display-sequence132 .toolbar113>label{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:3px}
+.display-sequence132 .toolbar113 select{width:100%;max-width:100%}.display-sequence132 .toolbar113 small{white-space:normal}
+.palette-swatch132{height:8px;border-radius:3px;margin:6px 0}
+.display-actions132{display:flex!important;flex-wrap:wrap;gap:7px!important;padding:12px!important;border-bottom:1px solid var(--line);background:var(--panel)!important}
+.display-actions132 #focusInput{flex:1 0 100%!important;width:100%;box-sizing:border-box}
+.release132 .sidechain126{display:flex;flex-direction:column;gap:8px}.toggle-status132{font-size:10px;color:var(--muted)}
+.release132.ribbons-off132 #viewRibbons121{display:none!important}
+.release132 #sequenceRows121{overflow-y:auto;overflow-x:hidden;max-height:136px;min-height:0;scrollbar-gutter:stable;position:relative;overscroll-behavior:contain}
+.release132 .ribbon-row126{height:34px;min-height:34px;box-sizing:border-box;flex-shrink:0}
+.release132 .ribbon-consensus132{position:sticky;top:0;z-index:4;background:var(--panel)}
+.release132 .ribbon-spacer132{width:1px;pointer-events:none;flex-shrink:0}
+.release132 #viewRibbons121{flex:0 0 auto;min-height:0;max-height:min(320px,40%);overflow:hidden}
+.release132 #sequencePrev121,.release132 #sequenceNext121,.release132 .legacy-side132{display:none!important}
+.release132 .ribbon-row126 .aa-letter121.mutation126{background:color-mix(in srgb,var(--sequence-id-color) 22%,var(--panel));color:var(--text)}
+.release132 .flow-block132 .extension-tools>h3{display:none!important}
+.release132 .group-targets132{margin-bottom:10px}.release132 .saved-group-row121{gap:5px}
+.release132 .sequence-inputs132 .suite-options120>#suiteExport120{margin:6px 0}
+.release132 .sequence-inputs132 .sequence-advanced126{margin:10px 0}
+/* Snapshot controls must fit the dialog, not an independent fixed-width child. */
+dialog.snapshot-modal132{width:min(1120px,94vw);max-width:94vw;max-height:94vh;overflow:auto}
+.snapshot-modal132 .snapshot-dialog124{min-width:0;width:100%;max-width:100%}
+.snapshot-modal132 .snapshot-head124{gap:12px;flex-wrap:wrap}
+.snapshot-modal132 .snapshot-options124{grid-template-columns:minmax(120px,1fr) minmax(110px,1fr) auto;min-width:0}
+.snapshot-modal132 #snapSize124{grid-column:1 / -1;min-height:13px}
+.snapshot-modal132 .snapshot-preview124{width:100%;min-width:0;overflow:hidden;background:var(--bg)}
+.snapshot-modal132 #snapPreview124{min-width:0;width:100%;overflow:hidden}
+.snapshot-modal132 .snapshot-dialog124>.row{flex-wrap:wrap}
+.snapshot-modal132 #snapNote127{flex:1 1 300px;white-space:normal}
+.snapshot-modal132 .snapshot-preview124 img{background:repeating-conic-gradient(#d6dce5 0% 25%,#f7f9fc 0% 50%) 50% / 14px 14px;max-width:100%;max-height:100%}
+@media(max-width:800px){.snapshot-modal132 .snapshot-options124{grid-template-columns:1fr 1fr}.snapshot-modal132 .snapshot-dialog124{width:100%}}

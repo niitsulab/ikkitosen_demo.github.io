@@ -1,0 +1,17 @@
+/* IkkiTosen 1.0.37 */
+/* Launcher: ENTER labels are around 28%/73% X and ~80% Y in the supplied artwork. */
+.original-entry121{top:70%!important;height:18%!important;width:30%!important;border-radius:24px!important;cursor:pointer!important;z-index:4}
+.original-entry121.showgun{left:12.5%!important}.original-entry121.somato{right:12.5%!important}
+.original-entry121:hover,.original-entry121:focus-visible{background:radial-gradient(ellipse at 50% 58%,rgba(255,255,255,.13),rgba(255,255,255,.025) 52%,transparent 72%)!important;outline:1px solid rgba(100,118,150,.25)!important;outline-offset:-9px!important}
+#sequenceAll137,#sequenceAlignOther137,#alignOtherInFit137{white-space:nowrap}
+#sequenceAll137.active,#sequenceAlignOther137.active,#alignOtherInFit137.active{font-weight:700;outline:1px solid currentColor}
+.showgn137 .sequence-tools121[data-analysis-domain137="sequence"] .structure-analysis-only107{display:none!important}
+.showgn137 .structure-tools121[data-analysis-domain137="structure"] .sequence-compute126,.showgn137 .structure-tools121[data-analysis-domain137="structure"] .sequence-export126{display:none!important}
+.somato137 .workbench{grid-template-columns:minmax(286px,350px) minmax(0,1fr)!important}.somato137 .compute-sidebar{display:none!important}
+.somato137 .sidebar{overflow:hidden}.somato137 .soma-tab-pane136{padding:0 5px 10px;overflow:auto;min-height:0}.somato137 .soma-left-tabs136{grid-template-columns:repeat(3,1fr);gap:5px;padding:6px 5px}
+.soma-data-simple137 .two{gap:6px}.soma-data-simple137 .path-status137{display:grid;gap:2px;margin:7px 0}.soma-data-simple137 details{margin-top:7px}.soma-data-simple137 details:not([open]) #advancedPaths137{display:none}.legacy-load137,.legacy-lower137{display:none!important}
+.somato137 #systemCards{min-height:130px;max-height:none;overflow:visible!important}.somato137 .system-card{padding:8px;margin:6px 0}.somato137 .system-card .two{gap:5px}
+.soma-display137 .component-toggles137{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.soma-display137 .component-toggles137 button.active{font-weight:700;outline:1px solid currentColor}.soma-display137 h4{margin:10px 0 5px}.render-layers137{display:grid;gap:4px;margin-top:7px}.layer-row137{display:flex;align-items:center;gap:7px;padding:5px 6px;border:1px solid var(--line,#2a3442);border-radius:6px}.layer-row137 .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.display-advanced137{margin-top:9px}.display-advanced137>.section{padding-left:0;padding-right:0;border-left:0;border-right:0}.legacy-layers137{display:none!important}
+.soma-sequence-controls137{position:sticky;left:0;z-index:3;background:var(--panel,#101720)}.soma-sequence-controls137 button.active{font-weight:700;outline:1px solid currentColor}
+.soma-system-legend137{display:flex;flex-wrap:wrap;gap:7px 13px;padding:5px 10px 2px;font-size:11px}.legend-system137{display:inline-flex;align-items:center;gap:5px}.legend-system137 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media(max-width:1050px){.somato137 .workbench{grid-template-columns:260px minmax(0,1fr)!important}.original-entry121{width:34%!important}.original-entry121.showgun{left:9%!important}.original-entry121.somato{right:9%!important}}

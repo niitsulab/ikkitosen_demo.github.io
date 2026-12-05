@@ -1,0 +1,38 @@
+/* E5: ShowGN left pane (Data / Display).  Scope = [data-app="showgn"] + tokens, no !important (design 03 4.3).  Old rules stay until E7. */
+/* 4A: Display > Sequence vertical gaps.  The old .toolbar113 label carries flex:1 1 105px; in the column layout of #displaySequence132 that basis is a HEIGHT. */
+[data-app="showgn"] #displaySequence132 .toolbar113{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2);height:auto;min-height:0;padding:0}
+[data-app="showgn"] #displaySequence132 .toolbar113>label{flex:0 0 auto;display:grid;gap:var(--sp-1);margin:0;padding:0;height:auto;min-height:0}
+[data-app="showgn"] #displaySequence132 .toolbar113 select{width:100%;max-width:100%;height:auto;min-height:28px}
+[data-app="showgn"] #displaySequence132 .toolbar113 #sequenceCount110{flex:0 0 auto}
+[data-app="showgn"] #displaySequence132 .flow-block132{padding-block:var(--sp-3)}
+[data-app="showgn"] #displaySequence132 .flow-block132>h3{margin-bottom:var(--sp-3)}
+/* 5A: State / Generation in one row, equal widths, "(optional)" */
+[data-app="showgn"] .load-options121 .import-grid143{gap:var(--sp-3);align-items:start}
+[data-app="showgn"] .load-options121 .import-grid143>label,[data-app="showgn"] .state-gen143>label{min-width:0}
+[data-app="showgn"] .load-options121 .import-grid143 :is(input:not([type=checkbox]),select){width:100%;max-width:100%;box-sizing:border-box}
+[data-app="showgn"] .load-options121 .state-gen143{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+[data-app="showgn"] .opt143{margin-left:var(--sp-1);font-size:var(--fs-xs);font-weight:400;color:var(--muted);white-space:nowrap}
+/* picked row + Send to SomaTO */
+[data-app="showgn"] .picked-row143{flex-wrap:wrap;gap:var(--sp-2)}
+[data-app="showgn"] #sendToSomato{margin-left:auto}
+[data-app="showgn"] #sendToSomato:disabled{opacity:.55}
+/* Clear: three explicit buttons */
+[data-app="showgn"] .clear-row143{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+[data-app="showgn"] .clear-row143 #clearAll143{grid-column:1 / -1;margin-top:var(--sp-2)}
+/* Columns popover (inside the Structures section) */
+[data-app="showgn"] .has-columns143{position:relative}
+[data-app="showgn"] .columns-pop143{position:static;margin-top:var(--sp-3);padding:var(--sp-3);background:var(--raised);color:var(--fg);border:1px solid var(--ctrl-border);border-radius:var(--radius)}
+[data-app="showgn"] .columns-pop143[hidden]{display:none}
+[data-app="showgn"] .columns-pop143 h4,[data-app="showgn"] .columns-pop143 h5{margin:var(--sp-3) 0 var(--sp-2);font-size:var(--fs-sm);color:var(--muted)}
+[data-app="showgn"] .columns-pop143 .cp-head{display:flex;justify-content:space-between;align-items:center}
+[data-app="showgn"] .columns-pop143 .cp-row{display:grid;grid-template-columns:1fr auto;gap:var(--sp-2);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
+[data-app="showgn"] .columns-pop143 .cp-row .cp-name{font-weight:600;overflow-wrap:anywhere}
+[data-app="showgn"] .columns-pop143 .cp-row>:not(.cp-name):not(.origin-badge143){grid-column:auto}
+[data-app="showgn"] .columns-pop143 .cp-group{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+[data-app="showgn"] .columns-pop143 .cp-add{text-align:left}
+[data-app="showgn"] .origin-badge143{justify-self:end;padding:1px 6px;border:1px solid var(--line);border-radius:999px;font-size:var(--fs-xs);color:var(--muted)}
+[data-app="showgn"] .columns-pop143 .cp-empty{color:var(--muted);font-size:var(--fs-sm);margin:var(--sp-2) 0}
+/* metric chips on the second line of each list row */
+[data-app="showgn"] .metric-chips143{display:flex;gap:3px;flex-wrap:nowrap;overflow:hidden;margin-top:1px}
+[data-app="showgn"] .cell-metric143{padding:0 5px;border-radius:3px;font-size:var(--fs-xs);line-height:15px;white-space:nowrap;background:var(--soft);border:1px solid var(--line);color:var(--fg);font-variant-numeric:tabular-nums}
+[data-app="showgn"] .cell-metric143.colored{border-color:transparent}

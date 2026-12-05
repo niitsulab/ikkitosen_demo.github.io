@@ -1,0 +1,24 @@
+/* Send to ShowGN (3Add) block in the Analysis tab */
+.somato143 .feedback-block{border:1px solid var(--line); border-radius:var(--radius); padding:var(--sp-2) var(--sp-3); background:var(--soft)}
+.somato143 .feedback-block > summary{cursor:pointer; font-weight:650; min-height:var(--hit-min); display:flex; align-items:center}
+.somato143 .feedback-block .fb-note{color:var(--muted); font-size:var(--fs-xs); margin:var(--sp-1) 0 var(--sp-2)}
+.somato143 .feedback-block .fb-row{display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:var(--sp-2); margin:var(--sp-1) 0}
+.somato143 .feedback-block .fb-label{color:var(--muted); font-size:var(--fs-sm)}
+.somato143 .feedback-block .fb-aggs{display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-3)}
+.somato143 .feedback-block .fb-agg{display:flex; align-items:center; gap:var(--sp-1); margin:0; font-size:var(--fs-sm)}
+.somato143 .feedback-block .fb-two{display:flex; gap:var(--sp-2)}
+.somato143 .feedback-block .fb-two input{min-width:0; width:50%}
+.somato143 .feedback-block .fb-target input{width:100%}
+.somato143 .feedback-block .fb-resolved,.somato143 .feedback-block .fb-analysis{font-size:var(--fs-xs); color:var(--muted); overflow-wrap:anywhere}
+.somato143 .feedback-block .fb-link{display:flex; gap:var(--sp-2); align-items:flex-start; font-size:var(--fs-sm); margin:var(--sp-2) 0}
+.somato143 .feedback-block .fb-link[hidden]{display:none}
+.somato143 .feedback-block .fb-actions{display:flex; gap:var(--sp-2); margin-top:var(--sp-2)}
+.somato143 .feedback-block .fb-actions button,.somato143 .feedback-block .fb-suggest{min-height:var(--hit-min)}
+.somato143 .feedback-block .fb-warn,[data-app] .fb-confirm .fb-warn,.fb-confirm .fb-warn{color:var(--warning); font-size:var(--fs-sm)}
+.somato143 .feedback-block .fb-run{font-size:var(--fs-xs); color:var(--muted); margin:var(--sp-2) 0}
+.somato143 .feedback-block .fb-table{width:100%; border-collapse:collapse; font-size:var(--fs-xs)}
+.somato143 .feedback-block .fb-table th,.somato143 .feedback-block .fb-table td{text-align:left; padding:2px var(--sp-2); border-bottom:1px solid var(--line)}
+.fb-confirm dl{display:grid; grid-template-columns:110px minmax(0,1fr); gap:var(--sp-1) var(--sp-3); margin:0 0 var(--sp-3)}
+.fb-confirm dt{color:var(--muted)}
+.fb-confirm dd{margin:0; overflow-wrap:anywhere}
+.fb-confirm .fb-rows{margin:0 0 var(--sp-3); padding-left:var(--sp-4); font-variant-numeric:tabular-nums}

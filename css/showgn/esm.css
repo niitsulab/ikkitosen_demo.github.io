@@ -1,0 +1,27 @@
+/* E5: ESM Sequence Space result area states + allow_remote_code (design 03 A-1.5) */
+[data-app="showgn"] .esm-state143{position:absolute;inset:0 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);padding:var(--sp-5);text-align:center;background:var(--bg);color:var(--fg);z-index:1}
+[data-app="showgn"] .esm-state143[hidden]{display:none}
+[data-app="showgn"] .esm-state143 .st-title{font-size:var(--fs-lg)}
+[data-app="showgn"] .esm-state143 .st-text{margin:0;max-width:52ch;color:var(--muted);line-height:var(--lh);overflow-wrap:anywhere}
+[data-app="showgn"] .esm-state143[data-state="error"] .st-title{color:var(--danger)}
+[data-app="showgn"] .esm-state143[data-state="loading"] .st-title::after{content:"";display:inline-block;width:10px;height:10px;margin-left:var(--sp-2);border:2px solid var(--muted);border-top-color:var(--accent);border-radius:50%;animation:esm143spin 1s linear infinite}
+@keyframes esm143spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){[data-app="showgn"] .esm-state143[data-state="loading"] .st-title::after{animation:none}}
+[data-app="showgn"] .esm-remote143{display:grid;gap:var(--sp-1);margin:var(--sp-2) 0}
+[data-app="showgn"] .esm-remote143 small{color:var(--muted);line-height:var(--lh)}
+[data-app="showgn"] .esm-remote143.needed small{color:var(--warning)}
+/* Add analysis: ESM parameters live inside the Add analysis block (they replace the former "ESM Sequence Space" block) */
+[data-app="showgn"] .esm-options143{display:grid;gap:var(--sp-2);margin-top:var(--sp-2)}
+[data-app="showgn"] .esm-options143[hidden]{display:none}
+[data-app="showgn"] .esm-state143 .st-install143[hidden]{display:none}
+[data-app="showgn"] .esm-options143>label,[data-app="showgn"] .esm-options143 details>label{display:grid;gap:var(--sp-1);min-width:0}
+[data-app="showgn"] .esm-options143 label.inline{display:flex;align-items:flex-start;gap:var(--sp-2)}
+[data-app="showgn"] .esm-options143 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-2)}
+[data-app="showgn"] .esm-options143 .two>label{display:grid;gap:var(--sp-1);min-width:0}
+[data-app="showgn"] .esm-options143 select,[data-app="showgn"] .esm-options143 input:not([type=checkbox]){width:100%;min-width:0}
+[data-app="showgn"] .esm-options143 .esm-remote143 label.inline{display:flex}
+[data-app="showgn"] .esm-options143 input[type=checkbox]{width:auto;min-width:0;flex:none;margin:2px 0 0}
+[data-app="showgn"] .esm-options143 label.inline{width:auto}
+[data-app="showgn"] .esm-options143 select,[data-app="showgn"] .esm-options143 input:not([type=checkbox]){box-sizing:border-box}
+/* Sequence-pane controls that were pushed below the fold by the old ESM block are now visible: keep them at the 11px floor */
+:root:root:root:root:root[data-app] :is(.add-analysis141,#computeSequence126,#suiteExport120,#seqRefresh,.suite-options120 label,.scientific-tools126 div),:root:root:root:root:root [data-app="showgn"] :is(.add-analysis141,#computeSequence126,#suiteExport120,#seqRefresh,.suite-options120 label,.scientific-tools126 div){font-size:11px}

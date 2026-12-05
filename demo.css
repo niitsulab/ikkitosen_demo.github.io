@@ -1,0 +1,5 @@
+/* Web demo overrides — layered on top of the unmodified v2 CSS. */
+#quitButton115, #logButton115, #prevStateButton115, #uiBuild142, #saveBadge, .header-life115 { display: none !important; }
+.web-demo-badge { display: inline-flex; align-items: center; gap: .4em; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; letter-spacing: .08em; opacity: .85; }
+.web-demo-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fb950; }
+.web-demo-note { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 50; padding: 6px 14px; border-radius: 8px; font-size: 12px; background: rgba(20,24,32,.92); color: #e6edf3; border: 1px solid #30363d; max-width: 92vw; }

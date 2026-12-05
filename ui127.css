@@ -1,0 +1,37 @@
+/* 1.0.27 small, theme-aware controls; no decorative animation. */
+.layers127 .layer-row127{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--line)}
+.layers127 .layer-row127 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px;white-space:nowrap}
+.layers127 input[type=color]{height:32px;min-height:32px;width:100%;padding:2px}
+.layers127 small,.reference-options127 small{line-height:1.5;color:var(--muted);display:block;margin-top:8px}
+.reference-options127{padding:10px 12px;border-block:1px solid var(--line)}
+.templates127{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.templates127 input{min-width:0;width:100%}.templates127 button{white-space:nowrap}
+.release127 .sequence-id-letters121,.release127 .align-residues110{scrollbar-width:none!important}
+.release127 .sequence-id-letters121::-webkit-scrollbar,.release127 .align-residues110::-webkit-scrollbar{display:none}
+.ruler-row127,.ribbon-scroll127{display:flex;min-width:0;margin:0 9px;padding-left:3px;gap:0}
+.ruler-row127>span,.ribbon-scroll127>span{flex:0 0 var(--ribbon-name127,132px);width:var(--ribbon-name127,132px);font-size:9px;color:var(--muted);padding-left:7px;box-sizing:border-box;opacity:.7}
+.ruler-clip127{min-width:0;flex:1;overflow:hidden;height:20px}.ruler-values127{position:relative;height:20px}
+.ruler-values127 span{position:absolute;text-align:center;line-height:20px;font:9px/20px ui-monospace,monospace;color:var(--muted);opacity:.65}
+.ribbon-scroll127>div{flex:1;min-width:0;height:17px;overflow-x:scroll;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--muted) var(--panel)}
+.ribbon-scroll127>div>div{height:1px}
+.distribution-toolbar127{display:flex;align-items:center;gap:12px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto;min-height:45px;font-size:10px;flex-wrap:wrap}
+.distribution-toolbar127[hidden]{display:none!important}.distribution-toolbar127 label{display:flex;align-items:center;gap:5px;margin:0;font-size:10px}
+.distribution-toolbar127 [data-axes]{display:flex;gap:10px}.distribution-toolbar127 select{max-width:165px;font-size:10px;min-height:27px;height:27px}
+.distribution-toolbar127 [data-info]{font-size:10px;color:var(--muted);flex:1}
+.distribution-canvas127{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none}
+.distribution-canvas127[hidden]{display:none}.blast-results127{min-height:100px;padding:10px;overflow:auto;background:var(--panel);color:var(--text)}
+.blast-results127 [data-hits]{max-height:200px;overflow:auto}.blast-hit127{display:block;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;margin:3px 0}
+.blast-results127 pre{white-space:pre;overflow:auto;font:11px/1.6 ui-monospace,monospace;color:var(--text);background:var(--bg);padding:10px}
+.console-dialog127{width:min(900px,94vw);max-height:90vh;box-sizing:border-box;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:22px;color:var(--text);background:var(--panel)}
+.console-dialog127 header{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line)}
+.console-dialog127 h2{margin:5px 0 12px}.console-dialog127 small,.console-dialog127 p{color:var(--muted);font-size:11px;line-height:1.65}
+.console-dialog127 form{display:flex;gap:10px;margin:12px 0}.console-dialog127 form input{flex:1;min-width:0;font-family:ui-monospace,monospace}
+.console-dialog127 pre{font:11px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);padding:12px;max-height:200px;overflow:auto;color:var(--text)}
+.console-dialog127 details{border-top:1px solid var(--line);padding-top:12px}.console-dialog127 details summary{cursor:pointer;color:var(--accent)}
+.console-dialog127 textarea,.console-dialog127 input:not([type=checkbox]),.console-dialog127 select{width:100%;box-sizing:border-box}
+.console-dialog127 input[type=checkbox]{width:auto}.console-dialog127 details button{margin:7px 0}
+#logoSVG120{overflow:auto;max-height:100%;width:100%}#logoSVG120>svg{max-width:none;display:block}
+.snapshot-preview124 img{display:block;max-width:100%;max-height:430px;margin:auto}#snapSize124{font-size:10px;color:var(--muted)}
+#snapCancel127{border-color:var(--line)}
+.templates127>.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.templates127>.row input{grid-column:1/-1}
+.layers127 select,.layers127 input[data-expr]{width:100%;max-width:100%;box-sizing:border-box}

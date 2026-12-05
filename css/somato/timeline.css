@@ -1,0 +1,32 @@
+/* Timeline small Window (R3-a): the last flex child of SomaTO's .center, below the SubWindow.  Scoped by the SomaTO root class and the theme tokens. */
+.somato143 .center > .soma-timeline-window{
+  flex:0 0 auto; container-type:inline-size; order:100;
+  background:var(--panel); border-top:1px solid var(--line);
+  padding:var(--sp-1) var(--sp-3); font-size:var(--fs-sm);
+}
+.somato143 .soma-timeline-window .tl-row{display:flex; align-items:center; gap:var(--sp-2); min-height:var(--hit-min); flex-wrap:nowrap; min-width:0}
+.somato143 .soma-timeline-window button{min-height:var(--hit-min)}
+.somato143 .soma-timeline-window .tl-play{min-width:64px}
+.somato143 .soma-timeline-window .tl-slider{flex:1 1 160px; min-width:80px; margin:0; width:auto}
+.somato143 .soma-timeline-window .tl-time{display:flex; align-items:center; gap:var(--sp-1); margin:0; white-space:nowrap}
+.somato143 .soma-timeline-window .tl-time[hidden]{display:none}
+.somato143 .soma-timeline-window .tl-time input{width:96px; min-height:var(--hit-min)}
+.somato143 .soma-timeline-window .tl-frame{min-width:104px; text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); white-space:nowrap}
+.somato143 .soma-timeline-window .tl-frame.is-busy{opacity:.55}
+.somato143 .soma-timeline-window .tl-frame.is-lead{color:var(--fg)}
+.somato143 .soma-timeline-window .tl-sub{padding-bottom:var(--sp-1)}
+.somato143 .soma-timeline-window .tl-extra{display:flex; align-items:center; gap:var(--sp-1); margin:0; white-space:nowrap}
+.somato143 .soma-timeline-window .tl-extra input[type=number]{width:64px; min-height:var(--hit-min)}
+.somato143 .soma-timeline-window .tl-extra select{min-height:var(--hit-min)}
+.somato143 .soma-timeline-window .tl-stride-info,.somato143 .soma-timeline-window .tl-note{color:var(--muted); font-size:var(--fs-xs)}
+.somato143 .soma-timeline-window .timeline-info{margin-left:auto; color:var(--muted); font-size:var(--fs-xs); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:0 1 auto}
+.somato143 .soma-timeline-window[data-collapsed="true"] .tl-sub{display:none}
+.somato143 .soma-timeline-window[data-static="true"] .tl-row{opacity:.62}
+.somato143 .soma-timeline-window[data-static="true"] .tl-collapse{opacity:1}
+@container (max-width:640px){
+  .somato143 .soma-timeline-window .tl-extra,.somato143 .soma-timeline-window .tl-note{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .somato143 .soma-timeline-window *{transition:none} }
+.somato143 .soma-timeline-window select{width:auto; max-width:190px}
+.somato143 .soma-timeline-window #timeMode{width:156px}
+.somato143 .soma-timeline-window #timeSpeed{width:84px}

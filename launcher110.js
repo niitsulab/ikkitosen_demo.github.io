@@ -1,0 +1,53 @@
+/* Layered, frame-independent launcher. No MP4, no loop splice, no digit rain. */
+const LETTERS='ACDEFGHIKLMNPQRSTVWY';
+const W=1536,H=864;
+function rng(seed){return()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}}
+function rgba(r,g,b,a){return `rgba(${r},${g},${b},${a})`}
+export function mountLauncher(host,imageURL,onEnter){
+ host.innerHTML=`<section class="launcher110" aria-label="IkkiTosen"><div class="scene110">
+ <canvas class="rain110" aria-hidden="true"></canvas><canvas class="effects110" aria-hidden="true"></canvas>
+ <svg class="actors110" viewBox="0 0 1536 864" aria-hidden="true"><defs>
+ <filter id="soft110"><feGaussianBlur stdDeviation="7"/></filter>
+ <mask id="samurai110"><polygon fill="white" filter="url(#soft110)" points="361,98 425,60 511,116 500,161 473,201 498,222 537,245 600,284 635,336 660,386 708,475 746,550 704,619 610,576 559,515 493,474 423,425 358,400 328,349 289,310 275,272 302,245 295,216 324,194 332,141"/></mask>
+ <mask id="horse110"><polygon fill="white" filter="url(#soft110)" points="917,241 949,162 1030,130 1052,102 1111,111 1170,87 1212,93 1257,114 1297,103 1348,130 1388,111 1371,159 1375,206 1413,235 1392,261 1364,248 1322,206 1282,228 1266,274 1244,301 1246,330 1204,344 1156,330 1083,299 1037,320 1001,365 939,410 856,440 879,390 951,328 997,281"/></mask>
+ <mask id="frontLeg110"><polygon fill="white" filter="url(#soft110)" points="1227,290 1266,280 1280,302 1312,317 1341,331 1347,366 1326,363 1311,342 1264,331 1242,342 1222,326"/></mask>
+ <mask id="frontLeg2110"><polygon fill="white" filter="url(#soft110)" points="1180,298 1211,306 1225,320 1255,325 1282,340 1283,369 1268,374 1251,348 1221,342 1202,334 1180,335"/></mask>
+ </defs><g class="samurai-layer110"><image href="${imageURL}" width="1536" height="864" mask="url(#samurai110)"/></g><g class="horse-layer110"><image href="${imageURL}" width="1536" height="864" mask="url(#horse110)"/><image class="horse-leg110 one" href="${imageURL}" width="1536" height="864" mask="url(#frontLeg110)"/><image class="horse-leg110 two" href="${imageURL}" width="1536" height="864" mask="url(#frontLeg2110)"/></g></svg>
+ <img class="landscape110" src="${imageURL}" alt="" aria-hidden="true">
+ <div class="scene-spine110"></div><div class="launcher-title110"><h1>IKKITOSEN</h1><p>MOLECULAR WORKBENCH</p></div>
+ <div class="product-title110 show">Show<span>GUN</span></div><div class="product-title110 soma">Soma<span>TO</span></div>
+ <button id="enterShowGUN" class="enter110 show" aria-label="Enter ShowGN"><span>ENTER</span><i></i></button>
+ <button id="enterSomaTO" class="enter110 soma" aria-label="Enter SomaTO"><span>ENTER</span><i></i></button>
+ <button class="motion-toggle110" aria-label="Pause animation">Pause motion</button>
+ </div></section>`;
+ const stage=host.querySelector('.scene110'),rain=stage.querySelector('.rain110'),fx=stage.querySelector('.effects110'),rc=rain.getContext('2d'),fc=fx.getContext('2d'),random=rng(421761);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=reduce,closed=false,raf=0,last=0,time=0,px=0,py=0,tx=0,ty=0,loaded=false;
+ const columns=Array.from({length:28},(_,i)=>({x:30+i*23,y:random()*1100,speed:10+random()*16,phase:random()*80,letters:Array.from({length:27},()=>LETTERS[Math.floor(random()*20)]).join('')}));
+ const proteins=Array.from({length:27},(_,i)=>({x:i<10?36+(i%4)*96:38+random()*470,y:140+random()*520,size:i===0?145:22+random()*61,phase:random()*Math.PI*2,speed:.3+random()*.7}));proteins[0]={x:130,y:450,size:144,phase:.2,speed:.5};
+ const dust=Array.from({length:65},()=>({x:random()*W,y:random()*H,size:.6+random()*1.8,speed:2+random()*7,phase:random()*6}));
+ const img=new Image(),sprites=[];img.crossOrigin='anonymous';img.onload=()=>{loaded=true;for(const crop of [[76,381,145,175],[288,319,101,105],[236,426,59,61]]){const c=document.createElement('canvas');c.width=crop[2];c.height=crop[3];const ctx=c.getContext('2d');ctx.drawImage(img,...crop,0,0,c.width,c.height);const p=ctx.getImageData(0,0,c.width,c.height),d=p.data;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const i=(y*c.width+x)*4,bright=Math.max(d[i],d[i+1],d[i+2]),edge=Math.min(1,Math.max(0,(1-Math.hypot((x/c.width-.5)*1.7,(y/c.height-.5)*1.7))*6));d[i+3]=Math.round(255*Math.min(1,Math.max(0,(bright-48)/100))*edge)}ctx.putImageData(p,0,0);sprites.push(c)}draw(0)};img.src=imageURL;
+ const resize=()=>{const rect=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.6);for(const c of [rain,fx]){c.width=Math.max(1,Math.round(rect.width*dpr));c.height=Math.max(1,Math.round(rect.height*dpr))}draw(time)};const ro=new ResizeObserver(resize);ro.observe(stage);
+ const setup=ctx=>{ctx.setTransform(ctx.canvas.width/W,0,0,ctx.canvas.height/H,0,0);ctx.clearRect(0,0,W,H)};
+ function ambient(ctx,x,y,r,color,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color.replace('ALPHA',String(a)));g.addColorStop(1,color.replace('ALPHA','0'));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+ function curve(u){return [814+710*u,492-35*u-152*u*u*u]}
+ function film(ctx,t){const points=Array.from({length:65},(_,i)=>{const u=i/64,p=curve(u),h=38+7*u;return {p,h}});ctx.beginPath();points.forEach(({p,h},i)=>i?ctx.lineTo(p[0],p[1]-h):ctx.moveTo(p[0],p[1]-h));[...points].reverse().forEach(({p,h})=>ctx.lineTo(p[0],p[1]+h));ctx.closePath();const grad=ctx.createLinearGradient(900,400,950,555);grad.addColorStop(0,'#103847e8');grad.addColorStop(.55,'#03141de8');grad.addColorStop(1,'#155062ee');ctx.fillStyle=grad;ctx.fill();ctx.save();ctx.clip();const travel=t*.17,offset=travel%1,shift=Math.floor(travel);
+ for(let k=-1;k<17;k++){const u=(k/16+offset/16),p=curve(u),q=curve(Math.min(1,u+.001)),angle=Math.atan2(q[1]-p[1],q[0]-p[0]),h=38+7*u;ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(angle);ctx.strokeStyle='#6bdaf398';ctx.lineWidth=1.2;ctx.strokeRect(-22,-h+9,43,(h-9)*2);ctx.fillStyle='#8ce9fa';for(const x of [-15,-3,9]){ctx.fillRect(x,-h+2,7,4);ctx.fillRect(x,h-6,7,4)}if(sprites.length){ctx.save();ctx.globalCompositeOperation='screen';ctx.filter='hue-rotate(-105deg) saturate(.7)';ctx.globalAlpha=.75+.18*Math.sin(t+k);ctx.drawImage(sprites[((k-shift)%3+3)%3],-18,-27,36,54);ctx.restore()}ctx.restore()}
+ ctx.restore();ctx.strokeStyle='#5acfe6bf';ctx.lineWidth=1.6;for(const sign of [-1,1]){ctx.beginPath();points.forEach(({p,h},i)=>i?ctx.lineTo(p[0],p[1]+sign*h):ctx.moveTo(p[0],p[1]+sign*h));ctx.stroke()}}
+ function draw(t){if(closed)return;setup(rc);setup(fc);
+ // Matrix letters live behind all actors and proteins. No digits or fixed sequence texture.
+ rc.font='13px ui-monospace,monospace';for(const col of columns){const yy=((col.y+t*col.speed)%1180)-310;for(let j=0;j<col.letters.length;j++){const y=yy+j*21;if(y<0||y>680)continue;const mask=Math.max(0,1-Math.max(0,col.x-470)/230)*Math.max(0,1-Math.max(0,y-530)/180);rc.fillStyle=rgba(167,110,226,(.04+.27*j/27)*mask);rc.fillText(col.letters[(j+Math.floor(t/4+col.phase))%col.letters.length],col.x,y)}}
+ // Slow flowing aura, no stitched video frames.
+ for(let i=0;i<8;i++){const a=t*.19+i*.8,x=450+Math.sin(a)*98,y=246+i*29+Math.cos(a*.8)*42;ambient(fc,x,y,180,'rgba(145,55,205,ALPHA)',.035+.017*Math.sin(a+2))}ambient(fc,1120+Math.sin(t*.2)*30,259,278,'rgba(0,163,207,ALPHA)',.1);
+ fc.save();fc.globalCompositeOperation='screen';for(const [i,p]of proteins.entries()){const a=.52+.40*(.5+.5*Math.sin(t*p.speed+p.phase)),size=p.size*(1+.018*Math.sin(t*.8+p.phase)),x=p.x+Math.sin(t*.13+p.phase)*3,y=p.y+Math.sin(t*.21+p.phase)*5;if(sprites.length){fc.globalAlpha=a;fc.shadowBlur=i%3===0?16:7;fc.shadowColor='#aa48e8';fc.drawImage(sprites[i%3],x-size/2,y-size/2,size,size)} }fc.restore();
+ for(const p of dust){const y=(p.y-t*p.speed+H*100)%H;if(y>700)continue;fc.fillStyle=p.x<768?rgba(197,143,246,.18+.2*Math.sin(t*.4+p.phase)**2):rgba(101,217,248,.15+.22*Math.sin(t*.5+p.phase)**2);fc.beginPath();fc.arc(p.x+Math.sin(t*.12+p.phase)*4,y,p.size,0,6.283);fc.fill()}
+ // Trajectory axes remain still. Only the sampled curve moves.
+ fc.strokeStyle='#30788b88';fc.lineWidth=1;fc.beginPath();fc.moveTo(1280,463);fc.lineTo(1280,538);fc.lineTo(1510,538);fc.stroke();fc.font='11px ui-monospace,monospace';fc.fillStyle='#64b8ca';fc.fillText('t (ns)',1468,553);fc.strokeStyle='#67d7efb0';fc.beginPath();for(let i=0;i<=230;i++){const x=1280+i,v=Math.sin(i*.18-t*1.4)*10+Math.sin(i*.067-t*.5)*12+Math.cos(i*.51+t*.7)*4,y=506-v;i?fc.lineTo(x,y):fc.moveTo(x,y)}fc.stroke();film(fc,t);
+ }
+ function tick(ms){if(closed)return;raf=requestAnimationFrame(tick);if(document.hidden||paused){last=ms;return}if(ms-last<33)return;const dt=last?Math.min(.1,(ms-last)/1000):0;last=ms;time+=dt;px+=(tx-px)*.06;py+=(ty-py)*.06;stage.style.setProperty('--horse-x',(px*2.8).toFixed(2)+'px');stage.style.setProperty('--horse-y',(py*2.1).toFixed(2)+'px');draw(time)}
+ const move=e=>{const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5};stage.addEventListener('pointermove',move,{passive:true});
+ for(const target of ['showgun','somato']){const button=host.querySelector(target==='showgun'?'#enterShowGUN':'#enterSomaTO');button.onclick=()=>onEnter(target);button.onpointermove=e=>{const r=button.getBoundingClientRect();button.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');button.style.setProperty('--pointer-y',(e.clientY-r.top)+'px')}}
+ const pause=host.querySelector('.motion-toggle110');const setPause=()=>{stage.classList.toggle('motion-paused110',paused);pause.textContent=paused?'Play motion':'Pause motion'};pause.onclick=()=>{paused=!paused;setPause();draw(time)};setPause();raf=requestAnimationFrame(tick);
+ return {dispose(){closed=true;cancelAnimationFrame(raf);ro.disconnect();stage.removeEventListener('pointermove',move);for(const c of [rain,fx,...sprites]){c.width=1;c.height=1}},get time(){return time},get ready(){return loaded},setPaused(v){paused=!!v;setPause()}};
+}
+export function transitionStill(target,imageURL){const o=document.createElement('div');o.className='transition110 '+target;o.dataset.started=String(performance.now());o.innerHTML=`<div class="transition-art110" style="background-image:url('${imageURL}')"></div><div class="transition-wash110"></div><div class="transition-brand110"><small>IKKITOSEN</small><h2>${target==='showgun'?'ShowGN':'SomaTO'}</h2><span></span></div>`;document.body.append(o);requestAnimationFrame(()=>o.classList.add('visible'));return o;}
+export function finishTransition(o){if(!o)return;const wait=Math.max(0,1450-(performance.now()-Number(o.dataset.started)));setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),1050)},wait);}
