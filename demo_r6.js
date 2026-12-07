@@ -14,9 +14,13 @@ function bar(c){const w=el('div',{id:'demoSrcBar',className:'demo-r6-bar'});cons
  const boxes=Object.keys(COND).map(k=>{const l=el('label',{className:'inline',title:COND[k]+' (AF3 input condition, not the predicted state)'}),i=el('input',{type:'checkbox'});i.checked=mask(c)[k];i.dataset.k=k;i.onchange=()=>{mask(c)[k]=i.checked;redraw(c)};l.append(i,' '+k);return l});
  const all=el('button',{type:'button'},'All'),none=el('button',{type:'button'},'Clear');const set=v=>{for(const k in COND)mask(c)[k]=v;w.querySelectorAll('input[data-k]').forEach(i=>i.checked=v);redraw(c)};all.onclick=()=>set(true);none.onclick=()=>set(false);
  sel.onchange=()=>{c.s.demoSrc=sel.value;boxes.forEach(b=>b.hidden=false);redraw(c)};
- w.append(el('strong',{},'Structure source'),sel,el('span',{},'Prediction condition'),...boxes,all,none,el('span',{id:'demoSrcNote',className:'note'}));return w}
+ const dock=el('button',{type:'button',id:'demoDock',title:'Move the Analysis window'},'Analysis dock: '+(c.s.demoDock==='right'?'right':'bottom'));dock.onclick=()=>{c.s.demoDock=c.s.demoDock==='right'?'bottom':'right';dock.textContent='Analysis dock: '+c.s.demoDock;applyDock(c)};
+ w.append(el('strong',{},'Structure source'),sel,el('span',{},'Prediction condition'),...boxes,all,none,el('span',{id:'demoSrcNote',className:'note'}),dock);return w}
 function redraw(c){c.s.demoSrc=document.getElementById('demoSrc')?.value||c.s.demoSrc;(c.rebuild?c.rebuild():c.changed?.());note(c)}
-function applyDock(c){const ce=c.root.querySelector('.center');ce?.classList.toggle('demo-dock-right',c.s.demoDock==='right')}
+function applyDock(c){const ce=c.root.querySelector('.center'),dk=ce?.querySelector('.analysis-dock121');if(!ce||!dk)return;let w=ce.querySelector(':scope>.demo-main');const right=c.s.demoDock==='right';
+ if(right&&!w){w=el('div',{className:'demo-main'});for(const k of [...ce.children])if(k!==dk)w.append(k);ce.prepend(w);ce.classList.add('demo-dock-right')}
+ else if(!right&&w){for(const k of [...w.children])ce.insertBefore(k,dk);w.remove();ce.classList.remove('demo-dock-right')}
+ window.dispatchEvent(new Event('resize'))}
 // condition filter for the model list (does not touch picks)
 function filterUI(c){const pf=c.root.querySelector('#pickFiltered');if(!pf||document.getElementById('demoCondFilter'))return;const w=el('div',{id:'demoCondFilter',className:'demo-r6-bar'});w.append(el('strong',{},'Prediction condition'));
  for(const k in COND){const l=el('label',{className:'inline',title:COND[k]}),i=el('input',{type:'checkbox'});i.checked=(c.s.demoListCond??={O:true,C:true,U:true})[k];i.onchange=()=>{c.s.demoListCond[k]=i.checked;c.applyFilters()};l.append(i,' '+k+' '+COND[k].split('-')[0]);w.append(l)}
