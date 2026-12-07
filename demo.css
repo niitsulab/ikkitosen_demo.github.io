@@ -10,3 +10,5 @@
 .center.demo-dock-right{flex-direction:row!important}
 .center.demo-dock-right>.demo-main{display:flex;flex-direction:column;flex:1 1 0;min-width:0;min-height:0}
 .center.demo-dock-right>.analysis-dock121{flex:0 0 40%;max-height:none;height:auto;order:0;border-left:1px solid var(--line,#ccc);overflow:auto}
+.demo-chips{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}.demo-chip{padding:1px 6px!important;min-height:0!important;font-size:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.demo-chip.on{background:var(--accent,#4a90d9)!important;color:#fff}
+#demoDockPanel{flex:1 1 auto;overflow:auto;min-height:0}#demoDockPanel:empty{display:none}#demoDockPanel .adk-an.demo-analysis-inline{overflow:visible}
