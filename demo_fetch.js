@@ -9,7 +9,7 @@ const ROOT = new URL('.', document.baseURI);           // works at the domain ro
 const at = rel => new URL(rel, ROOT).href;
 const J = (v, status = 200) => new Response(JSON.stringify(v), {status, headers: {'Content-Type': 'application/json'}});
 const B = (buf, status = 200) => new Response(buf, {status, headers: {'Content-Type': 'application/octet-stream'}});
-const NA = what => J({detail: 'Not available in the web demo: ' + what + '. This needs the full IkkiTosen (local Python backend).'}, 501);
+const NA = what => {const detail='Not available in the web demo: '+what+'. This needs the full IkkiTosen (local Python backend).';window.DEMO_R5?.unavailableFromApi(detail);return J({detail},501);};
 const enc = new TextEncoder();
 
 let manifest = null, loading = null;
@@ -76,13 +76,15 @@ function filterTable(full, ids) {
   t.rows = (t.rows || []).filter(r => want.has(r.id));
   if (Array.isArray(t.frequencies) && t.columns) {
     const letters = 'ACDEFGHIKLMNPQRSTVWY';
-    const sidOf = r => /^[0-9a-f]{20}(_[OCU])?$/.test(r.name || '') ? r.name.slice(0, 20) : (r.name || r.id), seen = new Set(), uniq = t.rows.filter(r => { const s = sidOf(r); if (seen.has(s)) return false; seen.add(s); return true; });
-    t.analysis_count_unique_sequences = uniq.length;
+    const sidOf = r => r.full_sequence || r.sequence || r.id, seen = new Set(), uniq = t.rows.filter(r => { const s = sidOf(r); if (seen.has(s)) return false; seen.add(s); return true; });
+    t.analysis_count_unique_sequences = uniq.length; t.analysis_count=uniq.length;
     t.frequencies = t.columns.map((_, k) => { const counts = {}; for (const r of uniq) { const a = r.sequence?.[k] || '-'; counts[a] = (counts[a] || 0) + 1; }
       const total = Math.max(1, uniq.length), probabilities = Object.fromEntries([...letters].map(a => [a, (counts[a] || 0) / total]));
       const ranks = Object.fromEntries([...letters].sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b)).map((a, i) => [a, i + 1]));
       let entropy = 0; for (const v of Object.values(probabilities)) if (v > 0) entropy -= v * Math.log2(v);
       return {counts, ranks, probabilities, conservation: Math.max(0, ...Object.values(probabilities)), entropy, gaps: counts['-'] || 0}; });
+    t.consensus_sequence=t.frequencies.map(f=>[...letters].sort((a,b)=>(f.counts[b]||0)-(f.counts[a]||0)||a.localeCompare(b)).find(a=>f.counts[a]>0)||'-').join('');
+    t.pinned_rows=(t.pinned_rows||[]).map(r=>r.kind==='consensus'?{...r,sequence:t.consensus_sequence,full_sequence:t.consensus_sequence}:r);
   }
   return t;
 }
@@ -175,16 +177,15 @@ async function route(method, path, query, body) {
   if (path === '/api/sequences' || path === '/api/sequences126' || path === '/api/sequences127/packet') {
     const base = m.routes['POST /api/sequences126']; if (!base) return NA('sequences (no ShowGN data)');
     const full = await file(base.f, 'json'), ids = (body?.ids || []).map(String), all = m.notes.showgn?.ids || [];
-    const exact = !ids.length || sameSet(ids, all);
-    if (path === '/api/sequences127/packet') { if (exact && m.routes[key] && !body?.show_reference) return B(await file(m.routes[key].f, 'bin')); return B(packTable(filterTable(full, ids))); }
-    if (exact && !body?.show_reference && m.routes[key]) return J(await file(m.routes[key].f, 'json'));
-    return J(filterTable(full, ids.length ? ids : all));
+    const table=filterTable(full, ids.length ? ids : all);
+    if (path === '/api/sequences127/packet') return B(packTable(table));
+    return J(table);
   }
   if (path === '/api/overview') { const ids = (body?.ids || []).map(String); if (m.routes[key] && (!ids.length || sameSet(ids, m.notes.showgn?.ids || []))) return B(await file(m.routes[key].f, 'bin')); return NA('overview of a custom subset'); }
   if (path === '/api/align') { try { return J(await align(m, body || {})); } catch (e) { return J({detail: String(e.message || e)}, 400); } }
   if ((mt = path.match(/^\/api\/compute\/(rmsd|pca)$/))) {   // a recorded job is returned ONLY for exactly the recorded input; any other selection is refused (never a fixed result presented as a new one)
     const rec = m.notes.showgn || {}, ids = (body?.ids || []).map(String);
-    if (!(sameSet(ids, rec.ids || []) && String(body?.reference || '') === String(rec.reference || ''))) return NA(mt[1].toUpperCase() + ' for this selection is not precomputed. Use the Analyses… dialog (RMSD / superposition, Structure PCA, ESM-PCA): it computes it in your browser');
+    if (!(sameSet(ids, rec.ids || []) && String(body?.reference || '') === String(rec.reference || ''))) return NA(mt[1].toUpperCase() + ' for this selection is not precomputed. Use the inline Analyses view (RMSD / superposition, Structure PCA, ESM-PCA): it computes it in your browser');
     const r = await startJob(key); return r || NA(mt[1].toUpperCase() + ' (not recorded)'); }
   if (path === '/api/showgun/analyze' || path.startsWith('/api/import') || path.startsWith('/api/load/') || path === '/api/python' || path.startsWith('/api/console127') || path === '/api/blast127' || path.startsWith('/api/sequence-space140') || path === '/api/analysis143/combine' || path.startsWith('/api/feedback/') || path.startsWith('/api/workspace121') || path.startsWith('/api/render/') || path.startsWith('/api/export')) return NA(path);
   if (path === '/api/sequences/reference') {

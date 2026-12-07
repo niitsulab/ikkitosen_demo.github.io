@@ -30,6 +30,9 @@ export function sortRows113(data,selectedIds=new Set(),sort={}){
 const collator126=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
 const make=(tag,cls)=>{const e=document.createElement(tag);e.className=cls;return e};
 export class SequenceGrid113 {
+ nameText(row){const m=/^([0-9a-f]{20})_([OCU])$/.exec(row.name||'');return m?`${m[2]} | ${m[1]}`:row.name;}
+ scoreText(row){const key=this.sort.variable||(this.sort.scope==='local'?'probability':'mean_plddt'),label=this.sort.scope==='local'?`${key} @${(this.sort.position??0)+1}`:GLOBAL_SORTS[key]||key;const v=sortValue113(this.data,row,{...this.sort,heatMode:this.mode});if(key==='name'||v==null||(typeof v==='number'&&!Number.isFinite(v))){const p=row.metrics?.mean_plddt??row.mean_plddt;return Number.isFinite(p)?`pLDDT ${p.toFixed(2)}${key==='name'?'':' | '+label+' unavailable'}`:`${label} unavailable`;}return `${label}: ${formatSortValue114(v)}`;}
+
  constructor(host,{onModel,getSelected,getFocused,onFocus,onSortPosition,signal}){
   Object.assign(this,{host,onModel,getSelected,getFocused,onFocus,onSortPosition,signal});
   this.scale=24;this.nameWidth=132;this.mode='rank';this.sort={scope:'global',variable:'mean_plddt',direction:'preferred',position:null};this.anchor=null;this.drag=null;this.data=null;this.cacheKey='';this.views=new Map();
@@ -82,8 +85,8 @@ export class SequenceGrid113 {
    e.className='matrix-row110'+(header?' matrix-header110':pinned?' matrix-pin113':isSel?' model-selected110':muted?' model-muted110':'');e.style.top=y+'px';e.style.width=width+'px';v.name.style.left='0px';
    const sortKey=this.sort.variable||'mean_plddt',label=GLOBAL_SORTS[sortKey]||sortKey;
    if(header){v.name.textContent='Input data  /  '+label;v.name.title='Click a data name to select or unselect. Score is the active sort key.';}
-   else if(pinned){v.title.textContent=row.label||row.name;v.score.textContent=kind==='reference'?row.name:`${d.analysis_count??d.rows.length} sequences`;v.name.title=row.name;}
-   else{const idRgb=this.modelColor133?.(row.id),idCss=Array.isArray(idRgb)?rgbCss(ensureReadable(idRgb,effectiveBackground(v.name,AA_PAGE[document.body?.dataset.theme==='light'?'light':'dark']))):'';v.name.style.color=idCss;v.title.style.color=idCss;v.title.textContent=row.name;const value=sortValue113(d,row,{...this.sort,heatMode:this.mode});v.score.textContent=sortKey==='name'?'':formatSortValue114(value);v.score.dataset.value=value==null?'':String(value);v.name.title=`${row.name}\n${label}${this.sort.scope==='local'?' at column '+(this.sort.position+1):''}: ${formatSortValue114(value)}\nClick to ${isSel?'unselect':'select'}`;v.name.setAttribute('aria-pressed',String(isSel));v.name.classList.toggle('selected',isSel);}
+   else if(pinned){v.title.textContent=row.label||row.name;v.score.textContent=kind==='reference'?row.name:`${d.analysis_count??d.rows.length} unique sequences`;v.name.title=row.name;}
+   else{const idRgb=this.modelColor133?.(row.id),idCss=Array.isArray(idRgb)?rgbCss(ensureReadable(idRgb,effectiveBackground(v.name,AA_PAGE[document.body?.dataset.theme==='light'?'light':'dark']))):'';v.name.style.color=idCss;v.title.style.color=idCss;v.title.textContent=this.nameText(row);const value=sortValue113(d,row,{...this.sort,heatMode:this.mode});v.score.textContent=this.scoreText(row);v.score.title=v.score.textContent;v.score.dataset.value=value==null?'':String(value);v.name.title=`${row.name}\n${label}${this.sort.scope==='local'?' at column '+(this.sort.position+1):''}: ${formatSortValue114(value)}\nClick to ${isSel?'unselect':'select'}`;v.name.setAttribute('aria-pressed',String(isSel));v.name.classList.toggle('selected',isSel);}
    for(const [j,b]of v.cells)if(j<left||j>=right){b.remove();v.cells.delete(j);}
    for(let j=left;j<right;j++){
     let b=v.cells.get(j);if(!b){b=make('button','matrix-cell110');b.type='button';v.cells.set(j,b);e.append(b);if(header)b.onclick=()=>this.onSortPosition(j,d.columns[j]);else{b.dataset.focusCol113=j;b.dataset.col110=j;b.dataset.row110=row.id;}}

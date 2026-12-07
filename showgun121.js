@@ -83,7 +83,7 @@ export function enhanceShowGUN121(ctrl){
    const sel=$(id),list=[...keys].sort();sel.innerHTML=(i?'<option value="">None / 1D</option>':'')+list.map(k=>`<option value="${esc(k)}">${esc(label(k))}</option>`).join('');sel.value=list.includes(s.sequenceAxes121[i])?s.sequenceAxes121[i]:i?'':'sequence_length';
   }
   s.sequenceAxes121=[$('sequenceX121').value,$('sequenceY121').value].filter(Boolean);seqPlot.set(rows,s.sequenceAxes121,ctrl.filtered.map(r=>r.id),ctrl.selected,'identity',ctrl.identityColor133||null);
-  $('linkedCount121').textContent=ctrl.selected.size.toLocaleString()+' picked / linked by design ID';
+  $('linkedCount121').textContent=window.DEMO_R5?`${ctrl.selected.size.toLocaleString()} models / ${new Set([...ctrl.selected].map(id=>window.DEMO_R5.groupKey(ctrl,id))).size.toLocaleString()} sequences picked`:ctrl.selected.size.toLocaleString()+' picked / linked by design ID';
  }
  for(const id of ['sequenceX121','sequenceY121'])$(id).onchange=()=>{s.sequenceAxes121=[$('sequenceX121').value,$('sequenceY121').value].filter(Boolean);refreshSequencePlot();ctrl.changed()};
  $('sequencePlotPNG121').onclick=()=>downloadCanvas();
