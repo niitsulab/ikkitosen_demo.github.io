@@ -81,8 +81,8 @@ async function openDialog(){const c=C();if(!c)return;const data=await c.ensureSe
   const close=$('button',{onclick:()=>m.remove()},'Close');
   const m=$('div',{class:'adk-modal'},$('div',{class:'adk-card'},$('h3',{},'Export sequences / design history'),$('div',{class:'row'},'Format',ext,mode),$('div',{class:'row'},'Residues',st,'–',en,gaps,$('small',{},'(residue numbers are 1-based inclusive; alignment columns are separate)')),$('div',{class:'row'},q,sa,da,cnt),list,$('div',{class:'row'},'File name',nameIn,reset),warn,prev,$('div',{class:'row'},dl,close)));
   document.body.append(m);refresh();window.ADK_TOOLS.last={chosen,bySid,opts,state:()=>({name:nameIn.value,warn:warn.textContent,disabled:dl.disabled,userName})};}
-function addExportButton(){if(document.getElementById('adkExportBtn'))return;const spot=[...document.querySelectorAll('button')].find(b=>/^Structure$/.test((b.textContent||'').trim())&&b.offsetParent);
-  if(!spot)return;spot.parentElement.append($('button',{id:'adkExportBtn',title:'Export FASTA / design history (CSV, TSV)',onclick:openDialog},'Export FASTA/CSV…'))}
+function addExportButton(){if(document.getElementById('adkExportBtn'))return;const spot=document.getElementById('exportSnapshot124');
+  if(!spot)return;spot.before($('button',{id:'adkExportBtn',title:'Export FASTA / CSV / ZIP of sequences and structure metadata',onclick:()=>(window.DEMO_EXPORT?window.DEMO_EXPORT.open():openDialog())},'Export FASTA/CSV…'))}
 window.ADK_TOOLS={timing,settled:()=>pendingFull||Promise.resolve('idle'),commit:(ids,mode)=>commit(C(),ids,mode||'replace'),idsIn,buildFasta,checkName,openDialog,modeOf,inPoly};
 /* Controls that need a server (own-file import, server file browser, deleting the data set, Python console, server ZIP export) are visibly disabled with the reason, instead of failing when pressed. */
 const NEED_SERVER=['openOnServerFs','loadServerPath','loadDirectory','loadStructure','loadZip','clearAll143','clearAnalyses143','exportZip','sendToSomato','consoleButton127'],WHY='Not available in the web demo: this needs the desktop application or a local server (fixed published data set).';

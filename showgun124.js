@@ -1,7 +1,7 @@
 /* 1.0.24 UI/performance polish: collapsible inspector, sequence/structure
    visibility rules, synchronized sequence ribbons, and publication snapshot. */
 import {$,toast} from './common.js';
-import {installSnapshot124} from './snapshot124.js';
+import {installSnapshot124} from './snapshot124.js?v=61';
 const safe=fn=>(...a)=>Promise.resolve().then(()=>fn(...a)).catch(e=>{if(e?.name!=='AbortError')toast(e?.message||String(e))});
 export function enhanceShowGUN124(ctrl){
  const root=ctrl.root,s=ctrl.s,work=root.querySelector('.workbench.showgun121'),center=root.querySelector('.center'),nav=root.querySelector('.inspector-tabs121');

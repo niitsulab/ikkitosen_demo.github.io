@@ -18,8 +18,11 @@ const load = () => manifest ? Promise.resolve(manifest) : (loading ||= realFetch
   .then(m => { resetStaleStore(m); return (manifest = m); }));
 
 /* ---- per-browser state (workspace session, preferences) ---- */
-const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('ikki-web-' + k)) ?? d; } catch { return d; } },
-               set(k, v) { try { localStorage.setItem('ikki-web-' + k, JSON.stringify(v)); } catch {} }};
+/* r6.1: workspace sessions are per TAB (sessionStorage, keyed by site path) so several tabs/users on one origin never overwrite each other; preferences stay shared. */
+const TAB_KEYS = new Set(['sessions', 'revision']);
+const stg = k => (TAB_KEYS.has(k) ? sessionStorage : localStorage), skey = k => 'ikki-web-' + (TAB_KEYS.has(k) ? location.pathname + '-' : '') + k;
+const store = {get(k, d) { try { return JSON.parse(stg(k).getItem(skey(k))) ?? d; } catch { return d; } },
+               set(k, v) { try { stg(k).setItem(skey(k), JSON.stringify(v)); } catch {} }};
 const sessions = store.get('sessions', {}), revisions = store.get('revision', {});
 const saveSession = (name, body) => { sessions[name] = body?.state || {}; revisions[name] = (revisions[name] || 0) + 1; store.set('sessions', sessions); store.set('revision', revisions); return {revision: revisions[name], state: sessions[name]}; };
 /* A saved workspace (same browser origin, possibly written by an older demo on the same host:port) must not reopen a server-only analysis tab on entry. */
