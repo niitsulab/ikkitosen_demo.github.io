@@ -38,7 +38,7 @@ export async function rebuildShowGUN114(ctrl){
   ids=[...ctrl.selected].filter(id=>ctrl.byId.get(id)?.atoms>0);
   if(!ids.length&&ctrl.s.focus&&ctrl.byId.get(ctrl.s.focus)?.atoms>0)ids=[ctrl.s.focus];
   if(!ids.length)ids=structural.slice(0,4).map(r=>r.id);
-  ids=ids.slice(0,12);
+  ids=ctrl.demoVisible?ctrl.demoVisible(ids):ids;ids=ids.slice(0,12);
  }
  ctrl.renderStats114??={meshBuilds:0,meshHits:0,alignRequests:0,viewBuilds:0};
  const stats=ctrl.renderStats114,started=performance.now();stats.viewBuilds++;
