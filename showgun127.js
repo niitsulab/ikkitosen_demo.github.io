@@ -1,4 +1,4 @@
-import {requireTool126} from './showgun126.js';
+import {requireTool126} from './showgun126.js?v=62';
 /* 1.0.27 interaction layer. No per-frame catalogue rebuilds or full atom reads for reference UI. */
 import {$,api,esc,toast,download} from './common.js';
 import {installDisplay127} from './display127.js';

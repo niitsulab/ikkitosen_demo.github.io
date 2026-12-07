@@ -50,7 +50,7 @@ const dockPos=c=>c.s.demoDock==='right'?'right':'bottom';
 function applyDock(c){const ce=c.root.querySelector('.center'),dk=ce?.querySelector('.analysis-dock121');if(!ce||!dk)return;let w=ce.querySelector(':scope>.demo-main');const right=dockPos(c)==='right';
  if(right&&!w){w=el('div',{className:'demo-main'});for(const k of [...ce.children])if(k!==dk)w.append(k);ce.prepend(w);ce.classList.add('demo-dock-right');ensureSplit(c,ce,dk)}
  else if(!right&&w){for(const k of [...w.children])ce.insertBefore(k,dk);w.remove();ce.classList.remove('demo-dock-right');ensureSplit(c,ce,dk)}
- dk.style.flexBasis='';dk.style.height='';dk.style.width='';if(right)dk.style.flex='0 0 '+(c.s.demoRightW||Math.round(ce.clientWidth*.4))+'px';
+ dk.style.flexBasis='';dk.style.height='';dk.style.width='';if(right)dk.style.flex='0 0 '+(c.s.demoRightW?c.s.demoRightW+'px':'40%');
  const b=document.getElementById('demoDock');if(b){b.dataset.pos=dockPos(c);b.title='Analysis dock: '+dockPos(c)+' — click to move to '+(right?'bottom':'right');b.setAttribute('aria-label',b.title)}
  queueResize()}
 let rq=0;function queueResize(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
@@ -72,12 +72,13 @@ function decorate(c){counts(c);if(c.s.demoView!=='unique')return;const fs=c.__r6
    b.title=[a.variantLabel||a.method||mid,a.plddt!=null?'mean pLDDT '+a.plddt.toFixed(2):'no pLDDT in the data',a.metadata.structuralState?'structural state: '+a.metadata.structuralState:null,'click to pick/unpick this structure'].filter(Boolean).join(' · ');
    b.onclick=e=>{e.stopPropagation();c.selected.has(mid)?c.selected.delete(mid):c.selected.add(mid);c.s.focus=mid;c.refreshSelection?.();c.renderList()};w.append(b)}
   meta.replaceChildren(w)})}
+function fillGroups(c){const s=document.getElementById('demoGroupSel');if(!s||!c.rows?.length)return;const gs=[...new Set(c.rows.map(r=>r.population).filter(Boolean))].sort((a,b)=>a==='WT'?-1:b==='WT'?1:a.localeCompare(b)),key=gs.join('|');if(s.dataset.k===key)return;s.dataset.k=key;s.replaceChildren(new Option('All groups',''),...gs.map(g=>new Option(g,g)));s.value=c.s.demoGroup||''}
 function filterUI(c){const pf=c.root.querySelector('#pickFiltered');if(!pf||document.getElementById('demoViewMode'))return;
  const vm=el('div',{id:'demoViewMode',className:'demo-r6-bar'}),vs=el('select',{title:'Unique sequences: one row per sequence with its associated structures. Individual models: one row per structure model.'});vs.append(new Option('Unique sequences','unique'),new Option('Individual models','models'));vs.value=c.s.demoView??='unique';vs.onchange=()=>{c.s.demoView=vs.value;c.applyFilters()};
  const mb=el('button',{type:'button',id:'demoListVarBtn'},'Select variants…');mb.onclick=()=>openPop(c,mb,'demoListVar',()=>c.applyFilters());
- vm.append(el('strong',{},'View mode'),vs,el('strong',{},'Structure metadata'),mb,el('div',{id:'demoCounts',className:'note'}));
+ const gsel=el('select',{id:'demoGroupSel',title:'Design group: filter the list (and the counts) by the design group of each sequence. Options come from the loaded data.'});gsel.onchange=()=>{c.s.demoGroup=gsel.value;c.applyFilters()};vm.append(el('strong',{},'View mode'),vs,el('strong',{},'Design group'),gsel,el('strong',{},'Structure metadata'),mb,el('div',{id:'demoCounts',className:'note'}));
  (pf.closest('.section,section,div')||pf.parentElement).insertAdjacentElement('afterend',vm);
- const old=c.applyFilters.bind(c);c.applyFilters=async(...a)=>{const r=await old(...a);const st=c.s.demoListVar;let f=c.filtered;if(st&&st.sel!=null)f=f.filter(x=>passes(c,x.id,st));c.demoFilteredAll=f;
+ const old=c.applyFilters.bind(c);c.applyFilters=async(...a)=>{const r=await old(...a);const st=c.s.demoListVar;let f=c.filtered;if(st&&st.sel!=null)f=f.filter(x=>passes(c,x.id,st));if(c.s.demoGroup)f=f.filter(x=>(c.byId.get(x.id)?.population??'')===c.s.demoGroup);c.demoFilteredAll=f;
   const fs=new Map();for(const x of f){const k=R5().groupKey(c,x.id);if(!fs.has(k))fs.set(k,[]);fs.get(k).push(x.id)}for(const v of fs.values())v.sort((p,q)=>adapt(c,p).order-adapt(c,q).order);c.__r6fseq=fs;
   if(c.s.demoView==='unique'){const keep=new Set([...fs.values()].map(v=>v[0]));f=f.filter(x=>keep.has(x.id))}
   c.filtered=f;c.renderList?.();counts(c);const b=document.getElementById('demoListVarBtn');if(b)b.textContent=st&&st.sel!=null?'Variants: '+st.sel.length+' selected…':'Select variants…';return r};
@@ -127,10 +128,9 @@ function openExport(){const c=C();if(!c)return;document.getElementById('demoExpo
  document.body.append(d);d.showModal();upd();nameIn.focus()}
 window.DEMO_EXPORT={open:openExport,build:(o)=>build(C(),o),scopeIds:s=>scopeIds(C(),s),zip,adapt:id=>adapt(C(),id)};
 /* ---------- misc: dock host, main analysis view ---------- */
-window.DEMO_R6={dockHost:()=>{const c=C();if(!c)return null;const dk=c.root.querySelector('.analysis-dock121');if(!dk)return null;let h=dk.querySelector('#demoDockPanel');if(!h){h=el('div',{id:'demoDockPanel'});dk.append(h)}return h},snapName:(d='ShowGN_snapshot.png')=>d};
-function mainAnalysis(c){const on=!!c.s.analysisView141,was=c.__r61av;c.__r61av=on;if(on&&!was&&window.ADK_OPEN){const v=c.root.querySelector('#analysisView141');if(v&&!v.querySelector('.demo-analysis-inline'))window.ADK_OPEN('maps','clans','main')}}
+window.DEMO_R6={snapName:(d='ShowGN_snapshot.png')=>d};
 function install(c){if(c.__demoR6||!c.renderList||!R5()||!c.root.querySelector('.viewport'))return;c.__demoR6=true;c.demoVisible=ids=>visible(c,ids);
  const vp=c.root.querySelector('.viewport');vp.parentElement.insertBefore(bar(c),vp);filterUI(c);note(c);applyDock(c);
- setInterval(()=>{const dk=c.root.querySelector('.analysis-dock121');dk?.classList.toggle('demo-has-inline',!!dk.querySelector('#demoDockPanel .demo-analysis-inline'));note(c);dockButton(c);mainAnalysis(c);const z=c.sequenceRowMap113?.size||0;if(z!==c.__r6sz){c.__r6sz=z;c.applyFilters()}},700)}
+ setInterval(()=>{fillGroups(c);note(c);dockButton(c);const z=c.sequenceRowMap113?.size||0;if(z!==c.__r6sz){c.__r6sz=z;c.applyFilters()}},700)}
 setInterval(()=>{const c=C();if(window.IKKI?.module==='showgun'&&c&&!c.closed)install(c)},700);
 })();

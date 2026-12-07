@@ -7,7 +7,7 @@ import {enhanceSomaTO138} from './release138.js';
 import {enhanceSomaTO137} from './release137.js';
 import {enhanceSomaTO136} from './release136.js';
 import {installDisplay127} from './display127.js';
-import {enhanceSomaTO126} from './showgun126.js';
+import {enhanceSomaTO126} from './showgun126.js?v=62';
 import {enhancePore121} from './pore121.js';
 import {enhanceSomaTO110} from './features110.js';
 import {enhanceSomaTO107} from './features107.js';

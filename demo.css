@@ -28,3 +28,16 @@
 #demoDockPanel .res svg[data-layout=wrapped]{display:block;max-width:100%}
 
 .analysis-dock121.demo-has-inline{min-height:min(420px,60%)!important}
+
+.demo-r62-note{font:11.5px/1.35 sans-serif;color:var(--muted,#6b7788);margin:4px 0 8px;padding:4px 6px;border-left:3px solid #b8a3f3}
+.demo-r62-stale{margin:4px 12px;padding:5px 10px;border:1px solid #d9a441;background:rgba(217,164,65,.14);border-radius:6px;font:12px sans-serif}
+.center:not(.demo-dock-right)>.analysis-dock121{height:clamp(300px,52vh,640px)}
+.analysis-dock121 #logoSVG120 svg{max-width:100%;height:auto;display:block}.analysis-dock121 #logoSVG120{width:100%;overflow-x:hidden}
+.center.demo-dock-right .analysis-columns121.paired121{flex-direction:column}
+.center.demo-dock-right .analysis-columns121.paired121>.analysis-side121{flex:1 1 50%;width:100%;min-height:0}
+.center.demo-dock-right .analysis-columns121.paired121>.analysis-side121+section{border-left:0;border-top:1px solid #516077;flex:1 1 50%;min-height:0;width:100%}
+.center.demo-dock-right .sequence-analysis-tabs121{flex-wrap:wrap}
+.center.demo-dock-right .sequence-analysis-tabs121{gap:3px}
+.center.demo-dock-right .sequence-analysis-tabs121>button{padding-left:7px!important;padding-right:7px!important;font-size:11px}
+.center.demo-dock-right .domain-bar121{padding:2px 6px!important;row-gap:2px!important}
+.center.demo-dock-right .domain-bar121 button{min-height:22px!important;padding-top:1px;padding-bottom:1px}

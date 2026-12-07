@@ -123,6 +123,8 @@ async function route(method, path, query, body) {
     const rr = m.routes['POST /api/ensemble120/rows#' + String(body?.chain || 'auto')]; if (!rr) return J({rows: []});
     const d = await file(rr.f, 'json'), ids = (body?.ids || []).map(String); if (!ids.length) return J(d); const by = new Map(d.rows.map(r => [String(r.id), r]));
     return J({...d, rows: ids.map(i => by.get(i)).filter(Boolean)}); }
+  if (path === '/api/ensemble120/analyze' && window.DEMO_R62) { try { const rr = await window.DEMO_R62.ensemble(body); if (rr) { const id = 'r62-' + Math.random().toString(36).slice(2); jobs.set(id, {id, status: 'done', progress: 1, message: 'Complete', result: rr}); return J({id, status: 'queued'}); } } catch (e) { if (e.na) return NA(e.message); throw e; } }
+  if (path === '/api/sequence-space140/analyze' && window.DEMO_R62) { try { const rr = await window.DEMO_R62.space(body); const id = 'r62-' + Math.random().toString(36).slice(2); jobs.set(id, {id, status: 'done', progress: 1, message: 'Complete', result: rr}); return J({id, status: 'queued'}); } catch (e) { if (e.na) return NA(e.message); throw e; } }
   if (path === '/api/ensemble120/analyze') {   /* exact recorded setting on exactly the recorded models, else a plain refusal */
     const ids = (body?.ids || []).map(String), kind = String(body?.kind || ''), o = body?.options || {}, nz = v => v == null || v === '' || v === false;
     const eq = (a, b) => (nz(a) && nz(b)) || (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : a === b);
@@ -188,7 +190,7 @@ async function route(method, path, query, body) {
   if (path === '/api/align') { try { return J(await align(m, body || {})); } catch (e) { return J({detail: String(e.message || e)}, 400); } }
   if ((mt = path.match(/^\/api\/compute\/(rmsd|pca)$/))) {   // a recorded job is returned ONLY for exactly the recorded input; any other selection is refused (never a fixed result presented as a new one)
     const rec = m.notes.showgn || {}, ids = (body?.ids || []).map(String);
-    if (!(sameSet(ids, rec.ids || []) && String(body?.reference || '') === String(rec.reference || ''))) return NA(mt[1].toUpperCase() + ' for this selection is not precomputed. Use the inline Analyses view (RMSD / superposition, Structure PCA, ESM-PCA): it computes it in your browser');
+    if (!(sameSet(ids, rec.ids || []) && String(body?.reference || '') === String(rec.reference || ''))) { try { const rj0 = await file(m.jobs[key], 'json'); const rr = await window.DEMO_R62.compute(mt[1], body, structuredClone(rj0.result)); const jid = 'r62-' + Math.random().toString(36).slice(2); jobs.set(jid, {id: jid, status: 'done', progress: 1, message: 'Complete', result: rr}); return J({id: jid, status: 'queued'}); } catch (e) { if (e.na) return NA(e.message); throw e; } }
     const r = await startJob(key); return r || NA(mt[1].toUpperCase() + ' (not recorded)'); }
   if (path === '/api/showgun/analyze' || path.startsWith('/api/import') || path.startsWith('/api/load/') || path === '/api/python' || path.startsWith('/api/console127') || path === '/api/blast127' || path.startsWith('/api/sequence-space140') || path === '/api/analysis143/combine' || path.startsWith('/api/feedback/') || path.startsWith('/api/workspace121') || path.startsWith('/api/render/') || path.startsWith('/api/export')) return NA(path);
   if (path === '/api/sequences/reference') {
