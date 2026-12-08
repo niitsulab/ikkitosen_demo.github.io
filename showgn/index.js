@@ -2,7 +2,7 @@
 // no old function is rewritten (the few edits of old files are listed in docs/STAGE_E5_REPORT.md).
 // The shell (shell.js) creates the controller, then assigns `controller.hooks`, then calls `controller.init()`.  We catch that assignment on the
 // prototype, so no E1-owned file has to change: DOM is built (constructor done), init has not run yet -> we wrap init and enhance after it.
-import {ShowGUN} from '../showgun.js?v=62';
+import {ShowGUN} from '../showgun.js?v=7';
 import {notify} from '../core/notify.js';
 import {installAxisBar} from '../plot/axis_bar.js';
 import {installEsm} from './esm.js';

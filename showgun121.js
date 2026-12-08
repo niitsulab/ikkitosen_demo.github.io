@@ -53,11 +53,22 @@ export function enhanceShowGUN121(ctrl){
  seqPane.append(seqTabs,metrics,suite);strPane.append(el('div','structure-domain-title121','STRUCTURE / SCORES'),graph);columns.append(seqPane,strPane);dock.append(domainBar,columns);
  const divider=el('div','analysis-divider121');divider.setAttribute('role','separator');divider.setAttribute('aria-label','Resize analysis area');divider.tabIndex=0;
  $('plotResize')?.remove();center.append(divider,dock);
- let dragging=null;
- divider.addEventListener('pointerdown',e=>{dragging={y:e.clientY,h:dock.getBoundingClientRect().height};divider.setPointerCapture(e.pointerId)},{signal:ctrl.signal});
- divider.addEventListener('pointermove',e=>{if(!dragging)return;s.analysisHeight121=Math.max(150,Math.min(center.clientHeight*.64,dragging.h+dragging.y-e.clientY));dock.style.height=s.analysisHeight121+'px';resizePlots()},{signal:ctrl.signal});
- divider.addEventListener('pointerup',()=>{dragging=null;ctrl.changed()},{signal:ctrl.signal});
- divider.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();s.analysisHeight121=Math.max(150,Math.min(center.clientHeight*.64,(s.analysisHeight121||300)+(e.key==='ArrowUp'?25:-25)));dock.style.height=s.analysisHeight121+'px';resizePlots();ctrl.changed()}},{signal:ctrl.signal});
+ /* r7: the dock height is clamped to the space the rest of the column can really give up (viewport/ribbons have minimum sizes),
+    the preference (s.analysisHeight121) is kept separate from the applied height, and a drag is always released
+    (pointerup / pointercancel / lostpointercapture / blur / buttons==0). Listeners are bound once per controller (ctrl.signal). */
+ const dockMin=()=>parseFloat(getComputedStyle(dock).minHeight)||150;
+ const dockMax=()=>{let fixed=6;for(const k of center.children){if(k===dock||k===divider)continue;const cs=getComputedStyle(k);if(cs.display==='none'||cs.position==='absolute')continue;fixed+=(parseFloat(cs.flexShrink)>0&&cs.minHeight!=='auto')?(parseFloat(cs.minHeight)||0):k.offsetHeight}return Math.max(dockMin(),center.clientHeight-fixed)};
+ const defaultDock=()=>Math.round(Math.min(640,Math.max(300,innerHeight*.52)));
+ const clampDock=h=>Math.max(dockMin(),Math.min(dockMax(),h));
+ function applyDock(){if(dock.classList.contains('domains-off124'))return;dock.style.height=clampDock(s.analysisHeight121||defaultDock())+'px';resizePlots()}
+ let drag=null;
+ const endDrag=commit=>{if(!drag)return;const id=drag.id;drag=null;divider.classList.remove('dragging');try{divider.releasePointerCapture(id)}catch(e){}if(commit)ctrl.changed()};
+ divider.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();endDrag(false);drag={id:e.pointerId,y:e.clientY,h:dock.getBoundingClientRect().height};divider.setPointerCapture(e.pointerId);divider.classList.add('dragging')},{signal:ctrl.signal});
+ divider.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(e.buttons===0){endDrag(true);return}s.analysisHeight121=clampDock(drag.h+drag.y-e.clientY);applyDock()},{signal:ctrl.signal});
+ for(const t of ['pointerup','pointercancel','lostpointercapture'])divider.addEventListener(t,()=>endDrag(true),{signal:ctrl.signal});
+ window.addEventListener('blur',()=>endDrag(true),{signal:ctrl.signal});
+ divider.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();s.analysisHeight121=clampDock(dock.getBoundingClientRect().height+(e.key==='ArrowUp'?25:-25));applyDock();ctrl.changed()}},{signal:ctrl.signal});
+ {const ro=new ResizeObserver(()=>applyDock());ro.observe(center);const rb=$('viewRibbons121');if(rb)ro.observe(rb);ctrl.signal.addEventListener('abort',()=>ro.disconnect())}
  function resizePlots(){ctrl.viewer.request();ctrl.sequenceGrid113?.draw();ctrl.plot.draw();seqPlot.draw();ctrl.suite120?.draw();}
  function domains(){
   const none=!s.analysisDomains121.sequence&&!s.analysisDomains121.structure;

@@ -6,7 +6,7 @@ const C=()=>window.IKKI?.controller,AN=()=>window.ADK_ANALYSIS,URLB=p=>new URL(p
 const AA='ACDEFGHIKLMNPQRSTVWY',LOG20=Math.log2(20);
 class NA extends Error{constructor(m){super(m);this.na=true}}
 /* ---- scope: native model ids -> unique sequences (+ one representative model per sequence) ---- */
-function scope(ids){const c=C(),m=new Map(),excluded=[];for(const id of ids){const r=c.byId.get(id),sid=r&&AN().sidOfName(r.name);if(!sid){excluded.push(id);continue}if(!m.has(sid))m.set(sid,{rep:id,models:[]});m.get(sid).models.push(id)}
+function scope(ids){const c=C(),m=new Map(),excluded=[];for(const id of ids){const r=c.byId.get(id),sid=r&&AN().sidOfName(r.name);if(!sid||(window.DEMO_R7?.on()&&!DEMO_R7.seqOn(sid))){excluded.push(id);continue}if(!m.has(sid))m.set(sid,{rep:id,models:[]});m.get(sid).models.push(id)}
   return {sids:[...m.keys()],repIds:[...m.values()].map(v=>v.rep),bySid:m,excluded,sequenceCount:m.size,modelCount:ids.length-excluded.length}}
 const gzTsv=async rel=>{const r=await fetch(URLB(rel));if(!r.ok)throw new Error('HTTP '+r.status+' '+rel);const t=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text(),L=t.split('\n').filter(Boolean),h=L[0].split('\t');return L.slice(1).map(l=>{const f=l.split('\t'),o={};h.forEach((k,i)=>o[k]=f[i]);return o})};
 let COORD=null;const coords=async()=>{await AN().ready();if(COORD)return COORD;const m=AN().data().man,rows=await gzTsv('data/bundle/'+m.assets.coordinates);return COORD=new Map(rows.map(r=>[r.sequence_id,r]))};
@@ -78,7 +78,7 @@ setInterval(()=>{adaptPane();adaptCounts();staleBanner()},800);
 function structId(modelId){const r=C().byId.get(modelId),n=r?.name||'',sid=AN().sidOfName(n),cond=n.slice(21)||'O',s=AN().data().bySeqCond.get(sid+'_'+cond);return s?.structure_id}
 function kmeans(P,n,d,k){const dist=(a,b)=>{let s=0;for(let j=0;j<d;j++)s+=(P[a*d+j]-P[b*d+j])**2;return s};const c=[0];while(c.length<k){let best=-1,bd=-1;for(let i=0;i<n;i++){const m=Math.min(...c.map(x=>dist(i,x)));if(m>bd){bd=m;best=i}}c.push(best)}
   let cen=c.map(i=>Array.from({length:d},(_,j)=>P[i*d+j])),lab=new Array(n).fill(0);for(let it=0;it<100;it++){let ch=false;for(let i=0;i<n;i++){let b=0,bd=Infinity;cen.forEach((ce,q)=>{let s=0;for(let j=0;j<d;j++)s+=(P[i*d+j]-ce[j])**2;if(s<bd){bd=s;b=q}});if(lab[i]!==b){lab[i]=b;ch=true}}if(!ch)break;cen=cen.map((ce,q)=>{const m=Array(d).fill(0);let cnt=0;for(let i=0;i<n;i++)if(lab[i]===q){cnt++;for(let j=0;j<d;j++)m[j]+=P[i*d+j]}return cnt?m.map(x=>x/cnt):ce})}return lab}
-async function compute(kind,body,rec){const ids=(body?.ids||[]).map(String),ref=String(body?.reference||'');
+async function compute(kind,body,rec){const ids=(body?.ids||[]).map(String).filter(i=>!window.DEMO_R7?.on()||DEMO_R7.modelOn(i)),ref=String(body?.reference||'');
   if(ref!==String(rec.reference))throw new NA(kind.toUpperCase()+' to this reference is not available in the web demo (precomputed reference: the first model in the list).');
   const by=new Map(rec.records.map(r=>[String(r.id),r])),sub=ids.map(i=>by.get(i)).filter(Boolean);if(!sub.length)throw new NA('No recorded structure in this scope');
   const out={...rec,records:sub.map(r=>({...r})),excluded:[],id:'r62'+kind+Date.now().toString(36)};
