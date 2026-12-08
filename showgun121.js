@@ -69,6 +69,8 @@ export function enhanceShowGUN121(ctrl){
  for(const t of ['pointerup','pointercancel','lostpointercapture'])divider.addEventListener(t,()=>endDrag(true),{signal:ctrl.signal});
  window.addEventListener('blur',()=>endDrag(true),{signal:ctrl.signal});
  divider.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();s.analysisHeight121=clampDock(dock.getBoundingClientRect().height+(e.key==='ArrowUp'?25:-25));applyDock();ctrl.changed()}},{signal:ctrl.signal});
+ ctrl.applyDock121=applyDock;
+ {const mo=new MutationObserver(()=>{if(!dock.style.height&&!center.classList.contains('demo-dock-right'))applyDock()});mo.observe(dock,{attributes:true,attributeFilter:['style']});ctrl.signal.addEventListener('abort',()=>mo.disconnect())}
  {const ro=new ResizeObserver(()=>applyDock());ro.observe(center);const rb=$('viewRibbons121');if(rb)ro.observe(rb);ctrl.signal.addEventListener('abort',()=>ro.disconnect())}
  function resizePlots(){ctrl.viewer.request();ctrl.sequenceGrid113?.draw();ctrl.plot.draw();seqPlot.draw();ctrl.suite120?.draw();}
  function domains(){
