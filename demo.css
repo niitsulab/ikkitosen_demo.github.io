@@ -78,3 +78,7 @@
 .r7-fdlg{width:min(520px,92vw)}.r7-frow{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:12px}.r7-frow input[type=text],.r7-frow select,.r7-frow textarea{width:100%;box-sizing:border-box}.r7-err{color:#d64545;min-height:1.2em;font-size:12px}
 .r7-ty{opacity:.85;font-weight:500}.r7-ht{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
 .r7-port::before{content:'';position:absolute;inset:-9px}
+/* r7: short windows (e.g. 150% zoom on a 720p screen) must still leave a draggable range */
+.center.r7-compact>.viewport,.center.r7-compact>#viewport,.center.r7-compact>.sequence-workspace{min-height:80px}.center.r7-compact>.analysis-dock121{min-height:100px}
+.r7-counts>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px}.r7-counts span{white-space:nowrap}.r7-counts b{overflow-wrap:anywhere}
+.r7-nb{gap:5px}

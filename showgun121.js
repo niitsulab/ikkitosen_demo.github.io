@@ -60,7 +60,8 @@ export function enhanceShowGUN121(ctrl){
  const dockMax=()=>{let fixed=6;for(const k of center.children){if(k===dock||k===divider)continue;const cs=getComputedStyle(k);if(cs.display==='none'||cs.position==='absolute')continue;fixed+=(parseFloat(cs.flexShrink)>0&&cs.minHeight!=='auto')?(parseFloat(cs.minHeight)||0):k.offsetHeight}return Math.max(dockMin(),center.clientHeight-fixed)};
  const defaultDock=()=>Math.round(Math.min(640,Math.max(300,innerHeight*.52)));
  const clampDock=h=>Math.max(dockMin(),Math.min(dockMax(),h));
- function applyDock(){if(dock.classList.contains('domains-off124'))return;dock.style.height=clampDock(s.analysisHeight121||defaultDock())+'px';resizePlots()}
+ ctrl.dockInfo121=()=>({min:dockMin(),max:dockMax(),pref:s.analysisHeight121,dragging:!!drag,h:dock.getBoundingClientRect().height,ch:center.clientHeight});
+ function applyDock(){if(dock.classList.contains('domains-off124'))return;center.classList.toggle('r7-compact',center.clientHeight<560);dock.style.height=clampDock(s.analysisHeight121||defaultDock())+'px';resizePlots()}
  let drag=null;
  const endDrag=commit=>{if(!drag)return;const id=drag.id;drag=null;divider.classList.remove('dragging');try{divider.releasePointerCapture(id)}catch(e){}if(commit)ctrl.changed()};
  divider.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();endDrag(false);drag={id:e.pointerId,y:e.clientY,h:dock.getBoundingClientRect().height};divider.setPointerCapture(e.pointerId);divider.classList.add('dragging')},{signal:ctrl.signal});
