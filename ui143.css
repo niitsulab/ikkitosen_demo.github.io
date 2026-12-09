@@ -400,3 +400,5 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
 .soma-alignment-strip143.sequence,.soma-align-system143 .sequence{flex-wrap:nowrap;overflow-x:auto}
 
 .fit10 .fit10-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.fit10 button.active{outline:1px solid var(--accent,#5ed6c5)}
+
+.soma-registry10{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;font-size:12px}.soma-registry10 select{max-width:340px}

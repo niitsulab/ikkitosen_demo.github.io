@@ -5,6 +5,7 @@
 'use strict';
 if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff3cd;color:#533f03;padding:8px 14px;font:13px sans-serif;border-bottom:1px solid #e0c36a'; d.textContent = 'This demo is opened as a local file (file://). Many browsers block it from loading its own data; if the page stays blank or empty, serve the folder instead: open a terminal in this folder, run  python3 -m http.server 8765  and open http://127.0.0.1:8765/ .'; document.body.append(d); });
 const realFetch = window.fetch.bind(window);
+window.DEMO_REAL_FETCH = realFetch;   /* R10: registry/data readers must bypass the API emulation for static data files */
 const ROOT = new URL('.', document.baseURI);           // works at the domain root and under /repo/ sub-paths
 const at = rel => new URL(rel, ROOT).href;
 const J = (v, status = 200) => new Response(JSON.stringify(v), {status, headers: {'Content-Type': 'application/json'}});

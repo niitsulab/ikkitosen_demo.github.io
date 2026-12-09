@@ -3,8 +3,9 @@ import {makeTicks,isIntegerData} from './plot/ticks.js';
 
 const LABELS = {
   ranking_score:'Ranking', mean_plddt:'Mean pLDDT', ptm:'pTM', iptm:'ipTM',
-  overall_confidence:'Overall confidence', pore_min_A:'Pore minimum / A',
-  pore_mean_A:'Pore mean / A', rmsd:'RMSD / A', fit_rmsd:'Fit RMSD / A',
+  overall_confidence:'Overall confidence', pore_min_A:'Pore minimum (Å)',
+  pore_mean_A:'Pore mean (Å)', rmsd:'RMSD (Å)', fit_rmsd:'Fit RMSD (Å)',
+  time:'Time (ps)', time_ps:'Time (ps)', time_ns:'Time (ns)', frame:'Frame', rmsf:'RMSF (Å)', rg_A:'Radius of gyration (Å)', ca_rmsd_A:'CA RMSD to frame 0 (Å)', tilt_mean_deg:'Mean helix tilt (deg)', tilt_min_deg:'Min helix tilt (deg)', tilt_max_deg:'Max helix tilt (deg)', n_hbond_inter:'Inter-peptide contacts (count)', max_cluster:'Largest cluster (peptides)', min_pair_dist_A:'Closest pair distance (Å)', area_per_lipid_A2:'Area per lipid (Å²)', box_z_A:'Box Z (Å)', hbond:'Hydrogen bonds (count)', distance:'Distance (Å)',
   pc1:'PC1', pc2:'PC2', cluster:'Cluster', residues:'Residues', atoms:'Atoms'
 };
 /** E5: registry metrics get a readable name (column picker); unknown keys still print as themselves */
