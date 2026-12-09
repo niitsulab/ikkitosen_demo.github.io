@@ -65,15 +65,17 @@ function ensureState(c){if(S&&ready)return;if(!c.rows?.length)return;const saved
 function members(n,I){n=base(n);if(n.type==='seq'){if(n.builtin){const r=new Set();for(const g of n.groups||[])if(!(n.groupsOff||[]).includes(g))for(const x of I.groups.get(g)||[])r.add(x);return r}return n.sids||new Set()}if(n.type==='str'){if(n.builtin)return I.modelsOfCond.get(n.key)||new Set();return new Set()}return new Set()}
 function enabled(c){if(ENB&&ENB.rev===rev&&ENB.n===c.rows.length)return ENB;const I=idx(c),seq=new Set(),str=new Set(),all=new Set(),off=new Set();
  for(const n of S.nodes){const m=members(n,I);if(n.type==='seq'){const bn=base(n);if(bn.builtin)for(const g of bn.groups||[])for(const x of I.groups.get(g)||[])all.add(x);for(const x of m){all.add(x);if(n.enabled)seq.add(x)}}if(n.type==='str'&&n.enabled)for(const x of m)str.add(x)}
+ const mod=new Map(),lk=new Map();for(const n of S.nodes)if(n.type==='str'&&n.enabled){const ls=new Set();lk.set(n.id,ls);for(const x of members(n,I))mod.set(x,n.id);for(const cn of S.conns)if(cn.to===n.id){const a=node(cn.from);if(a&&a.type==='seq'&&a.enabled)for(const x of members(a,I))ls.add(x)}}
  for(const n of S.nodes)if(n.type==='ext'&&!n.enabled)for(const k of base(n).keys||[])off.add(k);for(const n of S.nodes)if(n.type==='ext'&&n.enabled)for(const k of base(n).keys||[])off.delete(k);
- return ENB={rev,n:c.rows.length,seq,str,all,off}}
+ return ENB={rev,n:c.rows.length,seq,str,all,off,mod,lk}}
 const on=()=>{const c=C();return !!(c&&ready&&c.rows?.length)};
 /* one scope rule for every consumer (lists, compare/overlay, picks, counts, analysis): enabled structure AND (scope all OR its sequence enabled) */
-const scopeOn=(e,I,id)=>e.str.has(id)&&(S.scope==='all'||e.seq.has(I.sidOf.get(id)));
+/* linked scope: a structure is shown only when a Connection joins its Structures node to an enabled Sequences node that contains the structure's sequence_id */
+const scopeOn=(e,I,id)=>e.str.has(id)&&(S.scope==='all'||!!e.lk.get(e.mod.get(id))?.has(I.sidOf.get(id)));
 const modelOn=id=>{const c=C();if(!on())return true;return scopeOn(enabled(c),idx(c),id)};
 const seqOn=sid=>{const c=C();if(!on())return true;return enabled(c).seq.has(sid)};
 /* list rows (Sequence view, unique sequences, sequence analyses): sequence-only scope when no structure Source is enabled, so sequences never disappear with their structures */
-const listOn=id=>{const c=C();if(!on())return true;const e=enabled(c);if(!e.str.size)return e.seq.has(idx(c).sidOf.get(id));return scopeOn(e,idx(c),id)};
+const listOn=id=>{const c=C();if(!on())return true;const e=enabled(c);if(S.scope==='all'?!e.str.size:![...e.lk.values()].some(s=>s.size))return e.seq.has(idx(c).sidOf.get(id));return scopeOn(e,idx(c),id)};
 /* ---------------- titles ---------------- */
 function autoTitle(n,info){const used=new Set(S.nodes.filter(x=>x!==n).map(x=>x.title));let t=info?.dataset||(info?.file?info.file.replace(/\.[^.]+$/,''):'')||info?.dir||'';if(!t){const f=fmt(n.format);t=((f?.tool&&f.tool!=='Generic'?f.tool:TYPES[n.type])+' '+(S.seq));}
  let u=t,i=2;while(used.has(u))u=t+' ('+i++ +')';return u}
