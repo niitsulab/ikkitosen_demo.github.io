@@ -390,3 +390,11 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
 .system-sequence:has(.by-chain143){overflow:visible;height:auto}
 #systemSequences.soma-sequence-grid{max-height:none;height:auto;overflow-y:visible}
 #somaDetailSequence143{overflow-y:auto}
+
+/* r10 S10-02/03 alignment bars */
+.soma-seq-align10{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 4px;font-size:12px}
+.soma-seq-align10 button{padding:1px 8px}.soma-seq-align10 small{color:var(--muted,#8b97a8)}
+.soma-align10 .a10row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0;font-size:12px}
+.soma-align10 .a10item{display:flex;gap:6px;align-items:center;font-size:12px}
+.soma-align10 select,.soma-align10 input{max-width:12em}
+.soma-alignment-strip143.sequence,.soma-align-system143 .sequence{flex-wrap:nowrap;overflow-x:auto}

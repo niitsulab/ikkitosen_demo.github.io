@@ -2,6 +2,7 @@
  * This runs after enhanceSomaTO142 and keeps the existing upload, frame and
  * alignment engines. UI-only state is saved through the controller's session.
  */
+import {makeAlignSel10,installAlign10,buildAlignPanel10} from './somato/align10.js';
 import {uploadFiles,toast} from './common.js';
 import {mountDetails} from './somato/details.js';
 import {installSomaE2} from './somato/e23.js';
@@ -249,13 +250,13 @@ function buildAlignment143(ctrl,host){
 }
 
 function installAlignment143(ctrl){
- const root=ctrl.root,box=root.querySelector('.alignment-strip-panel110');if(!box)return;
+ const root=ctrl.root,box=root.querySelector('.alignment-strip-panel110');if(!box)return;ctrl.alignSel10=makeAlignSel10(ctrl);installAlign10(ctrl);
  box.querySelector('.sequence-title b').textContent='Align residues';
  const rows=make('div','soma-align-rows143');rows.id='somaAlignRows143';box.querySelector('.sequence-title')?.after(rows);
  const paint=()=>{
-  buildAlignment143(ctrl,rows);
+  buildAlignment143(ctrl,rows);ctrl.syncAlignPanel10?.();
   for(const row of rows.querySelectorAll('.soma-align-system143')){
-   const selected=ctrl.selection.get(row.dataset.systemId);
+   const selected=ctrl.alignSel10.get(row.dataset.systemId);
    for(const button of row.querySelectorAll('[data-align-column143]')){
     const mapped=ctrl.alignmentMap143?.columns[Number(button.dataset.alignColumn143)]?.[row.dataset.systemId];
     const active=!!mapped&&selected.has(residueKey({chain:mapped.chain,auth:mapped.resid,ins:mapped.icode}));
@@ -266,17 +267,12 @@ function installAlignment143(ctrl){
  const keyAt=(sid,col)=>{const m=ctrl.alignmentMap143?.columns[col]?.[sid];return m&&Number.isInteger(m.resid)?residueKey({chain:m.chain,auth:m.resid,ins:m.icode}):null;};
  const sidOfEl=el=>el?.closest?.('.soma-align-system143')?.dataset.systemId;
  // Gap spans are not cells; a drag across a Gap simply skips it.  Each row is a System, so the cell carries its sid.
- bindPointerSelect(rows,{selection:ctrl.selection,signal:ctrl.signal,
+ bindPointerSelect(rows,{selection:ctrl.alignSel10,signal:ctrl.signal,
   cellAt:el=>{const b=el?.closest?.('[data-align-column143]');if(!b)return null;const sid=sidOfEl(b),col=Number(b.dataset.alignColumn143),key=keyAt(sid,col);return key?{sid,index:col,key}:null;},
   range:(a,b)=>{const o=[];for(let c=Math.min(a.index,b.index);c<=Math.max(a.index,b.index);c++){const k=keyAt(a.sid,c);if(k)o.push(k)}return o;}});
- rows.addEventListener('click',e=>{const clear=e.target.closest('[data-clear-alignment143]');if(clear){const id=sidOfEl(clear);if(id)ctrl.selection.clear(id);}},{signal:ctrl.signal});
- ctrl.selection.subscribe({paint:(sid,set)=>{if(!rows.isConnected)return;for(const row of rows.querySelectorAll('.soma-align-system143')){if(row.dataset.systemId!==sid)continue;for(const b of row.querySelectorAll('[data-align-column143]')){const k=keyAt(sid,Number(b.dataset.alignColumn143)),on=!!k&&set.has(k);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));}}}});
- // Explicit Fit: pairs come from the columns selected in this panel (union over Systems), never from the Focus selection of another tab.
- const bar=make('div','soma-align-fit143');bar.innerHTML='<button type="button" data-fit-apply>Fit on selected residues</button><button type="button" data-fit-reset>Reset alignment</button><small data-fit-note>Select at least 3 non-collinear residues, then Apply. Unselected chains (e.g. F, G of the heptamer) are not used for the fit but move with the same rigid transform.</small>';rows.before(bar);
- const s=ctrl.s,note=bar.querySelector('[data-fit-note]');
- ctrl.alignPairs143=(refId,tgtId)=>{const cols=s.alignColumns143;if(!cols?.length||!ctrl.alignmentMap143)return null;const out=[];for(const c of cols){const m=ctrl.alignmentMap143.columns[c],a=m?.[refId],b=m?.[tgtId];if(a&&b)out.push({ref:a.chain+':'+a.resid+a.icode,mob:b.chain+':'+b.resid+b.icode});}return out;};
- bar.querySelector('[data-fit-apply]').onclick=async()=>{const cols=[];(ctrl.alignmentMap143?.columns||[]).forEach((m,c)=>{for(const sys of ctrl.systems){const k=keyAt(sys.id,c);if(k&&ctrl.selection.get(sys.id).has(k)){cols.push(c);break;}}});if(cols.length<3){note.textContent='Select at least 3 residues in Align residues first ('+cols.length+' selected).';return;}s.alignColumns143=cols;s.align=true;s.hidden=false;try{await ctrl.requestFrame();const f=ctrl.lastFit143||{},t=Object.entries(f).filter(([,v])=>v.mode==='pairs'&&v.matched).map(([id,v])=>(ctrl.systems.find(x=>x.id===id)?.name||id)+': '+v.matched+' pairs, RMSD '+v.rmsdBefore.toFixed(2)+' -> '+v.rmsdAfter.toFixed(2)+' A');note.textContent=t.length?t.join(' | '):'Fit applied.';}catch(e){note.textContent='Alignment failed: '+e.message;}};
- bar.querySelector('[data-fit-reset]').onclick=async()=>{s.alignColumns143=null;note.textContent='Alignment reset to the Fit reference range setting.';await ctrl.requestFrame();};
+ rows.addEventListener('click',e=>{const clear=e.target.closest('[data-clear-alignment143]');if(clear){const id=sidOfEl(clear);if(id)ctrl.alignSel10.clear(id);}},{signal:ctrl.signal});
+ ctrl.alignSel10.subscribe({paint:(sid,set)=>{if(!rows.isConnected)return;for(const row of rows.querySelectorAll('.soma-align-system143')){if(row.dataset.systemId!==sid)continue;for(const b of row.querySelectorAll('[data-align-column143]')){const k=keyAt(sid,Number(b.dataset.alignColumn143)),on=!!k&&set.has(k);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));}}}});
+ const bar=buildAlignPanel10(ctrl,rows,{keyAt});rows.before(bar);
  ctrl.paintAlignment143=paint;paint();
 }
 
