@@ -17,6 +17,7 @@ export async function frameMap(sys){
  return {tag,map,offset_ps:off,offset_constant:offs.every(o=>Math.abs(o-off)<1e-3)};
 }
 export function installCctmMetrics(ctrl){
+ installSegments(ctrl);
  const root=ctrl.root,kind=root.querySelector('#somaAnalysisKind'),btn=root.querySelector('#runSomaAnalysis');if(!kind||!btn||kind.querySelector('optgroup[data-cctm143]'))return;
  const g=document.createElement('optgroup');g.dataset.cctm143='';g.label='Trajectory metrics (precomputed)';
  for(const [k,l] of METRICS){for(const [res,rl] of [['100','100 displayed frames'],['full','full trajectory']]){const o=document.createElement('option');o.value='cctm:'+res+':'+k;o.textContent=l+' - '+rl;g.append(o);}}
@@ -41,4 +42,15 @@ export function installCctmMetrics(ctrl){
    ctrl.showAnalysis(combined,true);ctrl.changed();
   }catch(err){ctrl.notify?.(err.message)||console.error(err);throw err}finally{btn.disabled=false}
  },true);
+}
+
+/** Segment IDs (PROA..) come from the recorded extract info (the packets only carry chain letters); used only when their count equals the chain count. */
+function installSegments(ctrl){
+ ctrl.segids??={};
+ const load=async()=>{for(const sys of ctrl.systems){const tag=tagOf(sys);if(!tag||ctrl.segids[sys.id])continue;try{const d=JSON.parse(await txt('data/cctm/'+tag+'_extract_info.json'));if(Array.isArray(d.segids))ctrl.segids[sys.id]=d.segids;}catch{}}};
+ ctrl.segmentsReady=load().then(()=>{try{ctrl.sequenceFor?.(ctrl.s.focus)}catch{}});
+ const pending=new Set();
+ window.SEGLABEL=(host,chain,i)=>{const row=host.closest('[data-system-id],[data-system-id137]'),id=row?.dataset.systemId||row?.dataset.systemId137,sys=ctrl.systems.find(s=>s.id===id);if(!sys)return null;
+  if(!ctrl.segids[id]){if(!pending.has(id)){pending.add(id);load().then(()=>{try{ctrl.sequenceFor?.(ctrl.s.focus)}catch{}});}return null;}
+  const seg=ctrl.segids[id][i],n=ctrl.sequenceData?.get(id)?.meta?.residue_table?.filter(r=>r.protein).reduce((s,r,k,a)=>s+(k===0||r.chain!==a[k-1].chain?1:0),0);return seg&&n===ctrl.segids[id].length?seg+' (Chain '+chain+')':null;};
 }

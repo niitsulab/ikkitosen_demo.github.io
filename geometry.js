@@ -112,7 +112,7 @@ export function buildMesh(packet,options={}){
  let sidechainBonds132=0;const cov={C:.76,N:.71,O:.66,S:1.05,P:1.07,F:.57,Cl:1.02,Br:1.2,I:1.39,H:.31};
  for(let i=0;i<n;i++){
   if(!alpha(i)||(options.representation==='surface'&&options.sidechains!=='all'))continue;
-  const draw=['sticks','spheres'].includes(options.representation)||!rs[i].protein||options.sidechains==='all'||options.sidechains==='selected'&&highlight.has(i);if(!draw)continue;
+  const draw=['sticks','spheres'].includes(options.representation)||!rs[i].protein||options.sidechains==='all'||options.sidechains==='selected'&&highlight.has(i);if(!draw||(options.representation==='sidechain132'&&!rs[i].protein))continue;   // the sidechain-only mesh must not redraw lipid (it has its own layer)
   const ids=byres[i].filter(j=>meta.elements[a.element[j]]!=='H');
   if(options.representation==='spheres'||ids.length===1){for(const j of ids)sphere(positions[j],color(i),alpha(i),rs[i].protein ? .65 : .8);if(options.representation==='spheres')continue;}
   for(let x=0;x<ids.length;x++)for(let y=x+1;y<ids.length;y++){

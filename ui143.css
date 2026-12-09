@@ -379,3 +379,12 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
   :is(.somato142,.somato143) .soma-file-row143 {grid-template-columns:auto minmax(0,1fr) auto auto}
   .graph-actions {flex-wrap:wrap}
 }
+
+/* r9 S02: one labelled row per chain/segment in the Sequence view */
+.residue-strip110.by-chain143{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:4px;overflow-x:auto}
+.chain-sep143{flex:0 0 100%;margin:6px 0 2px;padding:0 4px;font:600 11px/1.4 var(--font-ui,system-ui);letter-spacing:.04em;color:var(--muted,#8b97a8);border-bottom:1px solid var(--border,#2a3a55)}
+
+.sequence.single-line.by-chain143{height:auto;max-height:none;overflow:visible}
+.system-sequence:has(.by-chain143){overflow:visible;height:auto}
+#systemSequences.soma-sequence-grid{max-height:none;height:auto;overflow:visible}
+#somaDetailSequence143{overflow-y:auto}

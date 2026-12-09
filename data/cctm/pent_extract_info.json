@@ -118,5 +118,13 @@
  "readable_frames": 19976,
  "atoms_out": 6217,
  "membrane_P_atoms": 3542,
- "notes": "peptides unwrapped (intra-peptide, via first atom) and imaged to peptide A; coordinates centred on the peptide COM then shifted to box centre; membrane = phosphorus atoms only (wrapped around centre); water/ions removed; 10 ps/frame assumed from 200 ns/20,000 frames. H-bond = heavy-atom N/O...N/O < 3.5 A between peptides (distance-only proxy, no angle)."
+ "notes": "peptides unwrapped (intra-peptide, via first atom) and imaged to peptide A; coordinates centred on the peptide COM then shifted to box centre; membrane = 22 recorded atoms per lipid (P, N, C1, C11-C15, C2, C21-C22, C3, C31-C32, O11-O14, O21-O22, O31-O32; not the full lipid), wrapped around centre; water/ions removed; 10 ps/frame assumed from 200 ns/20,000 frames. H-bond = heavy-atom N/O...N/O < 3.5 A between peptides (distance-only proxy, no angle).",
+ "notes_original": "peptides unwrapped (intra-peptide, via first atom) and imaged to peptide A; coordinates centred on the peptide COM then shifted to box centre; membrane = phosphorus atoms only (wrapped around centre); water/ions removed; 10 ps/frame assumed from 200 ns/20,000 frames. H-bond = heavy-atom N/O...N/O < 3.5 A between peptides (distance-only proxy, no angle).",
+ "membrane_recorded": {
+  "lipid_residues": 161,
+  "atoms_per_lipid": 22,
+  "atoms": 3542,
+  "phosphorus_atoms": 161,
+  "correction": "r9: the field membrane_P_atoms (3542) counts all recorded membrane atoms, not phosphorus atoms; phosphorus atoms are 161. Bonds are not stored."
+ }
 }
