@@ -82,3 +82,4 @@
 .center.r7-compact>.viewport,.center.r7-compact>#viewport,.center.r7-compact>.sequence-workspace{min-height:80px}.center.r7-compact>.analysis-dock121{min-height:100px}
 .r7-counts>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px}.r7-counts span{white-space:nowrap}.r7-counts b{overflow-wrap:anywhere}
 .r7-nb{gap:5px}
+.r7-viewonly .r7-canvas{cursor:default}.r7-viewonly .r7-sep{display:none}

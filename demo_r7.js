@@ -157,7 +157,10 @@ function openEditor(){const c=C();if(!c||!ready)return;if(ED){ED.root.hidden=fal
   (()=>{const b=el('button',{type:'button',id:'r7Close',className:'primary'},'Close');b.onclick=closeEditor;return b})());
  const canvas=el('div',{className:'r7-canvas',tabIndex:0}),world=el('div',{className:'r7-world'}),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','r7-links');svg.setAttribute('width','4000');svg.setAttribute('height','3000');world.append(svg);canvas.append(world);
  const foot=el('div',{className:'r7-foot'},el('div',{id:'r7Msg',className:'note'},'Drag a node header to move, drag an output port (right) onto an input port (left) to connect, wheel to zoom, drag the background to pan.'),el('div',{id:'r7Report',className:'r7-report'}));
- root.append(bar,canvas,foot);document.body.append(root);ED={root,canvas,world,svg,foot,sel:null,selLink:null,nodes:new Map(),ab:new AbortController()};
+ root.append(bar,canvas,foot);document.body.append(root);
+ // Web demo: view-only. inert blocks every pointer/keyboard operation on the canvas; ?r7edit=1 re-enables editing for the test suite.
+ if(!/[?&]r7edit=1/.test(location.search)){root.classList.add('r7-viewonly');canvas.inert=true;bar.querySelectorAll('button').forEach(b=>{if(b.id!=='r7Close')b.hidden=true});foot.querySelector('#r7Msg').textContent='View only in the web demo: the data sources are shown as published and cannot be changed here.'}
+ED={root,canvas,world,svg,foot,sel:null,selLink:null,nodes:new Map(),ab:new AbortController()};
  const sg={signal:ED.ab.signal};
  root.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'&&!e.target.closest('dialog')){closeEditor();return}if((e.key==='Delete'||e.key==='Backspace')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){if(ED.selLink)disconnect(ED.selLink);else if(ED.sel)removeNode(ED.sel)}},sg);
  root.addEventListener('wheel',e=>{if(!e.target.closest('.r7-canvas'))return;e.preventDefault();const r=canvas.getBoundingClientRect(),v=S.view,k=Math.max(.25,Math.min(2,v.k*(e.deltaY<0?1.1:1/1.1))),mx=e.clientX-r.left,my=e.clientY-r.top;v.x=mx-(mx-v.x)*(k/v.k);v.y=my-(my-v.y)*(k/v.k);v.k=k;applyView();save()},{passive:false,signal:ED.ab.signal});
