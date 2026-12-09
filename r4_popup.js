@@ -23,9 +23,9 @@
 <li><b>Pentamer</b> (5 peptides) and <b>heptamer</b> (7 peptides) in a PHPC bilayer. GENESIS / CHARMM, 200 ns production.</li></ul>
 <h4>How the data were made</h4>
 <div class="r4flow"><span>Parent peptide sequence</span><i>&rarr;</i><span>Initial structure / MD system</span><i>&rarr;</i><span>Molecular dynamics<br><small>200 ns</small></span><i>&rarr;</i><span>100 frames<br><small>every 1.99 ns</small></span><i>&rarr;</i><span>Precomputed analysis</span></div>
-<ul><li><b>Frames</b>: 100 per system (MD frames 199, 398, ... 19,900). One MD frame = 10 ps is <i>inferred</i> from 200 ns / 20,000 frames (the DCD header time is invalid). Peptides were made whole by walking the CA chain; water and ions removed; membrane kept as 22 heavy atoms per lipid.</li>
+<ul><li><b>Frames</b>: 100 per system, source MD frame index 198, 397, ... 19,899 (every 199th). One MD frame = 10 ps is <i>inferred</i> from 200 ns / 20,000 frames (the DCD header time is invalid). Peptides were made whole by walking the CA chain; water and ions removed; membrane kept as 22 recorded atoms per lipid (161 lipids, 3,542 atoms; not the full lipid, and no water or ions).</li>
 <li><b>Precomputed with the real IkkiTosen v2 server</b>: RMSD (whole system and per peptide), RMSF, hydrogen-bond contacts, peptide-pair centre distance, pore profile. Plus a trajectory analysis dialog (radius of gyration, tilt, contacts, oligomer size) over all readable frames.</li>
-<li>Limits: H-bond / oligomer numbers use a distance-only proxy; the displayed time is offset by 1.99 ns; the Thr variant (ATVINA) heptamer has no production run and is not included.</li></ul>`
+<li>Limits: H-bond / oligomer numbers use a distance-only proxy; the replay timeline is stored as 0 - 197.01 ns while the source-time estimate is 1.99 - 199 ns (constant 1.99 ns offset, both systems); the Thr variant (ATVINA) heptamer has no production run and is not included.</li></ul>`
     }
   };
   let modal, active = 'adk', pending = null, confirmed = false, loading = false;
@@ -51,14 +51,14 @@
   function close() { if (loading) return; modal?.remove(); modal = null; pending = null; }
   function open(k) {
     active = k; if (modal) modal.remove();
-    modal = document.createElement('div'); modal.className = 'r4back'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
-    modal.innerHTML = '<div class="r4box"><div class="r4head"></div><div class="r4tabs"><button data-k="adk">AdK (ShowGN)</button><button data-k="cctm">CCTM (SomaTO)</button></div><div class="r4body"></div><div class="r4foot"><span class="st"></span><span class="r4note">Demo dataset &middot; Precomputed analysis &middot; Dataset version r4</span><button class="cancel">Cancel</button><button class="go primary"></button></div></div>';
+    modal = document.createElement('div'); modal.className = 'r4back'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Demo data information');
+    modal.innerHTML = '<div class="r4box"><div class="r4head"></div><div class="r4tabs"><button data-k="adk">AdK (ShowGN)</button><button data-k="cctm">CCTM (SomaTO)</button></div><div class="r4body"></div><div class="r4foot"><span class="st"></span><span class="r4note">Demo dataset &middot; Precomputed analysis &middot; Dataset version r9</span><button class="cancel">Cancel</button><button class="go primary"></button></div></div>';
     document.body.append(modal); render();
     modal.querySelectorAll('.r4tabs button').forEach(b => b.onclick = () => { active = b.dataset.k; render(); });
     modal.querySelector('.cancel').onclick = close;
     modal.onclick = e => { if (e.target === modal) close(); };
     modal.querySelector('.go').onclick = () => { if (loading) return; loading = true; modal.querySelector('.go').disabled = true; st().textContent = 'Loading...'; const btn = document.querySelector(H[active].btn); confirmed = true; modal.remove(); modal = null; loading = false; if (btn) btn.click(); else confirmed = false; };
-    prefetch();
+    modal.querySelector('.go').focus(); prefetch();
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal) close(); });
   document.addEventListener('click', e => {
