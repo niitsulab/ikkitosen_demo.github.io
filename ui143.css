@@ -380,11 +380,13 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
   .graph-actions {flex-wrap:wrap}
 }
 
-/* r9 S02: one labelled row per chain/segment in the Sequence view */
-.residue-strip110.by-chain143{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:4px;overflow-x:auto}
-.chain-sep143{flex:0 0 100%;margin:6px 0 2px;padding:0 4px;font:600 11px/1.4 var(--font-ui,system-ui);letter-spacing:.04em;color:var(--muted,#8b97a8);border-bottom:1px solid var(--border,#2a3a55)}
-
+/* r10 S10-01: ONE horizontally scrolling track per System; Segment header and its residue cells are one block (scoped to the SomaTO strip) */
+.residue-strip110.by-chain143{display:flex;flex-wrap:nowrap;align-items:flex-start;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;gap:0}
+.residue-strip110.by-chain143 .segment-block143{flex:0 0 auto;display:flex;flex-direction:column;border-left:1px solid var(--border,#2a3a55);background:color-mix(in srgb,var(--muted,#8b97a8) 5%,transparent)}
+.residue-strip110.by-chain143 .segment-block143:nth-child(even){background:color-mix(in srgb,var(--muted,#8b97a8) 11%,transparent)}
+.residue-strip110.by-chain143 .seg-cells143{display:flex;flex-wrap:nowrap}
+.residue-strip110.by-chain143 .chain-sep143{display:block;width:100%;box-sizing:border-box;margin:0;padding:1px 4px;text-align:left;font:600 11px/1.4 var(--font-ui,system-ui);letter-spacing:.04em;color:var(--muted,#8b97a8);background:transparent;border:0;border-bottom:1px solid var(--border,#2a3a55);border-radius:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:sticky;left:0}
 .sequence.single-line.by-chain143{height:auto;max-height:none;overflow:visible}
 .system-sequence:has(.by-chain143){overflow:visible;height:auto}
-#systemSequences.soma-sequence-grid{max-height:none;height:auto;overflow:visible}
+#systemSequences.soma-sequence-grid{max-height:none;height:auto;overflow-y:visible}
 #somaDetailSequence143{overflow-y:auto}
