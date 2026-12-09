@@ -159,7 +159,7 @@ function installSomaDisplay137(ctrl){
  // Move useful existing controls into a compact advanced disclosure; hide duplicate legacy UI.
  const adv=panel.querySelector('#displayAdvanced137');for(const sec of [...display.querySelectorAll(':scope > .section')]){if(sec===panel||sec.classList.contains('legacy-layers137'))continue;if(sec.querySelector('#somaRepresentation,#somaAlign,#pbcMode110,#somaSnapshot,#renderMovie,#selectionHelp'))adv.append(sec);}
  display.querySelectorAll('.legacy-layers137').forEach(n=>n.hidden=true);
- const sc137=display.querySelector('.sidechain126');if(sc137)toggles.after(sc137); // same placement as ShowGN: sidechain toggle directly under the component toggles
+ const sc137=display.querySelector('.sidechain126');if(sc137){toggles.after(sc137);const bx=display.querySelector('.box126');if(bx)sc137.after(bx);} // same placement as ShowGN: sidechain toggle directly under the component toggles
  paint();
 }
 
