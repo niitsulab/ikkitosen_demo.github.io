@@ -59,9 +59,10 @@ export function orderSequenceRows(data,selectedIds=new Set(),sort={}){
 
 // E4: this builds the DOM and paints; ALL pointer / click / Esc handling is bindPointerSelect (sequence/selection.js).
 // With {sid,selection} the strip is a view of the SelectionController; without, getKeys/onChange(keys,final) are used (Align fit residues, consensus strip).
+const SCROLL10=window.__SCROLL10=new Map();   // R10: horizontal position per System survives every rebuild of its strip
 export function installStrip(host,residues,getKeys,onChange,{align=false,signal,sid,selection}={}){
  host._stripAbort?.abort();const parentSignal=signal;host._stripAbort=new AbortController();parentSignal?.addEventListener('abort',()=>host._stripAbort?.abort(),{once:true});signal=host._stripAbort.signal;
- const keepScroll=host.scrollLeft;host.replaceChildren();host.classList.add('residue-strip110');requestAnimationFrame(()=>{host.scrollLeft=keepScroll});   // R10: a rebuild must not jump the track back to 0
+ const skey=sid||host.closest('[data-system-id137],[data-system-id]')?.dataset.systemId137||host.id||'strip';const keepScroll=host.scrollLeft||SCROLL10.get(skey)||0;host.addEventListener('scroll',()=>{if(!window.__seqRebuild10)SCROLL10.set(skey,host.scrollLeft)},{signal:host._stripAbort.signal,passive:true});host.replaceChildren();host.classList.add('residue-strip110');window.__seqRebuild10=(window.__seqRebuild10|0)+1;{let tries=0;const put=()=>{host.scrollLeft=keepScroll;if(keepScroll&&Math.abs(host.scrollLeft-keepScroll)>1&&++tries<30)requestAnimationFrame(put);else requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__seqRebuild10=Math.max(0,(window.__seqRebuild10|0)-1)}))};requestAnimationFrame(put)}   // R10: a rebuild must not jump the track back to 0
  host.style.touchAction='pan-x';
  const rs=residues.filter(r=>r.protein!==false),keys=rs.map(residueKey),multiChain=new Set(rs.map(r=>r.chain)).size>1&&!align&&rs.length>0,chainNo=new Map();if(multiChain)host.classList.add('by-chain143');
  let blk=null,cells=null;const segKeys=new Map();

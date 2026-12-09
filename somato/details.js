@@ -53,7 +53,7 @@ export function mountDetails(ctrl){
     const r=base(...a);
     if(!ctrl.initializing&&ctrl.currentAnalysis){
       ctrl.showDetailTab('analysis',false);
-      if(ui.detail.height<560&&ctrl.layout){ ui.detail.height=ctrl.layout.limit(560); ctrl.layout.refresh(); }   // a graph needs room: grow a small SubWindow once, the splitter still overrides it
+      {const want=Math.min(520,Math.round(innerHeight*0.5));if(ui.detail.height<want&&ctrl.layout){ ui.detail.height=ctrl.layout.limit(want); ctrl.layout.refresh(); }}   // a graph needs room: grow a small SubWindow once, the splitter still overrides it
     }
     return r;
   };

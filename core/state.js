@@ -7,7 +7,7 @@ const set=(o,p,v)=>{ const ks=p.split('.'),last=ks.pop(); let a=o; for(const k o
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 export function defaults(app){
   const d={schema:SCHEMA,theme:'system',
-    ui:{detail:{visible:{sequence:true,align:true,analysis:true},tab:'sequence',height:260},graph:{width:100,height:220},
+    ui:{detail:{visible:{sequence:true,align:true,analysis:true},tab:'sequence',height:340},graph:{width:100,height:220},
         timeline:{collapsed:null,speed:1,stride:1,loop:true},sidebar:{tab:'data',open:true,analysisTab:'sequence'},
         analysisDock:{height:300,collapsed:true,bottomOpen:false},analysisView:{on:false,x:null,y:null},analysisDrafts:{},a11y:{}},
     align:{includeUnselected:false},sequence:{selectedSystems:null,hiddenRows:[]},data:{pending:{topologyPath:'',trajectoryPath:''}}};
