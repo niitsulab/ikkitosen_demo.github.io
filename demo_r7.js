@@ -53,7 +53,7 @@ const EXT_DEF=[
 const COND_TITLE={O:'Open template (O)',C:'Closed template (C)',U:'No template (U)'};
 function defaults(c){const I=idx(c),nodes=[],conns=[];const gs=[...I.groups.keys()].sort((a,b)=>a==='WT'?-1:b==='WT'?1:a.localeCompare(b));
   nodes.push({id:'seq-adk',type:'seq',format:'published-seq',title:'AdK designs',autoTitle:'AdK designs',titleManual:false,path:'data/bundle/sequences.tsv.gz + designs.tsv.gz  (attachments: scores.tsv.gz, provenance.json)',enabled:true,builtin:true,key:'ALL',groups:gs,groupsOff:[],x:30,y:150});
-  ['O','C','U'].forEach((k,i)=>nodes.push({id:'str-'+k,type:'str',format:'published-str',title:COND_TITLE[k],autoTitle:COND_TITLE[k],titleManual:false,path:'data/bundle/structures.tsv.gz  (subset: condition '+k+')',enabled:true,builtin:true,key:k,x:470,y:20+i*250}));
+  ['O','C','U'].forEach((k,i)=>nodes.push({id:'str-'+k,type:'str',format:'published-str',title:COND_TITLE[k],autoTitle:COND_TITLE[k],titleManual:false,path:'data/bundle/structures.tsv.gz  (subset: condition '+k+')',enabled:true,builtin:true,key:k,x:470,y:20+i*295}));
   for(const t of nodes.filter(n=>n.type==='str'))conns.push({id:'c-seq-adk-'+t.id,from:'seq-adk',to:t.id,rule:'sequence_id (normalized amino-acid sequence)'});
  return {v:1,nodes,conns,formats:[],view:{x:20,y:20,k:1},seq:1,deleted:[]}}
 function ensureState(c){if(S&&ready)return;if(!c.rows?.length)return;const saved=load(),def=defaults(c);
@@ -63,7 +63,7 @@ function ensureState(c){if(S&&ready)return;if(!c.rows?.length)return;const saved
 /* ---------------- membership / enabled sets ---------------- */
 function members(n,I){n=base(n);if(n.type==='seq'){if(n.builtin){const r=new Set();for(const g of n.groups||[])if(!(n.groupsOff||[]).includes(g))for(const x of I.groups.get(g)||[])r.add(x);return r}return n.sids||new Set()}if(n.type==='str'){if(n.builtin)return I.modelsOfCond.get(n.key)||new Set();return new Set()}return new Set()}
 function enabled(c){if(ENB&&ENB.rev===rev&&ENB.n===c.rows.length)return ENB;const I=idx(c),seq=new Set(),str=new Set(),all=new Set(),off=new Set();
- for(const n of S.nodes){const m=members(n,I);if(n.type==='seq')for(const x of m){all.add(x);if(n.enabled)seq.add(x)}if(n.type==='str'&&n.enabled)for(const x of m)str.add(x)}
+ for(const n of S.nodes){const m=members(n,I);if(n.type==='seq'){const bn=base(n);if(bn.builtin)for(const g of bn.groups||[])for(const x of I.groups.get(g)||[])all.add(x);for(const x of m){all.add(x);if(n.enabled)seq.add(x)}}if(n.type==='str'&&n.enabled)for(const x of m)str.add(x)}
  for(const n of S.nodes)if(n.type==='ext'&&!n.enabled)for(const k of base(n).keys||[])off.add(k);for(const n of S.nodes)if(n.type==='ext'&&n.enabled)for(const k of base(n).keys||[])off.delete(k);
  return ENB={rev,n:c.rows.length,seq,str,all,off}}
 const on=()=>{const c=C();return !!(c&&ready&&c.rows?.length)};
@@ -229,7 +229,7 @@ function renderEditor(){if(!ED||!S)return;const c=C();const live=new Set(S.nodes
   v.el.style.left=n.x+'px';v.el.style.top=n.y+'px';v.el.classList.toggle('off',!n.enabled);v.el.classList.toggle('collapsed',!!n.collapsed);v.el.classList.toggle('sel',ED.sel===n.id);v.sw.checked=!!n.enabled;v.el.querySelector('.r7-ht').textContent='· '+(n.title||'');
   const fl=formats().filter(f=>f.type===n.type&&(!f.readonly||f.id===n.format)),keep=v.sel.value;v.sel.replaceChildren(...fl.map(f=>{const o=new Option(f.name+(f.tool&&f.tool!=='Generic'?'  ['+f.tool+']':'')+(PARSE_OK.has(f.parser)||f.parser==='bundle'?'':'  (unsupported)'),f.id);return o}));v.sel.value=n.format;v.sel.disabled=!!(n.builtin||n.ref);
   if(document.activeElement!==v.path)v.path.value=n.path||'';v.path.readOnly=!!(n.builtin||n.ref);if(document.activeElement!==v.title){v.title.value=n.title||'';v.title.placeholder='Title (auto: '+(n.autoTitle||'—')+')'}
-  const st=statusOf(n),cnt=nodeCount(n,c),bits=['<span class="st-'+st+'">● '+STATUS[st]+'</span>','Records: <b>'+cnt.toLocaleString()+'</b>','Errors: <b>'+((n.errorCount|0).toLocaleString())+'</b>'];if(n.match)bits.push('Matched '+n.match.matched+' / unmatched '+n.match.unmatched+(n.match.ambiguous?' / ambiguous '+n.match.ambiguous:'')+(n.match.duplicated?' / duplicated '+n.match.duplicated:''));
+  const st=statusOf(n),cnt=nodeCount(n,c),bits=['<span class="st-'+st+'">● '+STATUS[st]+'</span>','Records: <b>'+cnt.toLocaleString()+'</b>','Errors: <b>'+((n.errorCount|0).toLocaleString())+'</b>'];{const bn=base(n);if(bn.builtin&&bn.groups){const I=idx(c);bits.push('Groups: '+bn.groups.map(g=>g+' '+(I.groups.get(g)||new Set()).size+((bn.groupsOff||[]).includes(g)?' (off)':'')).join(' · '))}else if(bn.builtin&&bn.type==='str')bits.push('Subset of structures.tsv.gz · AlphaFold 3 · condition '+bn.key)}if(n.match)bits.push('Matched '+n.match.matched+' / unmatched '+n.match.unmatched+(n.match.ambiguous?' / ambiguous '+n.match.ambiguous:'')+(n.match.duplicated?' / duplicated '+n.match.duplicated:''));
   v.stat.innerHTML=bits.join(' · ');v.warn.textContent=[n.error,n.statusNote,n.ref?'Duplicate of "'+(node(n.ref)?.title||'removed source')+'"':''].filter(Boolean).join(' · ');v.warn.hidden=!v.warn.textContent;
   v.el.querySelector('.r7-port.in').classList.toggle('na',n.type==='seq');}
  drawLinks();renderReport()}
