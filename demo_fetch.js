@@ -51,10 +51,41 @@ const bodyOf = init => { try { return init && typeof init.body === 'string' ? JS
 const sameSet = (a, b) => a.length === b.length && new Set(a).size === new Set(b).size && a.every(x => new Set(b).has(x));
 
 /* ---- frames (SomaTO) ---- */
+/* A composite selection ("protein or lipid", "all") is not a stored key; it is the union of stored components at the same frame. */
+function compositeOf(sets, sel) {
+  const names = Object.keys(sets), parts = sel === 'all' ? names : sel.split(/\s+or\s+|\s*[,;]\s*/).map(x => x.trim()).filter(Boolean);
+  return parts.length > 1 && parts.every(p => sets[p]) && new Set(parts).size === parts.length ? parts : null;
+}
+function pickComposite(m, sid, sets, parts, time) {
+  const picks = parts.map(p => pickFrame(m, sid, p, time));
+  const bad = picks.find(x => !x || x.error || x.none); if (bad) return bad;
+  return {files: picks.map(x => x.file), time: picks[0].time, composite: parts};
+}
+/* Merge stored EIDOS01 packets of the same frame into one packet: residues/atoms concatenated, name and element dictionaries re-indexed, same coordinate basis (checked by box). */
+function mergeEidos(bufs) {
+  const dec = new TextDecoder(), T = {f4: Float32Array, u4: Uint32Array, u2: Uint16Array, u1: Uint8Array};
+  const ps = bufs.map(b => { const dv = new DataView(b), n = dv.getUint32(8, true), meta = JSON.parse(dec.decode(new Uint8Array(b, 16, n))), arr = {}; for (const [k, f] of Object.entries(meta.fields)) arr[k] = new T[f.dtype](b, 16 + n + f.offset, f.bytes / T[f.dtype].BYTES_PER_ELEMENT); return {meta, arr}; });
+  const box0 = JSON.stringify(ps[0].meta.box); if (ps.some(p => JSON.stringify(p.meta.box) !== box0)) throw new Error('Components of one frame have different boxes; refusing to merge');
+  const names = [], elems = [], mapOf = (list, dst) => list.map(x => { let i = dst.indexOf(x); if (i < 0) { i = dst.length; dst.push(x); } return i; });
+  const rt = [], atomRes = [], atomName = [], element = [], plddt = [], xyz = [], ca = []; let roff = 0;
+  for (const p of ps) { const nm = mapOf(p.meta.atom_names, names), em = mapOf(p.meta.elements, elems);
+    for (const v of p.arr.atom_res) atomRes.push(v + roff); for (const v of p.arr.atom_name) atomName.push(nm[v]); for (const v of p.arr.element) element.push(em[v]);
+    for (const v of p.arr.res_plddt) plddt.push(v); for (const v of p.arr.xyz) xyz.push(v); for (const v of p.arr.ca) ca.push(v); rt.push(...p.meta.residue_table); roff += p.meta.residue_table.length; }
+  if (names.length > 65535 || elems.length > 255) throw new Error('Merged dictionaries too large');
+  const spec = [['atom_res', 'u4', [atomRes.length], new Uint32Array(atomRes)], ['atom_name', 'u2', [atomName.length], new Uint16Array(atomName)], ['element', 'u1', [element.length], new Uint8Array(element)], ['res_plddt', 'f4', [plddt.length], new Float32Array(plddt)], ['xyz', 'f4', [xyz.length / 3, 3], new Float32Array(xyz)], ['ca', 'f4', [ca.length / 3, 3], new Float32Array(ca)]];
+  const fields = {}; let off = 0; for (const [k, dt, shape, a] of spec) { off += (4 - off % 4) % 4; fields[k] = {offset: off, dtype: dt, shape, bytes: a.byteLength}; off += a.byteLength; }
+  const m0 = ps[0].meta, meta = {...m0, atoms: atomRes.length, residues: rt.length, atom_names: names, elements: elems, residue_table: rt, selection: ps.map(p => p.meta.selection).join(' or '), translated_selection: ps.map(p => p.meta.translated_selection || p.meta.selection).join(' or '), topology_id: ps.map(p => p.meta.topology_id).join('+'), merged_components: ps.map(p => ({selection: p.meta.selection, atoms: p.meta.atoms, residues: p.meta.residue_table.length})), fields};
+  let head = new TextEncoder().encode(JSON.stringify(meta)); const pad = (4 - head.length % 4) % 4; if (pad) { const h = new Uint8Array(head.length + pad); h.set(head); h.fill(32, head.length); head = h; }
+  const out = new Uint8Array(16 + head.length + off), dv = new DataView(out.buffer); out.set(new Uint8Array(bufs[0], 0, 8), 0); dv.setUint32(8, head.length, true); dv.setUint32(12, off, true); out.set(head, 16);
+  for (const [k, , , a] of spec) out.set(new Uint8Array(a.buffer, a.byteOffset, a.byteLength), 16 + head.length + fields[k].offset);
+  return out.buffer;
+}
+async function frameBytes(f) { return f.files ? mergeEidos(await Promise.all(f.files.map(x => file(x, 'bin')))) : file(f.file, 'bin'); }
 function pickFrame(m, sid, selection, time) {
   const sets = m.frames[sid]; if (!sets) return null;
   const sel = String(selection || '').trim().toLowerCase();
   const slot = sets[sel] || (sel === '' ? Object.values(sets)[0] : null);
+  if (!slot) { const comp = compositeOf(sets, sel); if (comp) return pickComposite(m, sid, sets, comp, time); }
   if (!slot) return {error: 'Selection "' + selection + '" is not in the demo data. Available: ' + Object.keys(sets).join(', ')};
   const info = m.notes.somato?.[sid]; const half = info ? info.dt_ps * info.stride / 2 + 1e-6 : Infinity;
   let best = 0, d = Infinity;
@@ -66,7 +97,7 @@ async function framesBatch(m, sid, body) {
   const parts = [], index = []; let off = 0;
   for (const t of body.times || []) {
     const f = pickFrame(m, sid, body.selection, +t); if (!f || f.error || f.none) throw new Error(f?.error || 'Frame outside the recorded range');
-    const buf = new Uint8Array(await file(f.file, 'bin')); parts.push(buf); index.push({time: +t, offset: off, length: buf.length}); off += buf.length;
+    const buf = new Uint8Array(await frameBytes(f)); parts.push(buf); index.push({time: +t, offset: off, length: buf.length}); off += buf.length;
   }
   const head = enc.encode(JSON.stringify({frames: index})), out = new Uint8Array(8 + head.length + off), dv = new DataView(out.buffer);
   dv.setUint32(0, parts.length, true); dv.setUint32(4, head.length, true); out.set(head, 8); let o = 8 + head.length; for (const p of parts) { out.set(p, o); o += p.length; }
@@ -155,7 +186,7 @@ async function route(method, path, query, body) {
   if ((mt = path.match(/^\/api\/somato\/frame\/([^/]+)$/))) {
     const sid = decodeURIComponent(mt[1]), t = +(body?.time ?? m.notes.somato?.[sid]?.t0_ps ?? 0), f = pickFrame(m, sid, body?.selection, t);
     if (!f) return NA('unknown system'); if (f.error) return J({detail: f.error}, 400); if (f.none) return new Response(null, {status: 204});
-    return B(await file(f.file, 'bin'));
+    try { return B(await frameBytes(f)); } catch (e) { return J({detail: String(e.message || e)}, 400); }
   }
   if ((mt = path.match(/^\/api\/somato\/frames\/([^/]+)$/))) { try { return B(await framesBatch(m, decodeURIComponent(mt[1]), body || {})); } catch (e) { return J({detail: String(e.message || e)}, 400); } }
   const somaHit = (kind) => (m.notes.somato_analyze2 || []).find(t => t.status === 'AVAILABLE' && t.sid === body?.sid && t.kind === kind && ['selection_text', 'fit_selection', 'fit', 'feature', 'group_a', 'group_b', 'axis', 'center_method', 'step'].every(k => body?.[k] === undefined || body[k] === null || body[k] === '' || String(body[k]) === String(t.body[k] ?? '')));
