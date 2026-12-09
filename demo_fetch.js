@@ -223,7 +223,12 @@ async function route(method, path, query, body) {
     const rec = m.notes.showgn || {}, ids = (body?.ids || []).map(String);
     if (!(sameSet(ids, rec.ids || []) && String(body?.reference || '') === String(rec.reference || ''))) { try { const rj0 = await file(m.jobs[key], 'json'); const rr = await window.DEMO_R62.compute(mt[1], body, structuredClone(rj0.result)); const jid = 'r62-' + Math.random().toString(36).slice(2); jobs.set(jid, {id: jid, status: 'done', progress: 1, message: 'Complete', result: rr}); return J({id: jid, status: 'queued'}); } catch (e) { if (e.na) return NA(e.message); throw e; } }
     const r = await startJob(key); return r || NA(mt[1].toUpperCase() + ' (not recorded)'); }
-  if (path === '/api/showgun/analyze' || path.startsWith('/api/import') || path.startsWith('/api/load/') || path === '/api/python' || path.startsWith('/api/console127') || path === '/api/blast127' || path.startsWith('/api/sequence-space140') || path === '/api/analysis143/combine' || path.startsWith('/api/feedback/') || path.startsWith('/api/workspace121') || path.startsWith('/api/render/') || path.startsWith('/api/export')) return NA(path);
+  if (path === '/api/analysis143/combine') {   // browser-side combine of the per-System results (the desktop server does the same: concatenate records, keep systems/windows/pbc)
+    if (!Array.isArray(body?.records) || !Array.isArray(body?.systems)) return J({detail: 'combine needs records and systems'}, 400);
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join('');
+    return J({id: hex, kind: body.kind, title: body.analysis_title, analysis_title: body.analysis_title, records: body.records, systems: body.systems, ...(body.windows ? {windows: body.windows} : {}), ...(body.pbc ? {pbc: body.pbc} : {}), source: 'browser-combine', n_records: body.records.length});
+  }
+  if (path === '/api/showgun/analyze' || path.startsWith('/api/import') || path.startsWith('/api/load/') || path === '/api/python' || path.startsWith('/api/console127') || path === '/api/blast127' || path.startsWith('/api/sequence-space140') || path.startsWith('/api/feedback/') || path.startsWith('/api/workspace121') || path.startsWith('/api/render/') || path.startsWith('/api/export')) return NA(path);
   if (path === '/api/sequences/reference') {
     const raw = String(body?.text || '').trim(), parts = raw.split(/\r?\n/), header = parts[0]?.startsWith('>') ? parts.shift().slice(1) : '';
     const sequence = (header ? parts : [raw]).join('').replace(/\s/g, '').toUpperCase();

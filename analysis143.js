@@ -96,14 +96,20 @@ export function readParameters143(container, parameters) {
   return values;
 }
 
-function readTitle(root) {
+function readTitle(root, fallback) {
   const input = find(root, '#somaAnalysisTitle143');
-  const title = (input?.value || '').trim();
+  let title = (input?.value || '').trim();
+  if (!title && fallback) { title = String(fallback).slice(0, 120); if (input) input.value = title; }   // empty Title -> automatic name, never an error
   if (!title || title.length > 120) {
     input?.focus();
-    throw Error('Enter an Analysis Title (1–120 characters) before Compute');
+    throw Error('Analysis Title must be 1–120 characters');
   }
   return title;
+}
+function autoTitle(ctrl, kindEl) {
+  const label = kindEl?.selectedOptions?.[0]?.textContent?.trim() || kindEl?.value || 'Analysis';
+  const n = (ctrl.s.analysisHistory?.length || 0) + 1;
+  return label + ' / ' + (ctrl.systems.length > 1 ? ctrl.systems.length + ' systems' : (ctrl.systems[0]?.name || 'system')) + ' #' + n;
 }
 
 function colorArray(value, index) {
@@ -258,7 +264,7 @@ export function installSomaAnalysis143(ctrl) {
   }, {capture: true, signal: ctrl.signal});
 
   compute.onclick = safe(async () => {
-    const title = readTitle(root);
+    const title = readTitle(root, autoTitle(ctrl, kind));
     if (!ctrl.systems.length) throw Error('Load at least one System');
     ctrl.s.analysisKind143 = kind.value;
     ctrl.pause();
@@ -310,8 +316,8 @@ export function installSomaAnalysis143(ctrl) {
         }
         const result = await runJob(job, ctrl.signal, makeJobUI);
         resultKind = result.kind || resultKind;
-        if (result.pbc) pbcs.push({...result.pbc, system: result.pbc.system || system.id, system_name: result.pbc.system_name || system.name});
-        if (result.window) windows.push({...result.window, system: result.window.system || system.id, system_name: result.window.system_name || system.name});
+        if (result.pbc) pbcs.push({...result.pbc, source_system: result.pbc.system, system: system.id, system_name: system.name});   // r9: the recorded job's own id is provenance only; everything keyed by the public System id
+        if (result.window) windows.push({...result.window, source_system: result.window.system, system: system.id, system_name: system.name});
         const rows = result.records || (result.times_ps && result.rmsd ? result.times_ps.map((time, frame) => ({frame, time, time_ps: time, rmsd: result.rmsd[frame]})) : []);
         for (const row of rows) { const raw = String(row.id ?? row.frame ?? all.length); all.push({...row, id: raw.startsWith(system.id + ':') ? raw : `${system.id}:${raw}`, system: system.id, system_name: system.name, system_index136: index}); }   // E3: the built-in RMSD rows already carry '<sid>:<frame>'
       }
@@ -333,7 +339,7 @@ export function installSomaAnalysis143(ctrl) {
     event.preventDefault();
     event.stopImmediatePropagation();
     safe(async () => {
-      const title = readTitle(root);
+      const title = readTitle(root, autoTitle(ctrl, find(root, '#somaAnalysisKind') || root.querySelector('.soma-analysis select')));
       const previous = ctrl.currentAnalysis?.id;
       const original = button.onclick;
       await original?.call(button, event);
