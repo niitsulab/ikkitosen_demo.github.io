@@ -83,3 +83,9 @@
 .r7-counts>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px}.r7-counts span{white-space:nowrap}.r7-counts b{overflow-wrap:anywhere}
 .r7-nb{gap:5px}
 .r7-viewonly .r7-canvas{cursor:default}.r7-viewonly .r7-sep{display:none}
+/* r8 */
+.r7-node.collapsed .r7-nb>*:not(.r7-stat){display:none}
+.r7-foot.r7-fcol .r7-report{display:none}
+.r7-foot .r7-report{max-height:180px;overflow:auto}
+.r7-pr.r7-grp{margin-left:22px;opacity:.95;font-size:.92em}
+.r7-scope{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:.9em}.r7-scope select{flex:1;min-width:0}
