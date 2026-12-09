@@ -41,8 +41,8 @@ document.head.append(css);
     await Promise.all([one('/api/models?limit=20000&offset=0'), one('/api/somato/systems'), one('assets/r4/adk_wt_refs.png'), one('assets/r4/cctm_systems.png')]);
     window.__r4Prefetch = {files: n, bytes, ms: Math.round(performance.now() - t0)};
     const go = modal && modal.querySelector('.go');
-    if (n < 4) { if (go) { go.disabled = false; go.dataset.retry = '1'; go.textContent = 'Retry'; } st().textContent = 'Could not fetch the demo data files (' + n + ' of 4 reachable). Check the connection and press Retry.'; st().classList.add('err'); return; }
-    if (go) { go.disabled = false; delete go.dataset.retry; go.textContent = 'Load Demo Data (' + H[active].app + ')'; } st().classList.remove('err');
+    if (n < 4) { if (go) { go.disabled = false; go.dataset.retry = '1'; go.textContent = 'Retry'; go.focus(); } st().textContent = 'Could not fetch the demo data files (' + n + ' of 4 reachable). Check the connection and press Retry.'; st().classList.add('err'); return; }
+    if (go) { go.disabled = false; delete go.dataset.retry; go.textContent = 'Load Demo Data (' + H[active].app + ')'; if (modal && !modal.contains(document.activeElement) || document.activeElement === document.body) go.focus(); } st().classList.remove('err');
     st().textContent = 'Ready: ' + n + ' files, ' + (bytes / 1e6).toFixed(1) + ' MB prefetched in ' + window.__r4Prefetch.ms + ' ms. Nothing is loaded until you press Load.';
   }
   function render() {
