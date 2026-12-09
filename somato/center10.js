@@ -61,6 +61,7 @@ export function installCenter10(ctrl){
   if(!n)throw Error('empty: the selection matches no atoms in '+sys.name);
   return {center:[sx/n,sy/n,sz/n],atoms:n,residues:rs.size};
  };
+ ctrl.proteinRadius10=(packet,c)=>{const m=packet.meta,A=packet.arrays,rt=m.residue_table;let r=0;for(let i=0;i<m.atoms;i++){if(!rt[A.atom_res[i]]?.protein)continue;const d=Math.hypot(A.xyz[i*3]-c[0],A.xyz[i*3+1]-c[1],A.xyz[i*3+2]-c[2]);if(d>r)r=d;}return r+3;};
  // used by updateFrame; errors never escape (the last valid centre of the packet is used) and are reported once
  ctrl.centerFor10=(packet,sys)=>{try{const r=ctrl.computeCenter10(packet,sys);if(r){ctrl.centerInfo10[sys.id]={mode:s.centerMode,center:r.center,atoms:r.atoms,residues:r.residues};return r.center;}}catch(e){ctrl.centerInfo10[sys.id]={mode:s.centerMode,error:e.message};}return null;};
  const paintNote=()=>{const o=Object.entries(ctrl.centerInfo10).map(([id,v])=>{const nm=ctrl.systems.find(x=>x.id===id)?.name?.split(' (')[0]||id;return v.error?nm+': '+v.error:nm+': '+v.atoms+' atoms / '+v.residues+' residues, centre ('+v.center.map(x=>x.toFixed(1)).join(', ')+') A';});note.textContent=o.length?'Applied '+CENTER_MODES[s.centerMode]+' - '+o.join(' | '):'';};

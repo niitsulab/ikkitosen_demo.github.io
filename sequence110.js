@@ -61,7 +61,8 @@ export function orderSequenceRows(data,selectedIds=new Set(),sort={}){
 // With {sid,selection} the strip is a view of the SelectionController; without, getKeys/onChange(keys,final) are used (Align fit residues, consensus strip).
 export function installStrip(host,residues,getKeys,onChange,{align=false,signal,sid,selection}={}){
  host._stripAbort?.abort();const parentSignal=signal;host._stripAbort=new AbortController();parentSignal?.addEventListener('abort',()=>host._stripAbort?.abort(),{once:true});signal=host._stripAbort.signal;
- host.replaceChildren();host.classList.add('residue-strip110');host.style.touchAction='pan-x';
+ const keepScroll=host.scrollLeft;host.replaceChildren();host.classList.add('residue-strip110');requestAnimationFrame(()=>{host.scrollLeft=keepScroll});   // R10: a rebuild must not jump the track back to 0
+ host.style.touchAction='pan-x';
  const rs=residues.filter(r=>r.protein!==false),keys=rs.map(residueKey),multiChain=new Set(rs.map(r=>r.chain)).size>1&&!align&&rs.length>0,chainNo=new Map();if(multiChain)host.classList.add('by-chain143');
  let blk=null,cells=null;const segKeys=new Map();
  const buttons=rs.map((r,i)=>{if(multiChain&&(i===0||r.chain!==rs[i-1].chain)){const n=chainNo.size;chainNo.set(r.chain,n);blk=document.createElement('div');blk.className='segment-block143';blk.dataset.chain=r.chain;const seg=window.SEGLABEL?.(host,r.chain,n);const hd=document.createElement('button');hd.type='button';hd.className='chain-sep143';hd.dataset.segmentHeader='1';hd.tabIndex=-1;hd.textContent=seg||('Chain '+r.chain);hd.title='Select all residues of '+(seg||('chain '+r.chain));cells=document.createElement('div');cells.className='seg-cells143';blk.append(hd,cells);host.append(blk);segKeys.set(hd,[]);blk._hd=hd;}

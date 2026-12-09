@@ -47,7 +47,7 @@ export function installAlign10(ctrl){
  const host=root.querySelector('#somaDetailSequence143')||ctrl.sequenceRegion;
  let bar=root.querySelector('#somaSeqAlign10');
  if(host&&!bar){bar=el('div','soma-seq-align10');bar.id='somaSeqAlign10';
-  bar.innerHTML='<b>Align</b><button type="button" data-a10="on"></button><button type="button" data-a10="non"></button><small data-a10="note"></small>';
+  bar.innerHTML='<b>Align</b><button type="button" data-a10="on"></button><button type="button" data-a10="non"></button><b>Scroll</b><button type="button" data-a10="sync"></button><small data-a10="note"></small>';
   const first=host.querySelector('#systemSequences')||host.firstChild;host.insertBefore(bar,first);}
  ctrl.paintAlign10=()=>{
   if(!bar)return;const on=bar.querySelector('[data-a10=on]'),non=bar.querySelector('[data-a10=non]'),note=bar.querySelector('[data-a10=note]');
@@ -55,10 +55,13 @@ export function installAlign10(ctrl){
   non.textContent='Non-selected '+(s.alignUnselected137?'ON':'OFF');non.classList.toggle('active',!!s.alignUnselected137);non.setAttribute('aria-pressed',String(!!s.alignUnselected137));
   const sel=new Set(Array.isArray(s.sequenceSelected139)?s.sequenceSelected139:ctrl.systems.map(x=>x.id));const n=ctrl.systems.filter(x=>sel.has(x.id)).length;
   const refId=A.refId||ctrl.systems[0]?.id,ref=ctrl.systems.find(x=>x.id===refId);
+  const sy=bar.querySelector('[data-a10=sync]');sy.textContent='Sync scroll '+(s.syncScroll10!==false?'ON':'OFF');sy.classList.toggle('active',s.syncScroll10!==false);sy.setAttribute('aria-pressed',String(s.syncScroll10!==false));
   note.textContent=!s.align?'Alignment off: structures are shown in their stored coordinates.':(n===ctrl.systems.length?'Reference '+(ref?.name||'?')+'. All '+n+' Systems are Sequence-selected, so Non-selected has no extra effect.':'Reference '+(ref?.name||'?')+'. Fitting '+n+' selected System(s)'+(s.alignUnselected137?' and the non-selected ones.':' only.'));
  };
- bar?.addEventListener('click',e=>{const b=e.target.closest('[data-a10]');if(!b)return;if(b.dataset.a10==='on')ctrl.setAlign10(!s.align);else if(b.dataset.a10==='non')ctrl.setAlignUnselected10(!s.alignUnselected137);},{signal:ctrl.signal});
+ bar?.addEventListener('click',e=>{const b=e.target.closest('[data-a10]');if(!b)return;if(b.dataset.a10==='sync'){s.syncScroll10=s.syncScroll10===false;ctrl.paintAlign10();ctrl.changed();}else if(b.dataset.a10==='on')ctrl.setAlign10(!s.align);else if(b.dataset.a10==='non')ctrl.setAlignUnselected10(!s.alignUnselected137);},{signal:ctrl.signal});
  ctrl.paintAlign10();
+ // Sync scroll by RESIDUE POSITION (segment label + topology residue number of the left-most visible cell), never by scroll fraction
+ if(host){let busy=false;host.addEventListener('scroll',e=>{const strip=e.target;if(busy||s.syncScroll10===false||!strip.classList?.contains('by-chain143'))return;const hr=strip.getBoundingClientRect();const cell=[...strip.querySelectorAll('.residue')].find(c=>c.getBoundingClientRect().right>hr.left+1);if(!cell)return;const blk=cell.closest('.segment-block143'),seg=blk?.querySelector('.chain-sep143')?.textContent.split(' ')[0],auth=cell.querySelector('small')?.textContent;const off=cell.getBoundingClientRect().left-hr.left;busy=true;for(const o of host.querySelectorAll('.residue-strip110.by-chain143')){if(o===strip||!o.offsetParent)continue;const tgt=[...o.querySelectorAll('.segment-block143')].filter(b=>b.querySelector('.chain-sep143')?.textContent.split(' ')[0]===seg).flatMap(b=>[...b.querySelectorAll('.residue')]).find(c=>c.querySelector('small')?.textContent===auth);if(tgt){o.scrollLeft+=tgt.getBoundingClientRect().left-o.getBoundingClientRect().left-off;}}requestAnimationFrame(()=>{busy=false});},{capture:true,signal:ctrl.signal});}
  return ctrl;
 }
 
