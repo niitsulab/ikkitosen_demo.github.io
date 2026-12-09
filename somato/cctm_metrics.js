@@ -40,6 +40,7 @@ export function installCctmMetrics(ctrl){
    const combined=await fetch('/api/analysis143/combine',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'cctm_metric',analysis_title:title,records,systems,windows})}).then(r=>r.json());
    combined.metric=key;combined.metric_label=label;combined.provenance='Precomputed from the recorded MD trajectory CSV; not recomputed in the browser';
    ctrl.showAnalysis(combined,true);ctrl.changed();
+   setTimeout(()=>{const bs=[...root.querySelectorAll('button')].filter(b=>b.offsetParent&&['time',key].includes(b.textContent.trim()));const tm=bs.find(b=>b.textContent.trim()==='time'),mt=bs.find(b=>b.textContent.trim()===key);if(tm&&!tm.classList.contains('active'))tm.click();if(mt&&!mt.classList.contains('active'))mt.click()},200);   // two measures selected = time (x) vs metric (y) scatter; one measure would draw a 1-D distribution
   }catch(err){ctrl.notify?.(err.message)||console.error(err);throw err}finally{btn.disabled=false}
  },true);
 }
