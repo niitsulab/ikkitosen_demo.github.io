@@ -1,0 +1,401 @@
+{
+ "schema": "r8.1 node attachments (measured from data/bundle/*.tsv.gz)",
+ "predictor": "AlphaFold 3 2024.11 (MSA-free, custom templates, 10 recycles, 1 sample, seed 101)",
+ "conditions": {
+  "O": {
+   "file": "data/bundle/structures.tsv.gz",
+   "key": "structure_id",
+   "models": 401,
+   "unique_sequence_ids": 401,
+   "predicted_state": {
+    "O": 304,
+    "C": 65,
+    "out_of_range": 32
+   },
+   "status": {
+    "success": 401
+   },
+   "metrics": {
+    "plddt": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LIDNMP_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LIDNMP_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_CORE_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_CORE_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LID_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LID_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_NMP_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_NMP_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rotation_deg": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "dist_LID_CORE": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "dist_NMP_CORE": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "native_contacts_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "native_contacts_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "ranking_score": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    }
+   }
+  },
+  "C": {
+   "file": "data/bundle/structures.tsv.gz",
+   "key": "structure_id",
+   "models": 401,
+   "unique_sequence_ids": 401,
+   "predicted_state": {
+    "C": 346,
+    "out_of_range": 47,
+    "O": 7,
+    "ambiguous": 1
+   },
+   "status": {
+    "success": 401
+   },
+   "metrics": {
+    "plddt": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LIDNMP_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LIDNMP_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_CORE_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_CORE_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LID_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LID_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_NMP_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_NMP_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rotation_deg": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "dist_LID_CORE": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "dist_NMP_CORE": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "native_contacts_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "native_contacts_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "ranking_score": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    }
+   }
+  },
+  "U": {
+   "file": "data/bundle/structures.tsv.gz",
+   "key": "structure_id",
+   "models": 401,
+   "unique_sequence_ids": 401,
+   "predicted_state": {
+    "out_of_range": 244,
+    "C": 58,
+    "O": 98,
+    "ambiguous": 1
+   },
+   "status": {
+    "success": 401
+   },
+   "metrics": {
+    "plddt": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LIDNMP_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LIDNMP_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_CORE_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_CORE_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LID_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_LID_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_NMP_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rmsd_NMP_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "rotation_deg": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "dist_LID_CORE": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "dist_NMP_CORE": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "native_contacts_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "native_contacts_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "ranking_score": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    }
+   }
+  }
+ },
+ "sequences": {
+  "sequences.tsv.gz": {
+   "key": "sequence_id",
+   "records": 401,
+   "unique": 401,
+   "metrics": {
+    "mutation_count": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "wt_identity": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    }
+   }
+  },
+  "designs.tsv.gz": {
+   "key": "design_id",
+   "records": 401,
+   "sequence_id_in_sequences": 401,
+   "groups": {
+    "WT": 1,
+    "G01": 100,
+    "G02": 100,
+    "G03": 100,
+    "G04": 100
+   },
+   "metrics": {
+    "bin": {
+     "valid": 400,
+     "missing": 1,
+     "numeric": false
+    },
+    "temp": {
+     "valid": 300,
+     "missing": 101,
+     "numeric": true
+    },
+    "seed": {
+     "valid": 400,
+     "missing": 1,
+     "numeric": true
+    },
+    "wt_bias": {
+     "valid": 300,
+     "missing": 101,
+     "numeric": true
+    },
+    "mutation_count": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "source": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": false
+    }
+   }
+  },
+  "scores.tsv.gz": {
+   "key": "sequence_id",
+   "records": 401,
+   "sequence_id_in_sequences": 401,
+   "metrics": {
+    "nll_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "nll_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "delta_nll_O": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "delta_nll_C": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "mean_nll": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "worst_nll": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "nll_range": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "nll_O_sd_seeds": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "nll_C_sd_seeds": {
+     "valid": 401,
+     "missing": 0,
+     "numeric": true
+    },
+    "pareto": {
+     "valid": 400,
+     "missing": 1,
+     "numeric": false
+    }
+   }
+  }
+ }
+}

@@ -89,3 +89,4 @@
 .r7-foot .r7-report{max-height:180px;overflow:auto}
 .r7-pr.r7-grp{margin-left:22px;opacity:.95;font-size:.92em}
 .r7-scope{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:.9em}.r7-scope select{flex:1;min-width:0}
+.r7-att{margin-top:6px;font-size:.85em}.r7-att summary{cursor:pointer;opacity:.85}.r7-attb div{margin:3px 0;line-height:1.35;word-break:break-word}

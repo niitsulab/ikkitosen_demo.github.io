@@ -30,7 +30,7 @@ async function ensemble(body){unlock();const kind=String(body?.kind||''),o=body?
   return null}
 /* ---- sequence-space140/analyze (ESM-PCA / tSNE / UMAP) ---- */
 async function space(body){unlock();const o=body?.options||{},ids=(body?.ids||[]).map(String),method=String(o.method||'pca');await AN().ready();const sc=scope(ids);
-  if(sc.sequenceCount<3)throw new NA('Choose at least 3 unique sequences');
+  if(sc.sequenceCount<3)throw new NA('Choose at least 3 unique sequences; the current Source / Group filter leaves '+sc.sequenceCount);
   const cd=await coords(),dd=AN().data(),ref=[...sc.bySid.keys()].find(s=>(dd.group.get(s)||[]).some(d=>d.group==='WT'))||sc.sids[0];
   let pc=null;if(method==='pca')pc=await AN().pca({sids:sc.sids,k:3});const EM=await AN().embeddings(),dim=EM.meta.dim,ev=s=>EM.data.subarray(EM.row.get(s)*dim,(EM.row.get(s)+1)*dim),er=ev(ref),nr=Math.hypot(...er),cosr=s=>{const a=ev(s);let d=0,n=0;for(let j=0;j<dim;j++){d+=a[j]*er[j];n+=a[j]*a[j]}return d/(Math.sqrt(n)*nr)};
   const recs=sc.sids.map((sid,i)=>{const d0=(dd.group.get(sid)||[])[0]||{},sc0=dd.scores.get(sid)||{},c=cd.get(sid)||{};const r={id:sc.bySid.get(sid).rep,name:sid,source:d0.source||'design',group:d0.group||'?',length:214,esm_similarity_reference:cosr(sid),identity_reference:+sc0.wt_identity,pca_x:NaN,pca_y:NaN,tsne_x:+c.tsne1,tsne_y:+c.tsne2,umap_x:+c.umap1,umap_y:+c.umap2};
