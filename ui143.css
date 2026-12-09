@@ -402,3 +402,9 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
 .fit10 .fit10-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.fit10 button.active{outline:1px solid var(--accent,#5ed6c5)}
 
 .soma-registry10{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;font-size:12px}.soma-registry10 select{max-width:340px}
+
+/* R10 S10-07: the Analysis tab lays out by the available detail height: chips, legend and graph first, the less used rows (actions, window, frame, size) below; the graph never exceeds what the panel can show */
+.soma-analysis{display:flex;flex-direction:column}
+.soma-analysis>#somaVariables{order:1}.soma-analysis>.soma-system-legend137{order:2}.soma-analysis>.plot-holder{order:3;height:clamp(120px,calc(var(--soma-detail-height,340px) - 210px),220px)!important;min-height:120px}
+.soma-analysis>.radius-holder110{order:4}.soma-analysis>.graph-actions{order:5}.soma-analysis>.analysis-window{order:6}.soma-analysis>.soma-frame-picker142{order:7}.soma-analysis>#graphSizeBar{order:8}
+.soma-registry10 [data-r=info]{flex-basis:100%;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
