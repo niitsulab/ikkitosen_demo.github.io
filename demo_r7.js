@@ -119,12 +119,14 @@ async function loadFile(n,file){const c=C(),f=fmt(n.format);n.status='loading';n
   if(other){n.dupFile=true;n.statusNote='Same content as "'+other.title+'" — treated as duplicated; unique counts are not doubled.'}
   saveRec(n);
  }catch(e){n.status='error';n.error=String(e.message||e).slice(0,200);n.errorCount=Math.max(1,n.errorCount|0)}
- finally{commit(c)}}
+ finally{if(n.type==='ext'&&!n.builtin&&n.status==='loaded'&&!S.conns.some(x=>x.to===n.id)){const a=S.nodes.find(x=>x.id==='seq-adk')||S.nodes.find(x=>x.type==='seq'&&x.builtin);if(a)S.conns.push({id:'c-'+Math.random().toString(36).slice(2,9),from:a.id,to:n.id,auto:true,rule:'auto: model_id, then sequence_id'})}/* R10: a loaded Extra data node is connected to the main Sequences node; deleting this Connection removes the data from analysis and export */commit(c)}}
 /* ---------------- mapping stats ---------------- */
+/* R10 G10-02: the model ids an Extra-data record target t reaches through ONE source node (null = not covered) */
+function srcCover(a,I){const mem=a.type==='seq'||a.type==='str'?members(a,I):new Set();if(a.type==='str')return t=>t.type==='model'?(mem.has(t.id)?[t.id]:null):((I.seqModels.get(t.id)||[]).filter(id=>mem.has(id)).length?(I.seqModels.get(t.id)||[]).filter(id=>mem.has(id)):null);return t=>t.type==='model'?(mem.has(I.sidOf.get(t.id))?[t.id]:null):(mem.has(t.id)?(I.seqModels.get(t.id)||[]):null)}
 function connStats(cn){const c=C(),a=node(cn.from),b=node(cn.to);if(!a||!b||!ready)return null;const I=idx(c),res={matched:0,unmatched:0,ambiguous:0,duplicated:0,invalid:0,targets:0};
  if(a.type==='seq'&&b.type==='str'){const sids=members(a,I),models=members(b,I);for(const sid of sids){const ms=(I.seqModels.get(sid)||[]).filter(id=>models.has(id));if(ms.length)res.matched++;else res.unmatched++;res.targets+=ms.length}res.invalid=(a.match?.invalid|0);res.duplicated=(a.match?.duplicated|0);res.unit='sequences'}
  else if(b.type==='ext'){const m=base(b);if(m.builtin){const src=members(a,I);let n=0;if(a.type==='seq'){const tgtModel=m.target==='model';for(const sid of src){n++;res.targets+=tgtModel?(I.seqModels.get(sid)||[]).length:1}res.matched=n}else{for(const id of src){n++}res.matched=n;res.targets=n}res.unit=a.type==='seq'?'sequences':'models'}
-  else{const mm=b.match||{};Object.assign(res,{matched:mm.matched|0,unmatched:mm.unmatched|0,ambiguous:mm.ambiguous|0,duplicated:mm.duplicated|0,invalid:mm.invalid|0,targets:b.count|0});res.unit='records'}}
+  else{const mm=b.match||{};const cov=srcCover(a,I);let hit=0,miss=0,tg=new Set();for(const r of (b.rec||[])){if(r.ambiguous)continue;const ok=cov(r.t);if(ok){hit++;for(const m of ok)tg.add(m)}else miss++}Object.assign(res,b.rec?{matched:hit,unmatched:(mm.unmatched|0)+miss,ambiguous:mm.ambiguous|0,duplicated:mm.duplicated|0,invalid:mm.invalid|0,targets:tg.size}:{matched:mm.matched|0,unmatched:mm.unmatched|0,ambiguous:mm.ambiguous|0,duplicated:mm.duplicated|0,invalid:mm.invalid|0,targets:b.count|0});res.unit='records'}}
  else res.invalid=1;return res}
 const validPair=(a,b)=>(a.type==='seq'&&(b.type==='str'||b.type==='ext'))||(a.type==='str'&&b.type==='ext');
 /* ---------------- commit / filters ---------------- */
@@ -269,14 +271,16 @@ function formatDialog(nodeId){const n=node(nodeId);document.getElementById('r7Fo
  d.append(el('h3',{},'Add Data Format'),el('p',{className:'note'},'Registering a format only describes how to read it. Files are readable only if the chosen parser exists in this build; otherwise they are reported as Unsupported.'),lab('Format name',f.name),lab('Tool name',f.tool),lab('Data type',f.type),lab('File extensions',f.exts),lab('Parser / Adapter',f.parser),lab('ID extraction rule',el('span',{},f.idRule,f.idArg)),lab('Chain mapping',f.chain),lab('Optional metadata',f.meta),lab('Description',f.desc),err,el('div',{className:'row demo-r5-actions'},cancel,save1));
  (ED?.root||document.body).append(d);d.showModal();f.name.focus()}
 /* ---------------- extra columns for CSV export ---------------- */
-function extraCols(){const c=C();if(!on())return null;const I=idx(c),nodes=S.nodes.filter(n=>n.type==='ext'&&n.enabled&&!n.builtin&&n.rec&&n.status==='loaded');if(!nodes.length)return null;const heads=[],by=new Map();
- for(const n of nodes)for(const k of n.keys||[]){const h='extra:'+n.title+':'+k;heads.push(h)}
- for(const n of nodes)for(const r of n.rec){if(r.ambiguous)continue;const ids=r.t.type==='model'?[r.t.id]:(I.seqModels.get(r.t.id)||[]);for(const id of ids){const o=by.get(id)||{};for(const k of n.keys||[])o['extra:'+n.title+':'+k]=r.p[k];by.set(id,o)}}
+function extraCols(){const c=C();if(!on())return null;const I=idx(c),nodes=S.nodes.filter(n=>n.type==='ext'&&n.enabled&&!n.builtin&&n.rec&&n.status==='loaded'),heads=[],by=new Map();
+ /* R10: Extra data only reaches analysis/export through an ACTIVE connection (enabled source node); a disconnected node contributes nothing. Columns are keyed by the node's internal id, the title is display only; first record wins on duplicate keys; empty cells stay missing. */
+ const live=nodes.map(n=>({n,srcs:S.conns.filter(cn=>cn.to===n.id).map(cn=>node(cn.from)).filter(a=>a&&a.enabled&&(a.type==='seq'||a.type==='str'))})).filter(x=>x.srcs.length);if(!live.length)return null;
+ for(const {n,srcs} of live){const head=k=>'extra:'+n.title+':'+k;for(const k of n.keys||[])heads.push(head(k));const covs=srcs.map(a=>srcCover(a,I)),seen=new Set();
+  for(const r of n.rec){if(r.ambiguous)continue;const key=r.t.type+':'+r.t.id;if(seen.has(key))continue;seen.add(key);const ids=new Set();for(const cv of covs){const m=cv(r.t);if(m)for(const x of m)ids.add(x)}for(const id of ids){const o=by.get(id)||{};for(const k of n.keys||[]){const v=r.p[k];if(v!==''&&v!=null)o[head(k)]=v}by.set(id,o)}}}
  return {heads,row:id=>by.get(id)||{}}}
 /* ---------------- install ---------------- */
 function install(c){if(c.__r7||!c.rows?.length||!c.root.querySelector('#pickFiltered')||!window.DEMO_R6||!R5()?.unavailable)return;c.__r7=true;ensureState(c);renderPanel(c);commit(c);
  setInterval(()=>{if(c.closed)return;if(!document.getElementById('r7Panel'))renderPanel(c);updateCounts(c);syncSelects()},800)}
 setInterval(()=>{const c=C();if(window.IKKI?.module==='showgun'&&c&&!c.closed)install(c)},700);
 function sets(){const c=C();if(!on())return null;const I=idx(c),e=enabled(c),fa=c.demoFilteredAll||c.filtered||[],sel=[...c.selected];const A=s=>[...s].sort();return {loadedSeq:A(e.all.size?e.all:I.seqModels.keys()),enabledSeq:A(e.seq),loadedModels:A(c.rows.map(r=>r.id)),enabledModels:A([...e.str].filter(id=>scopeOn(e,I,id))),enabledStructSources:A(e.str),matchingSeq:A(new Set(fa.map(x=>I.sidOf.get(x.id)))),matchingModels:A(fa.filter(x=>scopeOn(e,I,x.id)).map(x=>x.id)),pickedModels:A(sel),pickedSeq:A(new Set(sel.map(id=>I.sidOf.get(id)))),visiblePicked:A(sel.filter(id=>scopeOn(e,I,id)))}}
-window.DEMO_R7={sets,sidOf:id=>idx(C()).sidOf.get(id),on,modelOn,seqOn,listOn,off:()=>on()?enabled(C()).off:new Set(),extraCols,counts:()=>counts(C()),open:openEditor,close:closeEditor,state:()=>S,formats,idx:()=>idx(C()),stats:connStats,get rev(){return rev},addNode,connect,disconnect,removeNode,duplicate,loadFile,enabled:()=>enabled(C())};
+window.DEMO_R7={connStats,sets,sidOf:id=>idx(C()).sidOf.get(id),on,modelOn,seqOn,listOn,off:()=>on()?enabled(C()).off:new Set(),extraCols,counts:()=>counts(C()),open:openEditor,close:closeEditor,state:()=>S,formats,idx:()=>idx(C()),stats:connStats,get rev(){return rev},addNode,connect,disconnect,removeNode,duplicate,loadFile,enabled:()=>enabled(C())};
 })();
