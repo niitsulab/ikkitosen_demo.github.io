@@ -17,6 +17,25 @@ export function installAnalysisCount(ctrl){
     download(new Blob(['﻿'+out.join('\n')],{type:'text/csv;charset=utf-8'}),`analysis_view_${rows.length}_rows.csv`);
     notify.success(`${rows.length.toLocaleString()} rows exported`,{key:'ax-csv'});
   });
+  // R10.2 D23: export the values of what is picked (Rect / Lasso / click), at the right granularity
+  const sidOf=n=>/^[0-9a-f]{20}(_[OCU])?$/.test(n||'')?n.slice(0,20):n, condOf=n=>/_([OCU])$/.test(n||'')?RegExp.$1:'';
+  const mk=(id,text,title)=>Object.assign(document.createElement('button'),{type:'button',id,textContent:text,title});
+  const bM=mk('analysisExportPickedModels2','Export picked values - models (CSV)','One row per picked structure model (O/C/U kept separate) with every numeric analysis value at full precision');
+  const bS=mk('analysisExportPickedSeqs2','Export picked values - sequences (CSV)','One row per picked sequence ID. Only values that are identical for all of its models are written; model-specific values are in the models export');
+  btn.after(bM,bS);
+  const picked=()=>{const all=ctrl.values?.()||[];return all.filter(r=>ctrl.selected.has(r.id));};
+  const numKeys=rows=>[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>typeof r[k]==='number'&&!/^system_index/i.test(k))))];
+  const write=(rows,keys,name,what)=>{const out=[keys.join(',')];for(const r of rows)out.push(keys.map(k=>csvCell(typeof r[k]==='number'&&!Number.isFinite(r[k])?'':r[k])).join(','));download(new Blob(['\u{feff}'+out.join('\n')],{type:'text/csv;charset=utf-8'}),name);notify.success(what,{key:'ax-picked'});};
+  bM.onclick=notify.guard(async()=>{const rows=picked();if(!rows.length){notify.info('Nothing is picked (no file written). Pick models by clicking or with Rect / Lasso first.',{key:'ax-picked-empty'});return;}
+    const keys=numKeys(rows),head=['model_id','sequence_id','condition','population'];
+    const rr=rows.map(r=>({...r,model_id:r.id,sequence_id:sidOf(r.name||r.id),condition:condOf(r.name||r.id),population:r.population??''}));
+    write(rr,[...head,...keys],'picked_models_'+rows.length+'.csv',rows.length.toLocaleString()+' picked models exported');});
+  bS.onclick=notify.guard(async()=>{const rows=picked();if(!rows.length){notify.info('Nothing is picked (no file written).',{key:'ax-picked-empty'});return;}
+    const by=new Map();for(const r of rows){const s=sidOf(r.name||r.id);if(!by.has(s))by.set(s,[]);by.get(s).push(r);}
+    const allv=ctrl.values?.()||[],full=new Map();for(const r of allv){const s=sidOf(r.name||r.id);if(by.has(s)){if(!full.has(s))full.set(s,[]);full.get(s).push(r);}}
+    const keys=numKeys(rows),use=keys.filter(k=>[...full.values()].every(g=>g.every(r=>Object.is(r[k],g[0][k])))); /* constant over ALL models of the sequence, not only the picked ones */
+    const rr=[...by.entries()].map(([s,g])=>({...Object.fromEntries(use.map(k=>[k,g[0][k]])),sequence_id:s,n_models_picked:g.length,conditions:[...new Set(g.map(r=>condOf(r.name||r.id)))].join('|'),population:g[0].population??''}));
+    write(rr,['sequence_id','n_models_picked','conditions','population',...use],'picked_sequences_'+rr.length+'.csv',rr.length.toLocaleString()+' picked sequences exported ('+use.length+' sequence-level values; model-specific values omitted)');});
   let busy=false;
   const fix=()=>{ if(busy) return; const m=/^([\d,]+) records · (\d+) numeric variables · plot: first ([\d,]+), table: first ([\d,]+)$/.exec(count.textContent); if(!m) return;
     const total=+m[1].replace(/,/g,''), plot=+m[3].replace(/,/g,''), table=+m[4].replace(/,/g,'');
