@@ -90,6 +90,34 @@ export class Distribution {
     this.observer = new ResizeObserver(() => this.draw());
     this.observer.observe(canvas);
     const signal = this.abort.signal;
+    // R10.2 D08: wheel = zoom around the cursor, Shift+drag = pan. State lives in this instance only (each plot has its own range).
+    canvas.addEventListener('wheel', event => {
+      if (!this.extent || !this.axes.length || !this.pw) return;
+      const rect = canvas.getBoundingClientRect(), px = event.clientX-rect.left, py = event.clientY-rect.top;
+      if (px < this.pad.l || px > this.pad.l+this.pw || py < this.pad.t || py > this.pad.t+this.ph) return;
+      event.preventDefault();
+      const f = event.deltaY < 0 ? .8 : 1.25, ex = this.extent.x, ey = this.extent.y;
+      const xv = ex[0]+(px-this.pad.l)/this.pw*(ex[1]-ex[0]);
+      const settings = {xRange:[xv-(xv-ex[0])*f, xv+(ex[1]-xv)*f]};
+      if (this.axes.length === 2) { const yv = ey[1]-(py-this.pad.t)/this.ph*(ey[1]-ey[0]); settings.yRange = [yv-(yv-ey[0])*f, yv+(ey[1]-yv)*f]; }
+      try { this.configure(settings); } catch {}
+    }, {signal, passive:false});
+    canvas.addEventListener('pointermove', event => {
+      if (!this.panning) return;
+      const p = this.panning, dx = event.clientX-p.x, dy = event.clientY-p.y;
+      const settings = {xRange:[p.ex[0]-dx/this.pw*(p.ex[1]-p.ex[0]), p.ex[1]-dx/this.pw*(p.ex[1]-p.ex[0])]};
+      if (this.axes.length === 2) settings.yRange = [p.ey[0]+dy/this.ph*(p.ey[1]-p.ey[0]), p.ey[1]+dy/this.ph*(p.ey[1]-p.ey[0])];
+      try { this.configure(settings); } catch {}
+    }, {signal});
+    const endPan = () => { this.panning = null; };
+    canvas.addEventListener('pointerup', endPan, {signal});
+    canvas.addEventListener('pointercancel', endPan, {signal});
+    canvas.addEventListener('pointerdown', event => {
+      if (!event.shiftKey || event.button !== 0 || !this.extent || !this.axes.length) return;
+      event.stopImmediatePropagation();
+      this.panning = {x:event.clientX, y:event.clientY, ex:[...this.extent.x], ey:[...this.extent.y]};
+      canvas.setPointerCapture?.(event.pointerId);
+    }, {signal});
     canvas.addEventListener('pointerdown', event => {
       const rect = canvas.getBoundingClientRect();
       this.start = [event.clientX - rect.left, event.clientY - rect.top];
