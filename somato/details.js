@@ -134,4 +134,16 @@ export function installGraphSize(ctrl){
   h.addEventListener('change',()=>{ g.height=h.value; paint(); h.value=g.height; commit(); },{signal:ctrl.signal});
   bar.querySelector('#graphSizeReset').addEventListener('click',()=>{ g.width=100; g.height=220; paint(); w.value=100; h.value=220; commit(); },{signal:ctrl.signal});
   paint(); w.value=g.width; h.value=g.height;
+  // R10.2 D19: Reset view + current-time cursor on the analysis graph (the plot already has wheel zoom and Shift+drag pan)
+  const rv=make('button',{type:'button',id:'graphViewReset',textContent:'Reset view',title:'Restore the full time / value range of the graph'});
+  bar.querySelector('#graphSizeReset').after(rv);
+  rv.addEventListener('click',()=>{const a=ctrl.analysisPlot;if(!a)return;a.settings.xRange=null;a.settings.yRange=null;a.draw();},{signal:ctrl.signal});
+  const hook=()=>{const a=ctrl.analysisPlot;if(!a||a._cursor143)return;a._cursor143=true;const base=a.draw.bind(a);
+    a.draw=function(){base();try{const st=a.state,t=ctrl.s.time;if(!st||!st.axes||st.axes[0]!=='time'||!Number.isFinite(t)||!a.pw)return;
+      const [x0,x1]=st.extent.x;if(!(t>=x0&&t<=x1))return;const dpr=Math.min(devicePixelRatio||1,2),ctx=a.ctx,x=st.pad.l+(t-x0)/(x1-x0)*st.plotWidth;
+      ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.strokeStyle='#e8b04a';ctx.lineWidth=1.5;ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(x,st.pad.t);ctx.lineTo(x,st.pad.t+st.plotHeight);ctx.stroke();ctx.restore();
+      a.cursorX=x;}catch(e){console.error(e);}};};
+  hook();
+  const sa=ctrl.showAnalysis;if(sa)ctrl.showAnalysis=(...x)=>{const r=sa.apply(ctrl,x);hook();ctrl.analysisPlot?.draw?.();return r;};
+  const rf=ctrl.requestFrame;if(rf)ctrl.requestFrame=async(...x)=>{const r=await rf.apply(ctrl,x);ctrl.analysisPlot?.draw?.();return r;};
 }
