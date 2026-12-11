@@ -10,7 +10,9 @@ const LABELS = {
 };
 /** E5: registry metrics get a readable name (column picker); unknown keys still print as themselves */
 export const setLabel = (key, text) => { if (key && text) LABELS[key] = String(text); };
-export const label = key => LABELS[key] || (/^pc\d+$/i.test(key) ? String(key).toUpperCase() : key);
+/* R10.2 D02: internal snake_case names are shown as plain words; the original key stays available as a tooltip (title) on the metric buttons */
+const humanize = key => { const s = String(key); return /^[a-z0-9]+(_[a-z0-9]+)+$/.test(s) ? s.replace(/_/g,' ').replace(/^./, c => c.toUpperCase()) : s; };
+export const label = key => LABELS[key] || (/^pc\d+$/i.test(key) ? String(key).toUpperCase() : humanize(key));
 
 const xml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&apos;'
