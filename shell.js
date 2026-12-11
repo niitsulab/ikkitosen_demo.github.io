@@ -1,4 +1,4 @@
-import {ask} from './core/dialogs.js';
+import {ask} from './core/dialogs.js';import {installAriaSync101} from './core/aria_sync101.js';
 import {installConsole127} from './console127.js';
 import {operationLog121,operationCapture121,previousBrowser121} from './shell121.js';
 import {preferences120} from './storage120.js';
@@ -9,7 +9,7 @@ import * as v2theme from './core/theme.js';import {prefs} from './core/prefs.js'
 
 let product='IkkiTosen',launcherImage=false,launcherSrc='/api/launcher-image';
 let launcherController=null;
-document.getElementById('dialogClose')?.addEventListener('click',()=>document.getElementById('dialog').close());   // was an inline onclick: blocked by the Content-Security-Policy (B-22)
+installAriaSync101();document.getElementById('dialogClose')?.addEventListener('click',()=>document.getElementById('dialog').close());   // was an inline onclick: blocked by the Content-Security-Policy (B-22)
 let controller=null,current='home',revision=0,homeState={theme:'dark'},saveTimer=null,saveQueue=Promise.resolve(),transitioning=false;
 const clientId115=(globalThis.crypto?.randomUUID?.()||('browser-'+Math.random().toString(36).slice(2)));let heartbeat115=null;
 function renderHome(){
@@ -25,7 +25,7 @@ function moduleLoading124(target){
  const name=target==='showgun'?'ShowGN':target==='somato'?'SomaTO':'IkkiTosen';host.innerHTML=`<div class="module-loading-card124"><b>Loading ${name}…</b><small>Restoring view, selection and local analysis state</small><div class="module-loading-line124"></div></div>`;requestAnimationFrame(()=>host.classList.add('active'));return {host,start:performance.now()};
 }
 async function closeModuleLoading124(x){if(!x)return;const wait=0;if(wait)await new Promise(r=>setTimeout(r,wait));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));x.host.classList.remove('active');setTimeout(()=>x.host?.remove(),180);}
-function setModeChrome(target){document.body.classList.toggle('mode-showgun',target==='showgun');document.body.classList.toggle('mode-somato',target==='somato');if(target==='home'){document.body.classList.remove('mode-showgun','mode-somato');return}const b=$('switchButton');if(b){b.classList.toggle('switch-to-soma107',target==='showgun');b.classList.toggle('switch-to-showgun107',target==='somato');b.innerHTML=target==='showgun'?'<span class="switch-icon107">⇄</span> SomaTO':'<span class="switch-icon107">⇄</span> ShowGN';}}
+function setModeChrome(target){document.body.classList.toggle('mode-showgun',target==='showgun');document.body.classList.toggle('mode-somato',target==='somato');if(target==='home'){document.body.classList.remove('mode-showgun','mode-somato');return}const b=$('switchButton');if(b){b.classList.toggle('switch-to-soma107',target==='showgun');b.classList.toggle('switch-to-showgun107',target==='somato');b.innerHTML=target==='showgun'?'<span class="switch-icon107">⇄</span> SomaTO':'<span class="switch-icon107">⇄</span> ShowGN';b.setAttribute('aria-label',target==='showgun'?'Switch to SomaTO':'Switch to ShowGN');b.title=b.getAttribute('aria-label');}}
 function state(){return controller?controller.serialize():homeState}
 function applyTheme(){const eff=v2theme.apply();controller?.setTheme(eff);}   // E1: the preference (System / Light / Dark) lives in core/prefs, not in the module state
 function scheduleSave(){if(transitioning)return;v2ui.setSaveBadge('dirty');clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNow().catch(()=>{}),650)}   // saveNow reports failures itself (error notification, never auto-dismissed)
@@ -43,7 +43,7 @@ function resume126(c){
 async function switchTo(target){
  if(transitioning||(target===current&&(!controller||!controller.closed)))return;
  if(controller?.movieRunning||controller?.exporting127){toast('Finish or cancel the active export before switching.');return;}
- const loading=target==='home'?null:moduleLoading124(target);transitioning=true;clearTimeout(saveTimer);
+ const loading=target==='home'?null:moduleLoading124(target);transitioning=true;$('switchButton').setAttribute('aria-busy','true');clearTimeout(saveTimer);
  let switchingFrom=current;
  try{
   controller?.pause();if(controller?.pending)await controller.pending;
@@ -82,7 +82,7 @@ async function switchTo(target){
   controller=null;current='home';
   try{const s=await api('/api/session/home');revision=s.revision;homeState={theme:'dark',...s.state};}catch{}
   renderHome();setModeChrome('home');
- }finally{transitioning=false;await closeModuleLoading124(loading);}
+ }finally{transitioning=false;$('switchButton').removeAttribute('aria-busy');await closeModuleLoading124(loading);}
 }
 $('homeButton').onclick=()=>{if(product==='IkkiTosen')switchTo('home')};$('switchButton').onclick=()=>switchTo(current==='showgun'?'somato':'showgun');$('themeButton').onclick=()=>{v2theme.cycle();if(!controller)homeState.theme=v2theme.effective();applyTheme();scheduleSave()};
 async function showLog115(){return operationLog121()}

@@ -26,8 +26,8 @@ body[data-theme=light].mode-showgun{--accent:#7554a8;--active:#e9e1f4;--line:#cb
 body[data-theme=light] :is(.load-options121,.suite-controls120,.suite-options120,.suite-selection120,.suite-benchmark-options120,.pore-profile-display,.log-view115,.sphere-hud115,.sphere-legend115,.sphere-hover115,.overlay-controls114,.view-actions120,.seq-options,.sequence-title,.sequence-id-row121){background:var(--panel)!important;border-color:var(--line)!important;color:var(--text)!important;box-shadow:none}
 body[data-theme=light] :is(.sphere-hud115,.sphere-legend115,.sphere-hover115) :is(b,span,small){color:var(--text)!important}
 body[data-theme=light] :is(.soma-analysis,.system-card,.right-mode-tabs107,.suite-panel120,.suite-toolbar120,.suite-main120,.suite-table120,.logo-empty120){background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important}
-body[data-theme=light] button:not(.residue):not(.matrix-cell110):not(.aa-letter121):not(.original-entry121){color:var(--text);background-color:var(--panel);border-color:var(--line)}
-body[data-theme=light] button:is(.active,.primary){color:var(--accent);background:var(--active);border-color:var(--accent)}
+/* r10.1: the base rule is wrapped in :where() so it has specificity (0,1,2); selected / primary states are styled in css/v2/theme101.css and always win over it. */
+body[data-theme=light] button:where(:not(.residue,.matrix-cell110,.aa-letter121,.original-entry121,.active,.primary,[aria-selected=true],[aria-pressed=true])){color:var(--text);background-color:var(--panel);border-color:var(--line)}
 body[data-theme=light] :is(input,select,textarea){color:var(--text);background:var(--bg);border-color:var(--line)}
 body[data-theme=light] :is(.pore-title,.pore-min,.soma-analysis h4,.system-card h3,.sequence-title,.logo-empty120 b){color:var(--text)!important}
 body[data-theme=light] .labels .mol-label{background:#ffffffdc;color:#233246;border-color:var(--line)}

@@ -13,6 +13,6 @@
 @import url("typography.css");
 @import url("a11y.css");
 @import url("../somato/details.css");
-@import url("../somato/switch.css");
+@import url("../somato/switch.css?v=R10.1");
 @import url("../somato/data.css");
 @import url("../somato/feedback.css");
