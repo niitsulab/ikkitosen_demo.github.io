@@ -76,6 +76,8 @@ export class Distribution {
   constructor(canvas, pick, filter) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
+    const onFs = () => { if (!canvas.isConnected) window.removeEventListener('ikki-fontscale', onFs); else this.draw(); };
+    window.addEventListener('ikki-fontscale', onFs);
     this.pick = pick;
     this.filter = filter;
     this.rows = [];
@@ -303,7 +305,7 @@ export class Distribution {
     ctx.fillStyle = state.background;
     ctx.fillRect(0,0,width,height);
     if (!state.axes.length || state.plotWidth <= 0 || state.plotHeight <= 0) return;
-    ctx.font = '11px system-ui';
+    ctx.font = Math.round(11*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-font-scale'))||1)*10)/10 + 'px system-ui'; /* D01: canvas text follows Font Scale */
     ctx.fillStyle = state.foreground;
     ctx.strokeStyle = state.grid;
     const tx = v => state.pad.l+(v-state.extent.x[0])/(state.extent.x[1]-state.extent.x[0])*state.plotWidth;
@@ -355,7 +357,7 @@ export class Distribution {
         : 'No numeric results in the chosen variables',width/2,height/2);
     }
     if (state.settings.legendVisible) {
-      ctx.font='11px system-ui';
+      ctx.font = Math.round(11*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-font-scale'))||1)*10)/10 + 'px system-ui';
       state.groups.slice(0,10).forEach((group,index)=>{
         const py=state.pad.t+13+index*16;
         ctx.fillStyle=group.points[0]?.color||state.foreground;
