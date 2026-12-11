@@ -19,18 +19,18 @@
 .showgn141.analysis-view141-on.analysis-bottom141-open #analysisDock121{height:250px!important;min-height:180px!important;flex:0 0 250px!important}
 .showgn141.analysis-view141-on.analysis-bottom141-open #analysisDock121 .analysis-columns121{display:flex!important}
 .showgn141 .analysis-view-head141{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.showgn141 .analysis-view-head141 h2{font-size:19px;margin:0 0 3px;font-weight:550}
+.showgn141 .analysis-view-head141 h2{font-size:calc(19px * var(--ui-font-scale,1));margin:0 0 3px;font-weight:550}
 .showgn141 .analysis-view-head141 small{color:var(--muted)}
-.showgn141 .analysis-view-head141 label{font-size:10px}
+.showgn141 .analysis-view-head141 label{font-size:calc(10px * var(--ui-font-scale,1))}
 .showgn141 .analysis-view-controls141{display:flex;gap:12px;flex-wrap:wrap}
-.showgn141 .analysis-view-controls141 label{display:grid;gap:4px;flex:1 1 170px;min-width:135px;font-size:10px;color:var(--muted)}
+.showgn141 .analysis-view-controls141 label{display:grid;gap:4px;flex:1 1 170px;min-width:135px;font-size:calc(10px * var(--ui-font-scale,1));color:var(--muted)}
 .showgn141 .analysis-view-controls141 select{width:100%;max-width:none}
 .showgn141 .analysis-view-plot141{flex:0 0 220px;height:220px;min-height:150px;border:1px solid var(--line);border-radius:7px;position:relative;background:var(--panel)}
 .showgn141 #analysisCanvas141{width:100%;height:100%}
-.showgn141 .analysis-view-count141{font-size:10px;color:var(--muted)}
+.showgn141 .analysis-view-count141{font-size:calc(10px * var(--ui-font-scale,1));color:var(--muted)}
 .showgn141 .analysis-view-table141{flex:1;min-height:90px;overflow:auto;border:1px solid var(--line);border-radius:7px}
-.showgn141 .analysis-view-table141 table{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}
-.showgn141 .analysis-view-table141 th{position:sticky;top:0;background:var(--panel);z-index:1;font-size:10px;font-weight:650;white-space:nowrap}
+.showgn141 .analysis-view-table141 table{width:100%;border-collapse:collapse;font-size:calc(10px * var(--ui-font-scale,1));font-variant-numeric:tabular-nums}
+.showgn141 .analysis-view-table141 th{position:sticky;top:0;background:var(--panel);z-index:1;font-size:calc(10px * var(--ui-font-scale,1));font-weight:650;white-space:nowrap}
 .showgn141 .analysis-view-table141 td,.showgn141 .analysis-view-table141 th{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left}
 .showgn141 .analysis-view-table141 td:first-child{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .showgn141 .analysis-view-table141 tr{cursor:pointer}
@@ -38,7 +38,7 @@
 .showgn141 .analysis-view-table141 tr.active{background:var(--active)}
 /* SomaTO: keep one canonical sequence display and independently toggle strips. */
 .somato141 .soma-visibility141{display:grid;gap:8px;margin-bottom:8px}
-.somato141 .soma-visible-toggle141{display:flex;align-items:center;gap:8px;font-size:11px}
+.somato141 .soma-visible-toggle141{display:flex;align-items:center;gap:8px;font-size:calc(11px * var(--ui-font-scale,1))}
 .somato141.soma-sequence-hidden141 #somaSequenceHeader138,
 .somato141.soma-sequence-hidden141 #systemSequences,
 .somato141.soma-sequence-hidden141 .soma-sequence-scroll140{display:none!important}
@@ -60,4 +60,4 @@
 .somato141 .soma-workflow141 .extension-tools > .row{display:none}
 .somato141 .soma-analysis-nav141{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 7px}
 .somato141 .soma-analysis-nav141 button.active{background:var(--active);color:var(--accent);border-color:var(--accent)}
-.somato141 .soma-analysis-scope141{font-size:10px;color:var(--muted);line-height:1.55}
+.somato141 .soma-analysis-scope141{font-size:calc(10px * var(--ui-font-scale,1));color:var(--muted);line-height:1.55}

@@ -39,7 +39,7 @@
 .somato138 .workbench.soma-tabs-off139{grid-template-columns:92px minmax(0,1fr)!important}
 .somato138 .sidebar.soma-tabs-off139{overflow:hidden!important}
 .somato138 .sidebar.soma-tabs-off139>.soma-left-tabs136{display:flex!important;flex-direction:column!important;padding:6px 4px;gap:4px}
-.somato138 .sidebar.soma-tabs-off139>.soma-left-tabs136 button{width:100%;font-size:9px;padding-inline:3px}
+.somato138 .sidebar.soma-tabs-off139>.soma-left-tabs136 button{width:100%;font-size:calc(9px * var(--ui-font-scale,1));padding-inline:3px}
 .somato138 .sidebar.soma-tabs-off139>.soma-tab-pane136,.somato138 .sidebar.soma-tabs-off139>#somaProgress138{display:none!important}
 .somato138 #toggleSomaLeft138{display:none!important}
 

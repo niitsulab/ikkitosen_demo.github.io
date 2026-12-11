@@ -2,7 +2,7 @@
    for the names they define (--bg, --panel, ...), so stage 1 changes no colour; the names that are new here (--focus, --success, spacing, ...) come from this file. */
 :root{
   --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif;
-  --fs-xs:11px; --fs-sm:12px; --fs-md:13px; --fs-lg:15px; --lh:1.4;
+  --fs-xs:calc(11px * var(--ui-font-scale,1)); --fs-sm:calc(12px * var(--ui-font-scale,1)); --fs-md:calc(13px * var(--ui-font-scale,1)); --fs-lg:calc(15px * var(--ui-font-scale,1)); --lh:1.4;
   --sp-1:4px; --sp-2:6px; --sp-3:8px; --sp-4:12px; --sp-5:16px;
   --hit-min:28px; --hit-touch:36px; --radius:6px; --radius-lg:10px;
   --z-sticky:10; --z-dock:20; --z-popover:45; --z-dialog:60; --z-toast:1100;

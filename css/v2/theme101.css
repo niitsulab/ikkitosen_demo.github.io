@@ -29,3 +29,5 @@ body .r7-nh .r7-ic{background:rgba(0,0,0,.28);color:#fff;border:0}
 :root{--lg-acid:#eea0b5;--lg-base:#8dcdfa;--lg-polar:#73d6c7;--lg-hyd:#bfa8f0;--lg-gp:#ebc58d;--lg-c:#d7dc8a}
 :root[data-theme=light]{--lg-acid:#a3254a;--lg-base:#1d5fa6;--lg-polar:#0b6f60;--lg-hyd:#6440b0;--lg-gp:#85500a;--lg-c:#5a6200}
 .logo-legend120 .lg-acid{color:var(--lg-acid)}.logo-legend120 .lg-base{color:var(--lg-base)}.logo-legend120 .lg-polar{color:var(--lg-polar)}.logo-legend120 .lg-hyd{color:var(--lg-hyd)}.logo-legend120 .lg-gp{color:var(--lg-gp)}.logo-legend120 .lg-c{color:var(--lg-c)}
+
+#fontScaleSelect{font-size:calc(11px * var(--ui-font-scale,1));max-width:5.2em;padding:2px 4px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px}

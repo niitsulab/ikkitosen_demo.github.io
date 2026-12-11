@@ -1,4 +1,5 @@
 import {ask} from './core/dialogs.js';import {installAriaSync101} from './core/aria_sync101.js';
+import {installFontScale} from './core/fontscale.js';
 import {installConsole127} from './console127.js';
 import {operationLog121,operationCapture121,previousBrowser121} from './shell121.js';
 import {preferences120} from './storage120.js';
@@ -9,7 +10,7 @@ import * as v2theme from './core/theme.js';import {prefs} from './core/prefs.js'
 
 let product='IkkiTosen',launcherImage=false,launcherSrc='/api/launcher-image';
 let launcherController=null;
-installAriaSync101();document.getElementById('dialogClose')?.addEventListener('click',()=>document.getElementById('dialog').close());   // was an inline onclick: blocked by the Content-Security-Policy (B-22)
+installAriaSync101();installFontScale();document.getElementById('dialogClose')?.addEventListener('click',()=>document.getElementById('dialog').close());   // was an inline onclick: blocked by the Content-Security-Policy (B-22)
 let controller=null,current='home',revision=0,homeState={theme:'dark'},saveTimer=null,saveQueue=Promise.resolve(),transitioning=false;
 const clientId115=(globalThis.crypto?.randomUUID?.()||('browser-'+Math.random().toString(36).slice(2)));let heartbeat115=null;
 function renderHome(){

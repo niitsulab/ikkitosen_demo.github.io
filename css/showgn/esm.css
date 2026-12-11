@@ -24,4 +24,4 @@
 [data-app="showgn"] .esm-options143 label.inline{width:auto}
 [data-app="showgn"] .esm-options143 select,[data-app="showgn"] .esm-options143 input:not([type=checkbox]){box-sizing:border-box}
 /* Sequence-pane controls that were pushed below the fold by the old ESM block are now visible: keep them at the 11px floor */
-:root:root:root:root:root[data-app] :is(.add-analysis141,#computeSequence126,#suiteExport120,#seqRefresh,.suite-options120 label,.scientific-tools126 div),:root:root:root:root:root [data-app="showgn"] :is(.add-analysis141,#computeSequence126,#suiteExport120,#seqRefresh,.suite-options120 label,.scientific-tools126 div){font-size:11px}
+:root:root:root:root:root[data-app] :is(.add-analysis141,#computeSequence126,#suiteExport120,#seqRefresh,.suite-options120 label,.scientific-tools126 div),:root:root:root:root:root [data-app="showgn"] :is(.add-analysis141,#computeSequence126,#suiteExport120,#seqRefresh,.suite-options120 label,.scientific-tools126 div){font-size:calc(11px * var(--ui-font-scale,1))}

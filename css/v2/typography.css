@@ -12,8 +12,8 @@
 :root:root:root:root :is(h4,.render-heading138),
 :root:root:root:root :is(.sequence-title,.residue,.align-row126,.ruler-row127,.ruler-values127,.heat-ticks110,.domain-bar121,.overlay-row114,.seq-zoom-row,.matrix-name110,.input-name114,.row.spread) :is(b,strong,small,span,output),
 :root:root:root:root :is(#loadPhase114,#loadPercent114,#loadDetail114,#analysisCount141,#brandSubtitle,#resourceStatus,#statusText,#saveBadge,#uiBuild142,#viewNote,#esmStatus140,#esmRemoteNote143,#linkedCount121,#sequenceCount110,#sequencePage121),
-:root:root:root:root :is(small,td,th,output.sort-score114,p.external-tool-status,.analysis-parameter-note142,.view-note,.align-name126,.align-source110,.pin-name113,.input-name-text114,.pill){ font-size:11px; }
+:root:root:root:root :is(small,td,th,output.sort-score114,p.external-tool-status,.analysis-parameter-note142,.view-note,.align-name126,.align-source110,.pin-name113,.input-name-text114,.pill){ font-size:calc(11px * var(--ui-font-scale,1)); }
 /* the brand sub-title is letter-spaced capitals: keep it compact */
 :root:root:root:root #brandSubtitle{ letter-spacing:.12em; }
 /* residue letters in the SomaTO strip carry a tiny index under the letter */
-:root:root:root:root .residue small{ font-size:11px; }
+:root:root:root:root .residue small{ font-size:calc(11px * var(--ui-font-scale,1)); }

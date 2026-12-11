@@ -9,15 +9,15 @@
 .release133 .structure-split133.paired133 .structure-plot-pane133{flex:1 1 50%;width:50%}
 .release133 .structure-split133.paired133 .right133{border-left:1px solid var(--line)}
 .release133 .structure-plot-title133{display:flex;align-items:center;gap:9px;min-height:30px;padding:5px 9px;border-bottom:1px solid var(--line);background:var(--panel)}
-.release133 .structure-plot-title133 b{font-size:9px;letter-spacing:.12em;color:var(--accent)}
-.release133 .structure-plot-title133 span{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.release133 .structure-plot-title133 b{font-size:calc(9px * var(--ui-font-scale,1));letter-spacing:.12em;color:var(--accent)}
+.release133 .structure-plot-title133 span{font-size:calc(10px * var(--ui-font-scale,1));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .release133 .structure-tabs133,.release133 .structure-plot-pane133 #variableTabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;white-space:nowrap;display:flex;gap:4px;min-height:31px;padding:3px 6px}
-.release133 .structure-tabs133 button,.release133 .structure-plot-pane133 #variableTabs button{font-size:9px;min-height:23px;padding:2px 7px}
+.release133 .structure-tabs133 button,.release133 .structure-plot-pane133 #variableTabs button{font-size:calc(9px * var(--ui-font-scale,1));min-height:23px;padding:2px 7px}
 .release133 .structure-plot-holder133{position:relative;flex:1 1 0;min-height:60px}
 .release133 .structure-plot-holder133 canvas{display:block;width:100%;height:100%;touch-action:none}
 .release133 .structure-plot-tools133{flex:0 0 auto}
 .release133 .progress-actions133{margin-top:5px;justify-content:flex-end}
-.release133 .cancel-task133{min-height:24px;padding:2px 10px;font-size:9px;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,var(--line))}
+.release133 .cancel-task133{min-height:24px;padding:2px 10px;font-size:calc(9px * var(--ui-font-scale,1));color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,var(--line))}
 .release133 .load-progress114{max-height:132px}
 
 .release133 .sequence-matrix110{scrollbar-width:auto;scrollbar-color:var(--accent) var(--raised);padding-bottom:3px}

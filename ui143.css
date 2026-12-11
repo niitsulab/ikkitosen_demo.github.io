@@ -63,7 +63,7 @@ body[data-theme="dark"] {
   min-width:0;
 }
 :is(.somato142,.somato143) .soma-workflow141 h4 {
-  font-size:12px;
+  font-size:calc(12px * var(--ui-font-scale,1));
   line-height:1.3;
   letter-spacing:.04em;
   margin:2px 0 8px;
@@ -71,7 +71,7 @@ body[data-theme="dark"] {
 }
 :is(.somato142,.somato143) .soma-workflow141 label,
 :is(.somato142,.somato143) .soma-tab-pane136 label {
-  font-size:11.5px;
+  font-size:calc(11.5px * var(--ui-font-scale,1));
   line-height:1.35;
   color:var(--fg);
   max-width:100%;
@@ -114,7 +114,7 @@ body[data-theme="dark"] {
   border:1px solid var(--line);
   border-radius:6px;
 }
-:is(.somato142,.somato143) #somaPluginParameters143 legend {color:var(--muted);font-size:11px}
+:is(.somato142,.somato143) #somaPluginParameters143 legend {color:var(--muted);font-size:calc(11px * var(--ui-font-scale,1))}
 :is(.somato142,.somato143) #somaPluginParameters143 .soma-plugin-trust143 {display:flex;align-items:center}
 :is(.somato142,.somato143) .analysis-tab-row > button:first-child {
   overflow:hidden;
@@ -320,7 +320,7 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
-  font-size:10px;
+  font-size:calc(10px * var(--ui-font-scale,1));
 }
 :is(.somato142,.somato143) .soma-file-row143 button {
   min-height:27px;
@@ -356,7 +356,7 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
   gap:4px;
   margin:0 0 7px;
   color:var(--fg);
-  font-size:11px;
+  font-size:calc(11px * var(--ui-font-scale,1));
 }
 .graph-actions .graph-settings143 label.inline {
   display:flex;
@@ -372,7 +372,7 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
 .graph-actions .graph-settings143 select {
   min-height:27px;
   width:100%;
-  font-size:11px;
+  font-size:calc(11px * var(--ui-font-scale,1));
 }
 @media(max-width:1000px) {
   :is(.somato142,.somato143) #somaDetails143 [data-detail-panel143] {max-height:145px}
@@ -392,19 +392,19 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
 #somaDetailSequence143{overflow-y:auto}
 
 /* r10 S10-02/03 alignment bars */
-.soma-seq-align10{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 4px;font-size:12px}
+.soma-seq-align10{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 4px;font-size:calc(12px * var(--ui-font-scale,1))}
 .soma-seq-align10 button{padding:1px 8px}.soma-seq-align10 small{color:var(--muted,#8b97a8)}
-.soma-align10 .a10row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0;font-size:12px}
-.soma-align10 .a10item{display:flex;gap:6px;align-items:center;font-size:12px}
+.soma-align10 .a10row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:2px 0;font-size:calc(12px * var(--ui-font-scale,1))}
+.soma-align10 .a10item{display:flex;gap:6px;align-items:center;font-size:calc(12px * var(--ui-font-scale,1))}
 .soma-align10 select,.soma-align10 input{max-width:12em}
 .soma-alignment-strip143.sequence,.soma-align-system143 .sequence{flex-wrap:nowrap;overflow-x:auto}
 
 .fit10 .fit10-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.fit10 button.active{outline:1px solid var(--accent,#5ed6c5)}
 
-.soma-registry10{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;font-size:12px}.soma-registry10 select{max-width:340px}
+.soma-registry10{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;font-size:calc(12px * var(--ui-font-scale,1))}.soma-registry10 select{max-width:340px}
 
 /* R10 S10-07: the Analysis tab lays out by the available detail height: chips, legend and graph first, the less used rows (actions, window, frame, size) below; the graph never exceeds what the panel can show */
 .soma-analysis{display:flex;flex-direction:column}
 .soma-analysis>#somaVariables{order:1}.soma-analysis>.soma-system-legend137{order:2}.soma-analysis>.plot-holder{order:3;height:clamp(120px,calc(var(--soma-detail-height,340px) - 210px),220px)!important;min-height:120px}
 .soma-analysis>.radius-holder110{order:4}.soma-analysis>.graph-actions{order:5}.soma-analysis>.analysis-window{order:6}.soma-analysis>.soma-frame-picker142{order:7}.soma-analysis>#graphSizeBar{order:8}
-.soma-registry10 [data-r=info]{flex-basis:100%;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soma-registry10 [data-r=info]{flex-basis:100%;font-size:calc(11px * var(--ui-font-scale,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
