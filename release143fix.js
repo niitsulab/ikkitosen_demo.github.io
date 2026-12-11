@@ -130,9 +130,11 @@ function decorateSequences143(ctrl){
  for(const row of strips.querySelectorAll('.system-sequence')){
   const id=row.dataset.systemId137;if(!id)continue;row.dataset.systemId=id;
   selections[id]=true;   /* UI301-10: Select ON/OFF removed (old workspaces with OFF Systems load as ON) */
-  const rs=ctrl.sequenceData?.get(id)?.meta?.residue_table?.filter(r=>r.protein)||[];
+  const full=ctrl.sequenceData?.get(id)?.meta?.residue_table||[],rs=full.filter(r=>r.protein);
   for(const [i,button] of [...row.querySelectorAll('.sequence [data-strip-index]')].entries()){
    const r=rs[i];if(!r)continue;
+   // R10.2 D15: one unique residue identity = System id | Segment(chain) | residue key | topology residue index (same residue number in another System or Segment never collides)
+   button.dataset.uid=id+'|'+r.chain+'|'+r.auth+(r.ins||'')+'|'+full.indexOf(r);
   }
   row.querySelector('.sequence-select139')?.remove();
  }
