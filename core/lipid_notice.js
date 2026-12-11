@@ -10,3 +10,12 @@ export function installLipidNotice(){
     },300);
   },true);
 }
+
+// R10.2 D17: Video export is not part of the web demo; the click is intercepted (capture phase) so no render/export work starts.
+export function installVideoExportNotice(){
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('button');if(!b||!/^(Render and export|Render movie|Export video)/i.test(b.textContent.trim()))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    window.DEMO_R5?.unavailable('Video export','Video export requires the full IkkiTosen application.');
+  },true);
+}
