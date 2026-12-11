@@ -127,21 +127,12 @@ function decorateSequences143(ctrl){
  const selections=ctrl.s.sequenceSelectEnabled143??={};
  for(const row of strips.querySelectorAll('.system-sequence')){
   const id=row.dataset.systemId137;if(!id)continue;row.dataset.systemId=id;
-  if(selections[id]==null)selections[id]=!Array.isArray(ctrl.s.sequenceSelected139)||ctrl.s.sequenceSelected139.includes(id);
+  selections[id]=true;   /* UI301-10: Select ON/OFF removed (old workspaces with OFF Systems load as ON) */
   const rs=ctrl.sequenceData?.get(id)?.meta?.residue_table?.filter(r=>r.protein)||[];
   for(const [i,button] of [...row.querySelectorAll('.sequence [data-strip-index]')].entries()){
    const r=rs[i];if(!r)continue;
   }
-  const select=row.querySelector('.sequence-select139');if(select){
-   const enabled=selections[id]!==false;select.textContent='Select '+(enabled?'ON':'OFF');select.classList.toggle('active',enabled);select.setAttribute('aria-pressed',String(enabled));
-   select.onclick=()=>{
-    selections[id]=!enabled;
-    const set=new Set(ctrl.s.sequenceSelected139||ctrl.systems.map(x=>x.id));
-    selections[id]?set.add(id):set.delete(id);ctrl.s.sequenceSelected139=[...set];
-    ctrl.s.sequenceSelectAll139=ctrl.s.sequenceSelected139.length===ctrl.systems.length;
-    decorateSequences143(ctrl);ctrl.requestFrame().catch(e=>toast(e.message));ctrl.changed();
-   };
-  }
+  row.querySelector('.sequence-select139')?.remove();
  }
  ctrl.paintAlignment143?.();
 }

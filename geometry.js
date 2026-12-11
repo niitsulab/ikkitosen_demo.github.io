@@ -64,7 +64,7 @@ export function buildMesh(packet,options={}){
  if(meta.box_corners){meta.render_box=meta.box_corners.map(p=>{let q=p;if(r)q=[0,1,2].map(j=>p[0]*r[0][j]+p[1]*r[1][j]+p[2]*r[2][j]+t[j]);return V.sub(q,center)});}
  const capos=ca.map(p=>p?V.sub(p,center):null);
  const color=i=>{
-  if(highlight.has(i)&&!options.preserveHighlightColor)return rgb(options.highlightColor||'#f6b35c');
+  if(highlight.has(i)&&options.preserveHighlightColor===false)return rgb(options.highlightColor||'#f6b35c');
   if(options.color==='solid')return rgb(options.solidColor||'#5ed6c5');
   if(options.color==='identity')return metricColor(options.index||0,'cluster');
   if(options.color==='plddt')return metricColor(a.res_plddt[i],'plddt');
@@ -73,7 +73,7 @@ export function buildMesh(packet,options={}){
   return metricColor(options.value,options.color,options.low||0,options.high??1);
  };
  const hiddenChains121=new Set(options.hiddenChains121||[]);
- const alpha=i=>hiddenChains121.has(rs[i].chain)||hidden.has(i)||!show.has(i)?0:faded.has(i)||(options.fadeOthers&&(highlight.size||options.focusIsActive)&&!highlight.has(i))?(options.fadeOpacity??.2):1;
+ const alpha=i=>hiddenChains121.has(rs[i].chain)||hidden.has(i)||!show.has(i)?0:faded.has(i)||(options.fadeOthers&&(highlight.size||options.focusIsActive)&&!highlight.has(i))?(options.fadeOpacity??.15):1;
  let opaque=[],transparent=[],hbondCount=0;
  function vertex(out,p,n,c,alpha){out.push(...p,...n,...c,alpha)}
  function quad(p0,p1,p2,p3,n0,n1,n2,n3,c0,c1,a0,a1){

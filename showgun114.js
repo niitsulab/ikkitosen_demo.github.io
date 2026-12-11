@@ -66,7 +66,7 @@ export async function rebuildShowGUN114(ctrl){
   const t=transforms.get(id),r={...ctrl.byId.get(id),...ctrl.extra.get(id)};
   const options={traceOnly:ctrl.viewer.backend==='canvas-trace',representation:ctrl.s.representation,sidechains:ctrl.s.sidechains,show:ctrl.s.show,hide:ctrl.s.hide,
    highlight:ctrl.s.focusColumns113?.length?ctrl.highlightForModel113?.(id)||'':(ctrl.s.residueSelections?.[id]||[]).join(';')||ctrl.s.highlight,
-   focusIsActive:!!ctrl.s.focusColumns113?.length,fade:ctrl.s.fade,fadeOthers:!!ctrl.s.fadeOthers,fadeOpacity:.2,preserveHighlightColor:true,
+   focusIsActive:!!ctrl.s.focusColumns113?.length,fade:ctrl.s.fade,fadeOthers:!!ctrl.s.fadeOthers,fadeOpacity:.15,preserveHighlightColor:true,
    color:ctrl.s.color,index:(ctrl.rowIndex114?.get(id)??ctrl.rows.findIndex(x=>x.id===id)),value:r[ctrl.s.color],low,high,...(t?{rotation:t.rotation,translation:t.translation,center}:{})};
   const custom=ctrl.s.demoModelColors?.[id];if(custom&&['split','overlay'].includes(mode)){options.color='solid';options.solidColor=custom;}
   const key=id+'|'+JSON.stringify(options);let mesh=ctrl.meshCache114.get(key);

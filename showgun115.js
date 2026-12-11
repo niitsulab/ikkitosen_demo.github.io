@@ -81,7 +81,7 @@ class SphereGallery115{
 }
 async function meshOptions115(ctrl,id,extra={}){
  const row={...ctrl.byId.get(id),...ctrl.extra.get(id)},values=ctrl.values();let low=Infinity,high=-Infinity;for(const r of values){const v=r[ctrl.s.color];if(Number.isFinite(v)){low=Math.min(low,v);high=Math.max(high,v);}}if(!Number.isFinite(low)){low=0;high=1;}
- return {traceOnly:ctrl.viewer.backend==='canvas-trace',representation:ctrl.s.representation,sidechains:ctrl.s.sidechains,show:ctrl.s.show,hide:ctrl.s.hide,highlight:ctrl.s.focusColumns113?.length?ctrl.highlightForModel113?.(id)||'':ctrl.s.highlight,focusIsActive:!!ctrl.s.focusColumns113?.length,fade:ctrl.s.fade,fadeOthers:!!ctrl.s.fadeOthers,fadeOpacity:.2,preserveHighlightColor:true,color:ctrl.s.color,index:ctrl.rowIndex114?.get(id)||0,value:row[ctrl.s.color],low,high,...extra};
+ return {traceOnly:ctrl.viewer.backend==='canvas-trace',representation:ctrl.s.representation,sidechains:ctrl.s.sidechains,show:ctrl.s.show,hide:ctrl.s.hide,highlight:ctrl.s.focusColumns113?.length?ctrl.highlightForModel113?.(id)||'':ctrl.s.highlight,focusIsActive:!!ctrl.s.focusColumns113?.length,fade:ctrl.s.fade,fadeOthers:!!ctrl.s.fadeOthers,fadeOpacity:.15,preserveHighlightColor:true,color:ctrl.s.color,index:ctrl.rowIndex114?.get(id)||0,value:row[ctrl.s.color],low,high,...extra};
 }
 async function focusMesh115(ctrl,id){
  const options=await meshOptions115(ctrl,id),key=id+'|'+JSON.stringify(options);let mesh=ctrl.meshCache114?.get(key);if(!mesh){mesh=await ctrl.worker.build(await ctrl.packet(id),options);ctrl.meshCache114?.set(key,mesh);}return {...mesh,cell:0,displayOpacity114:1};

@@ -23,12 +23,12 @@ function transform139(xyz,r,t){return [xyz[0]*r[0][0]+xyz[1]*r[1][0]+xyz[2]*r[2]
 function percentile139(a,p=.95){const v=a.filter(Number.isFinite).sort((x,y)=>x-y);if(!v.length)return 1;const x=(v.length-1)*p,i=Math.floor(x),f=x-i;return v[i]*(1-f)+(v[Math.min(i+1,v.length-1)]||v[i])*f;}
 
 export function enhanceShowGN139(ctrl){
- const root=ctrl.root,s=ctrl.s;root.classList.add('release139');s.residueColorSync139??=false;ctrl.rmsf139=null;ctrl.rmsf139Promise=null;
+ const root=ctrl.root,s=ctrl.s;root.classList.add('release139');s.residueColorSync139=false;   // UI301-02: toggle removed; a saved ON from an older workspace is ignoredctrl.rmsf139=null;ctrl.rmsf139Promise=null;
  const structurePane=root.querySelector('#displayStructure132')||$('displayPane121');
  const side=$('sidechainToggle126');
  const sync=document.createElement('button');sync.id='residueColorSync139';sync.className='full residue-color-sync139';
  const legend=document.createElement('div');legend.id='residueColorLegend139';legend.className='residue-color-legend139';
- if(side?.parentElement){side.after(sync);sync.after(legend);}else structurePane?.prepend(legend),structurePane?.prepend(sync);
+ // UI301-02: the 'Sequence <-> structure residue color' toggle and its legend are no longer shown (nodes kept detached so the code below stays valid)
 
  function patchOptions139(){
   const sel=$('colorBy');if(!sel)return;

@@ -19,7 +19,7 @@ export function makeAlignSel10(ctrl){
   _paint(sid,set){for(const v of views){try{v.paint(sid,set)}catch(e){console.error(e)}}},
   setPreview(sid,keys){st.preview={sid,keys:new Set(keys)};st._paint(sid,st.preview.keys);},
   cancelPreview(){const p=st.preview;st.preview=null;if(p)st._paint(p.sid,st.get(p.sid));},
-  commit(sid,keys,{final=true}={}){const next=normalizeKeys(keys);if(!final){st.setPreview(sid,next);return;}st.preview=null;s.alignSelections10[sid]=next;st.commits++;st._paint(sid,new Set(next));},
+  commit(sid,keys,{final=true}={}){const next=normalizeKeys(keys);if(!final){st.setPreview(sid,next);return;}st.preview=null;s.alignSelections10[sid]=next;st.commits++;st._paint(sid,new Set(next));ctrl.autoAlign10?.(sid);},
   clear(sid){st.commit(sid,[])}};
  return st;
 }
@@ -47,16 +47,11 @@ export function installAlign10(ctrl){
  const host=root.querySelector('#somaDetailSequence143')||ctrl.sequenceRegion;
  let bar=root.querySelector('#somaSeqAlign10');
  if(host&&!bar){bar=el('div','soma-seq-align10');bar.id='somaSeqAlign10';
-  bar.innerHTML='<b>Align</b><button type="button" data-a10="on"></button><button type="button" data-a10="non"></button><b>Scroll</b><button type="button" data-a10="sync"></button><small data-a10="note"></small>';
+  bar.innerHTML='<b>Scroll</b><button type="button" data-a10="sync"></button>';   /* UI301-07: Align controls live only in the Align residues window */
   const first=host.querySelector('#systemSequences')||host.firstChild;host.insertBefore(bar,first);}
  ctrl.paintAlign10=()=>{
-  if(!bar)return;const on=bar.querySelector('[data-a10=on]'),non=bar.querySelector('[data-a10=non]'),note=bar.querySelector('[data-a10=note]');
-  on.textContent='Align '+(s.align?'ON':'OFF');on.classList.toggle('active',!!s.align);on.setAttribute('aria-pressed',String(!!s.align));
-  non.textContent='Non-selected '+(s.alignUnselected137?'ON':'OFF');non.classList.toggle('active',!!s.alignUnselected137);non.setAttribute('aria-pressed',String(!!s.alignUnselected137));
-  const sel=new Set(Array.isArray(s.sequenceSelected139)?s.sequenceSelected139:ctrl.systems.map(x=>x.id));const n=ctrl.systems.filter(x=>sel.has(x.id)).length;
-  const refId=A.refId||ctrl.systems[0]?.id,ref=ctrl.systems.find(x=>x.id===refId);
-  const sy=bar.querySelector('[data-a10=sync]');sy.textContent='Sync scroll '+(s.syncScroll10!==false?'ON':'OFF');sy.classList.toggle('active',s.syncScroll10!==false);sy.setAttribute('aria-pressed',String(s.syncScroll10!==false));
-  note.textContent=!s.align?'Alignment off: structures are shown in their stored coordinates.':(n===ctrl.systems.length?'Reference '+(ref?.name||'?')+'. All '+n+' Systems are Sequence-selected, so Non-selected has no extra effect.':'Reference '+(ref?.name||'?')+'. Fitting '+n+' selected System(s)'+(s.alignUnselected137?' and the non-selected ones.':' only.'));
+  if(bar){const sy=bar.querySelector('[data-a10=sync]');if(sy){sy.textContent='Sync scroll '+(s.syncScroll10!==false?'ON':'OFF');sy.classList.toggle('active',s.syncScroll10!==false);sy.setAttribute('aria-pressed',String(s.syncScroll10!==false));}}
+  ctrl.paintAlignStatus10?.();
  };
  bar?.addEventListener('click',e=>{const b=e.target.closest('[data-a10]');if(!b)return;if(b.dataset.a10==='sync'){s.syncScroll10=s.syncScroll10===false;ctrl.paintAlign10();ctrl.changed();}else if(b.dataset.a10==='on')ctrl.setAlign10(!s.align);else if(b.dataset.a10==='non')ctrl.setAlignUnselected10(!s.alignUnselected137);},{signal:ctrl.signal});
  ctrl.paintAlign10();
@@ -73,7 +68,7 @@ export function buildAlignPanel10(ctrl,rowsHost,{keyAt}){
  bar.innerHTML='<div class="a10row"><label>Reference <select data-k="ref"></select></label><label>Target <select data-k="tgt"></select></label><button type="button" data-k="swap" title="Swap Reference and Target">Swap</button></div>'
  +'<div class="a10row"><label>Ref segment <select data-k="rseg"></select></label><label>from <input data-k="rf" type="number" size="4" style="width:5em"></label><label>to <input data-k="rt" type="number" style="width:5em"></label>'
  +'<label>Target segment <select data-k="tseg"></select></label><label>from <input data-k="tf" type="number" style="width:5em"></label><label>to <input data-k="tt" type="number" style="width:5em"></label><button type="button" data-k="add">Add correspondence</button><button type="button" data-k="addsel" title="Use the residues selected in the strips below (columns aligned by sequence)">Add from strip selection</button></div>'
- +'<div class="a10list" data-k="list"></div><div class="a10row"><button type="button" data-fit-apply>Apply alignment</button><button type="button" data-fit-reset>Reset alignment</button><small data-fit-note></small></div>';
+ +'<div class="a10list" data-k="list"></div><div class="a10row"><button type="button" data-fit-apply>Apply alignment</button><button type="button" data-k="aligntoggle"></button><button type="button" data-fit-reset>Clear alignment</button><small data-fit-note></small></div><div class="a10row"><small data-fit-status></small></div>';
  const q=k=>bar.querySelector('[data-k='+k+']'),note=bar.querySelector('[data-fit-note]');
  const segSel=(selEl,sid,keep)=>{const segs=segmentsOf(ctrl,sid);selEl.innerHTML=segs.map(g=>'<option value="'+g.chain+'">'+g.label+' ('+g.res.length+')</option>').join('');if(keep&&segs.some(g=>g.chain===keep))selEl.value=keep;return segs;};
  const sync=()=>{
@@ -112,6 +107,38 @@ export function buildAlignPanel10(ctrl,rowsHost,{keyAt}){
   const f=ctrl.lastFit143||{},t=Object.entries(f).map(([id,v])=>(ctrl.systems.find(x=>x.id===id)?.name||id)+': '+(v.error?'FAILED - '+v.error:v.mode+' fit, '+v.matched+' pairs, RMSD '+v.rmsdBefore.toFixed(2)+' -> '+v.rmsdAfter.toFixed(2)+' A'));
   note.textContent=t.length?t.join(' | '):'Alignment applied (no System needed a transform).';};
  bar.querySelector('[data-fit-reset]').onclick=async()=>{A.groups={};ctrl.lastFit143={};note.textContent='Alignment reset: stored coordinates are shown, correspondences cleared.';list();await ctrl.setAlign10(false);};
- ctrl.syncAlignPanel10=sync;ctrl.paintAlign10?.();sync();
+ // UI301-05: confirming a residue selection on the Reference and Mobile strips runs the alignment itself.
+ const orderOf=sid=>{const m=new Map();segmentsOf(ctrl,sid).forEach(g=>g.res.forEach(r=>m.set(r.key,m.size)));return m;};
+ const numOf=k=>+String(k).split(':')[1].replace(/[^0-9-]/g,'');
+ let timer=0,seq=0;
+ const runAuto=async()=>{
+  const my=++seq,refId=q('ref').value||A.refId,tgtId=q('tgt').value;
+  if(!refId||!tgtId||refId===tgtId){note.textContent='Choose two different Systems as Reference and Mobile.';return;}
+  const ro=orderOf(refId),to=orderOf(tgtId),byOrder=o=>(a,b)=>o.get(a)-o.get(b);
+  const rk=[...sel.get(refId)].filter(k=>ro.has(k)).sort(byOrder(ro)),tk=[...sel.get(tgtId)].filter(k=>to.has(k)).sort(byOrder(to));
+  if(!rk.length&&!tk.length){note.textContent='Select residues on the Reference strip and on the Mobile strip.';return;}
+  const hadPrev=!!(A.groups[tgtId]||[]).length;
+  if(rk.length!==tk.length){note.textContent='Reference '+rk.length+' vs Mobile '+tk.length+' residues selected: select the same number on both. '+(hadPrev?'The previous valid alignment is kept.':'No alignment was changed.');return;}
+  if(rk.length<3){note.textContent='Only '+rk.length+' pair(s) selected: at least 3 are needed. '+(hadPrev?'The previous valid alignment is kept.':'No alignment was changed.');return;}
+  if(new Set(rk).size!==rk.length||new Set(tk).size!==tk.length){note.textContent='Duplicate residues in the selection. The previous alignment is kept.';return;}
+  const prevGroups=A.groups[tgtId],prevFit=ctrl.lastFit143,prevRef=A.refId,prevAlign=!!s.align;
+  A.groups[tgtId]=[{refId,refChain:'*',tgtChain:'*',refLabel:'strip selection',tgtLabel:'strip selection',refRange:[numOf(rk[0]),numOf(rk.at(-1))],tgtRange:[numOf(tk[0]),numOf(tk.at(-1))],pairs:rk.map((k,i)=>({ref:k,mob:tk[i]})),identical:0,auto:true}];A.refId=refId;
+  ctrl.lastFit143={};await ctrl.setAlign10(true);if(my!==seq)return;
+  const f=ctrl.lastFit143?.[tgtId];
+  if(!f||f.error){
+   if(prevGroups)A.groups[tgtId]=prevGroups;else delete A.groups[tgtId];A.refId=prevRef;ctrl.lastFit143=prevFit||{};await ctrl.setAlign10(prevAlign&&hadPrev);
+   note.textContent='Alignment could not be updated: '+(f?.error||'no fit result')+'. '+(hadPrev?'The previous valid alignment is kept.':'Nothing was aligned.');
+  }else note.textContent='Aligned '+(ctrl.systems.find(x=>x.id===tgtId)?.name||tgtId)+' to '+(ctrl.systems.find(x=>x.id===refId)?.name||refId)+': '+f.matched+' pairs, RMSD '+f.rmsdBefore.toFixed(2)+' -> '+f.rmsdAfter.toFixed(2)+' A.';
+  list();ctrl.paintAlignStatus10?.();
+ };
+ ctrl.autoAlign10=()=>{clearTimeout(timer);timer=setTimeout(()=>runAuto().catch(e=>{note.textContent='Alignment error: '+e.message;}),120);};
+ const status=bar.querySelector('[data-fit-status]'),tog=q('aligntoggle');
+ ctrl.paintAlignStatus10=()=>{
+  tog.textContent='Align '+(s.align?'ON':'OFF');tog.classList.toggle('active',!!s.align);tog.setAttribute('aria-pressed',String(!!s.align));
+  const fits=Object.entries(ctrl.lastFit143||{}).filter(([,v])=>v&&!v.error),n=Object.values(A.groups||{}).reduce((z,g)=>z+g.reduce((y,x)=>y+x.pairs.length,0),0);
+  status.textContent='Alignment '+(s.align?'ON':'OFF')+(n?' | '+n+' residue pairs':' | no residue correspondence')+(fits.length?' | '+fits.map(([id,v])=>(ctrl.systems.find(x=>x.id===id)?.name||id)+' RMSD '+v.rmsdBefore.toFixed(2)+' -> '+v.rmsdAfter.toFixed(2)+' A ('+v.matched+' atoms)').join('; '):'')+'. Closing this window does not remove the alignment; use Clear alignment.';
+ };
+ tog.onclick=()=>ctrl.setAlign10(!s.align);
+ ctrl.syncAlignPanel10=sync;ctrl.paintAlign10?.();sync();ctrl.paintAlignStatus10();
  return bar;
 }
