@@ -17,7 +17,13 @@ export function mountDetails(ctrl){
     const b=make('button',{type:'button',textContent:label,id:'detailTab-'+id}); b.dataset.detailTab=id; b.dataset.detailTab143=id; b.setAttribute('role','tab'); b.setAttribute('aria-controls','somaDetail'+TABS.find(t=>t[0]===id)[2]+'143');
     nav.append(b);
     const pane=make('div',{className:'soma-detail-panel143',id:'somaDetail'+TABS.find(t=>t[0]===id)[2]+'143'}); pane.dataset.detailPanel=id; pane.dataset.detailPanel143=id; pane.setAttribute('role','tabpanel'); pane.setAttribute('aria-labelledby',b.id);
-    panels[id]=pane; b.addEventListener('click',()=>activate(id,true),{signal:ctrl.signal});
+    panels[id]=pane;
+    // R10.2 D20: the tab is a panel toggle. OFF tab -> open it; the open tab again -> close it; another ON tab -> switch to it.
+    b.addEventListener('click',()=>{const v=ui.detail.visible;
+      if(v[id]===false){v[id]=true;activate(id,false);}
+      else if(ui.detail.tab===id){v[id]=false;activate(id,false);}
+      else activate(id,false);
+      remember('ui.detail.visible',v);ctrl.paintDetailToggles?.();ctrl.changed();window.dispatchEvent(new Event('resize'));},{signal:ctrl.signal});
   }
   nav.addEventListener('keydown',e=>{      // WAI-ARIA tabs: left / right move between the visible tabs
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
@@ -34,12 +40,12 @@ export function mountDetails(ctrl){
   const allowed=()=>({sequence:vis.sequence!==false,align:vis.align!==false,analysis:vis.analysis!==false});
   function activate(want,save=false){
     const v=allowed(),any=v.sequence||v.align||v.analysis;
-    host.hidden=!any;
+    host.hidden=false; host.classList.toggle('collapsed143',!any);   // R10.2 D20: with every panel OFF only the tab strip stays (to re-open a panel)
     const id=v[want]?want:(v.sequence?'sequence':v.align?'align':v.analysis?'analysis':'sequence');
     ui.detail.tab=id;
     for(const b of nav.querySelectorAll('[data-detail-tab]')){
-      const key=b.dataset.detailTab,on=key===id; b.hidden=!v[key]; b.classList.toggle('active',on); b.setAttribute('aria-selected',String(on)); b.tabIndex=on?0:-1; }
-    for(const p of host.querySelectorAll('[data-detail-panel]')) p.hidden=p.dataset.detailPanel!==id;
+      const key=b.dataset.detailTab,on=key===id; b.hidden=false; b.classList.toggle('off143',!v[key]); b.classList.toggle('active',on&&any&&v[key]); b.setAttribute('aria-selected',String(on)); b.tabIndex=on?0:-1; }
+    for(const p of host.querySelectorAll('[data-detail-panel]')) p.hidden=!any||p.dataset.detailPanel!==id;
     if(id==='analysis') requestAnimationFrame(()=>ctrl.analysisPlot?.draw?.());
     ctrl.applySomaVisibility142?.();
     ctrl.layout?.refresh?.();
@@ -62,7 +68,12 @@ export function mountDetails(ctrl){
 }
 
 export function installDetailToggles(ctrl){
-  const root=ctrl.root,ui=ensureUi(ctrl),grid=root.querySelector('.component-toggles137'); if(!grid||grid.querySelector('[data-detail-toggle]')) return;
+  const root=ctrl.root,ui=ensureUi(ctrl),comp=root.querySelector('.component-toggles137'); if(!comp||root.querySelector('[data-detail-toggle]')) return;
+  // R10.2 D13: a "Panels" category directly above Camera (the three buttons are moved here, not duplicated)
+  const cat=make('div',{className:'panels-cat137'}),grid=make('div',{className:'two panels-toggles137'}); cat.append(make('label',{textContent:'Panels'}),grid);
+  const camera=root.querySelector('.fit10'); if(camera) camera.before(cat); else comp.after(cat);
+  {const host=comp.parentElement;const keep=()=>{const cam=host.querySelector(':scope>.fit10');if(cam&&cat.nextElementSibling!==cam)cam.before(cat);};   // Camera may be built after this runs and other modules insert sections: stay directly above it
+    const mo=new MutationObserver(keep);mo.observe(host,{childList:true});ctrl.signal.addEventListener('abort',()=>mo.disconnect());keep();}
   const vis=ui.detail.visible,buttons=[];
   for(const [key,label,tag] of TABS){
     const b=make('button',{type:'button',id:'soma'+tag+'Toggle'}); b.dataset.detailToggle=key; grid.append(b); buttons.push([key,label,b]);

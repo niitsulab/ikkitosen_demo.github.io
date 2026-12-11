@@ -40,3 +40,9 @@ body .r7-nh .r7-ic{background:rgba(0,0,0,.28);color:#fff;border:0}
 .release133 .structure-split133.stacked133{flex-direction:column!important;overflow-y:auto!important}
 .release133 .structure-split133.stacked133 .structure-plot-pane133{flex:0 0 auto!important;width:100%!important;min-height:330px}
 .release133 .structure-split133.stacked133 .right133{border-left:0;border-top:1px solid var(--line)}
+
+/* R10.2 D13 / D20: Panels category and bottom tab strip as panel toggles */
+.panels-cat137{margin:6px 0}.panels-cat137 label{display:block;margin:2px 0 4px}
+.panels-toggles137{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.soma-detail-tabs143 button.off143{opacity:1;color:var(--muted);border-style:dashed}
+.soma-details143.collapsed143{height:auto!important;min-height:0!important;flex:0 0 auto!important}
