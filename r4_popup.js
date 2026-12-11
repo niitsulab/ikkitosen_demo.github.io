@@ -25,7 +25,11 @@
 <div class="r4flow"><span>Parent peptide sequence</span><i>&rarr;</i><span>Initial structure / MD system</span><i>&rarr;</i><span>Molecular dynamics<br><small>200 ns</small></span><i>&rarr;</i><span>100 frames<br><small>every 1.99 ns</small></span><i>&rarr;</i><span>Precomputed analysis</span></div>
 <ul><li><b>Frames</b>: 100 per system, source MD frame index 198, 397, ... 19,899 (every 199th). One MD frame = 10 ps is <i>inferred</i> from 200 ns / 20,000 frames (the DCD header time is invalid). Peptides were made whole by walking the CA chain; water and ions removed; membrane kept as 22 recorded atoms per lipid (161 lipids, 3,542 atoms; not the full lipid, and no water or ions).</li>
 <li><b>Precomputed with the real IkkiTosen v2 server</b>: RMSD (whole system and per peptide), RMSF, hydrogen-bond contacts, peptide-pair centre distance, pore profile. Plus a trajectory analysis dialog (radius of gyration, tilt, contacts, oligomer size) over all readable frames.</li>
-<li>Limits: H-bond / oligomer numbers use a distance-only proxy; the replay timeline is stored as 0 - 197.01 ns while the source-time estimate is 1.99 - 199 ns (constant 1.99 ns offset, both systems); the Thr variant (ATVINA) heptamer has no production run and is not included.</li></ul>`
+<li>Limits: H-bond / oligomer numbers use a distance-only proxy; the replay timeline is stored as 0 - 197.01 ns while the source-time estimate is 1.99 - 199 ns (constant 1.99 ns offset, both systems); the Thr variant (ATVINA) heptamer has no production run and is not included.</li></ul>
+<h4>Reduced membrane data</h4>
+<p>The membrane uses a reduced lipid data set to keep the web demo download small. Of each lipid only 22 recorded atoms (161 lipids, 3,542 atoms per system) are included, so <b>the hydrocarbon tails are partially omitted</b>. This is a data-set limitation, not a rendering error; no missing atoms are drawn.</p>
+<h4>Display</h4>
+<p>For several structures and analysis plots at the same time a large monitor (1920 x 1080 or more) is recommended. Smaller screens still work: use the Panels buttons and the plot Style menu to give the 3D view or one plot more room.</p>`
     }
   };
   let modal, active = 'adk', pending = null, confirmed = false, loading = false;
