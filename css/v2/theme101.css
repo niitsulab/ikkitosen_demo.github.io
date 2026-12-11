@@ -55,3 +55,6 @@ body .r7-nh .r7-ic{background:rgba(0,0,0,.28);color:#fff;border:0}
 #serverTopologyFs,#serverTrajectoryFs{overflow-wrap:anywhere}
 .labels .mol-label{max-width:calc(100% - 16px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
 .sequence-title button{padding-inline:calc(8px * var(--ui-font-scale,1))}
+
+/* R10.2 D02: on short screens (1024x600) the analysis side must scroll instead of clipping the plot toolbar */
+.analysis-side121.structure-analysis121{overflow-y:auto!important;overflow-x:hidden}
