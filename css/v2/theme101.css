@@ -4,12 +4,15 @@ body{--control-active-fg:var(--accent);--control-active-bg:var(--active);--contr
 body[data-theme=light].mode-showgun{--accent:#604099;--active:#e2d8f5;--control-active-fg:#604099;--control-active-bg:#e2d8f5;--control-active-border:#7554a8;--control-primary-bg:#604099;--control-primary-fg:#ffffff}
 body[data-theme=light].mode-somato{--accent:#0b6f87;--active:#d6eaf0;--control-active-fg:#0b6f87;--control-active-bg:#d6eaf0;--control-active-border:#087e9d;--control-primary-bg:#0b6f87;--control-primary-fg:#ffffff}
 /* Light: selected state = tint + accent text + accent border + 2px underline (not colour alone) */
-body[data-theme=light] button:is(.active,[aria-selected=true],[aria-pressed=true]){color:var(--control-active-fg);background:var(--control-active-bg);border-color:var(--control-active-border);box-shadow:inset 0 -2px var(--control-active-border);font-weight:650}
+body[data-theme=light] button:is(.active,[aria-selected=true],[aria-pressed=true]):not(.residue,.matrix-cell110,.aa-letter121,.original-entry121){color:var(--control-active-fg);background:var(--control-active-bg);border-color:var(--control-active-border);box-shadow:inset 0 -2px var(--control-active-border);font-weight:650}
 body[data-theme=light] button.primary{color:var(--control-primary-fg);background:var(--control-primary-bg);border-color:var(--control-primary-bg);box-shadow:none}
 body[data-theme=light] button:is(.active,[aria-selected=true],[aria-pressed=true]):hover{filter:brightness(.97)}
 /* disabled (temporary) vs demo-unavailable (clickable, opens the shared popup): both stay readable */
 body[data-theme=light] button:disabled{color:var(--control-disabled-fg);opacity:.62}
-body[data-theme=light] button[data-demo-unavailable]:not(:disabled){opacity:1;color:var(--muted);border-style:dashed}
+/* demo-unavailable buttons stay clickable (shared popup): readable muted text + dashed border, never faded */
+button[data-demo-unavailable]:not(:disabled),button.adk-unsupported:not(:disabled){opacity:1;color:var(--muted);border-style:dashed}
+/* ruler labels were faded with opacity (contrast 3.1); keep the muted token at full opacity */
+.ruler-row127 span,.ruler-values127 span{opacity:1}
 /* App switch: coloured by the DESTINATION app (SomaTO = cyan, ShowGN = purple). Specificity (1,2,0)+ beats the generic light button rule. */
 :root{--switch-soma-bg:#062a36;--switch-soma-fg:#9aefff;--switch-soma-border:#22cce9;--switch-soma-hover:#0a3a4a;--switch-showgn-bg:#26143a;--switch-showgn-fg:#dfb7ff;--switch-showgn-border:#a95eff;--switch-showgn-hover:#341d4f}
 :root[data-theme=light]{--switch-soma-bg:#d6eaf0;--switch-soma-fg:#0b6f87;--switch-soma-border:#4b96a8;--switch-soma-hover:#c3dfe8;--switch-showgn-bg:#e9e1f4;--switch-showgn-fg:#604099;--switch-showgn-border:#8b70bd;--switch-showgn-hover:#ddd0ee}
@@ -20,3 +23,9 @@ body #switchButton.switch-to-showgun107:hover{background:var(--switch-showgn-hov
 body #switchButton:is(.switch-to-soma107,.switch-to-showgun107):active{transform:translateY(1px)}
 body #switchButton[aria-busy=true]{opacity:.6;pointer-events:none}
 body #switchButton:focus-visible{outline:2px solid var(--control-focus);outline-offset:2px}
+/* node editor header icon buttons: the light base rule would paint them as panel buttons (white on near-white) */
+body .r7-nh .r7-ic{background:rgba(0,0,0,.28);color:#fff;border:0}
+/* sequence-logo legend: pastel dark-theme colours moved out of inline styles so Light can use darker equivalents (>= 4.5 on the panel) */
+:root{--lg-acid:#eea0b5;--lg-base:#8dcdfa;--lg-polar:#73d6c7;--lg-hyd:#bfa8f0;--lg-gp:#ebc58d;--lg-c:#d7dc8a}
+:root[data-theme=light]{--lg-acid:#a3254a;--lg-base:#1d5fa6;--lg-polar:#0b6f60;--lg-hyd:#6440b0;--lg-gp:#85500a;--lg-c:#5a6200}
+.logo-legend120 .lg-acid{color:var(--lg-acid)}.logo-legend120 .lg-base{color:var(--lg-base)}.logo-legend120 .lg-polar{color:var(--lg-polar)}.logo-legend120 .lg-hyd{color:var(--lg-hyd)}.logo-legend120 .lg-gp{color:var(--lg-gp)}.logo-legend120 .lg-c{color:var(--lg-c)}
