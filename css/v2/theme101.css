@@ -46,3 +46,6 @@ body .r7-nh .r7-ic{background:rgba(0,0,0,.28);color:#fff;border:0}
 .panels-toggles137{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .soma-detail-tabs143 button.off143{opacity:1;color:var(--muted);border-style:dashed}
 .soma-details143.collapsed143{height:auto!important;min-height:0!important;flex:0 0 auto!important}
+
+/* R10.2 D18: the Graph height setting must reach the plot (ui143.css capped .plot-holder at 220px with !important) */
+.somato143 #somaDetails143 .soma-analysis>.plot-holder{height:var(--graph-h,220px)!important;min-height:120px}
