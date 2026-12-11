@@ -31,3 +31,12 @@ body .r7-nh .r7-ic{background:rgba(0,0,0,.28);color:#fff;border:0}
 .logo-legend120 .lg-acid{color:var(--lg-acid)}.logo-legend120 .lg-base{color:var(--lg-base)}.logo-legend120 .lg-polar{color:var(--lg-polar)}.logo-legend120 .lg-hyd{color:var(--lg-hyd)}.logo-legend120 .lg-gp{color:var(--lg-gp)}.logo-legend120 .lg-c{color:var(--lg-c)}
 
 #fontScaleSelect{font-size:calc(11px * var(--ui-font-scale,1));max-width:5.2em;padding:2px 4px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px}
+
+/* R10.2 D07: Left / Both / Right switch and narrow-dock stacking */
+.view-seg133{margin-left:auto;display:inline-flex;gap:0}
+.view-seg133 button{padding:1px 8px;min-height:20px;border-radius:0;font-size:calc(10px * var(--ui-font-scale,1))}
+.view-seg133 button:first-child{border-radius:4px 0 0 4px}.view-seg133 button:last-child{border-radius:0 4px 4px 0}
+.release133 .structure-plot-title133{display:flex;align-items:center;gap:6px}
+.release133 .structure-split133.stacked133{flex-direction:column!important;overflow-y:auto!important}
+.release133 .structure-split133.stacked133 .structure-plot-pane133{flex:0 0 auto!important;width:100%!important;min-height:330px}
+.release133 .structure-split133.stacked133 .right133{border-left:0;border-top:1px solid var(--line)}
