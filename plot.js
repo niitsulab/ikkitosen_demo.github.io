@@ -104,8 +104,8 @@ export class Distribution {
         this.draw();
       } else {
         const closest = this.closest(point);
-        canvas.title = closest ? closest.row.name + '\n'
-          + this.axes.map(key => label(key) + ': ' + closest.row[key]).join('\n') : '';
+        canvas.title = ''; /* R10.2 D11: no hover popup over the data points; values are shown in the Analysis view / Selected values table */
+        canvas.style.cursor = closest ? 'pointer' : '';
       }
     }, {signal});
     canvas.addEventListener('pointerup', () => {
