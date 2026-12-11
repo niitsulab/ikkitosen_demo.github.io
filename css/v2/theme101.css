@@ -49,3 +49,9 @@ body .r7-nh .r7-ic{background:rgba(0,0,0,.28);color:#fff;border:0}
 
 /* R10.2 D18: the Graph height setting must reach the plot (ui143.css capped .plot-holder at 220px with !important) */
 .somato143 #somaDetails143 .soma-analysis>.plot-holder{height:var(--graph-h,220px)!important;min-height:120px}
+
+/* R10.2 D01: nothing is cut off at Font Scale 125-140% */
+#serverTopologyFs,#serverTrajectoryFs{white-space:normal;line-height:1.25;min-width:0;flex:1 1 40%}
+#serverTopologyFs,#serverTrajectoryFs{overflow-wrap:anywhere}
+.labels .mol-label{max-width:calc(100% - 16px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.sequence-title button{padding-inline:calc(8px * var(--ui-font-scale,1))}
