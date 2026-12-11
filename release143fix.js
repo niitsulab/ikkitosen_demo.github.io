@@ -113,6 +113,8 @@ function renderSystemSettings143(ctrl,host){
   const selectionLabel=make('label','','Atom selection'),selectionInput=make('input');selectionInput.className='full';selectionInput.value=selection.value;selectionLabel.append(selectionInput);
   const sync=()=>{language.value=langSelect.value;group.value=groupSelect.value;selection.value=selectionInput.value;};
   for(const input of [langSelect,groupSelect,selectionInput])input.addEventListener('change',sync,{signal:ctrl.signal});
+  // R10.2 D12: the overlay group takes effect at once (no server round trip needed); the active draw mode is re-applied to re-lay the viewports
+  groupSelect.addEventListener('change',()=>{ctrl.s.groups[sys.id]=+groupSelect.value;ctrl.changed();ctrl.root.querySelector('.toolbar [data-mode].active')?.click();},{signal:ctrl.signal});
   fields.append(langLabel,groupLabel,selectionLabel);
   const row=make('div','row'),submit=make('button','','Apply / add layer');submit.type='button';submit.addEventListener('click',()=>{sync();apply?.click();},{signal:ctrl.signal});row.append(submit);
   const suggestions=card.querySelector('[data-suggest]');if(suggestions)row.append(suggestions);
