@@ -6,7 +6,7 @@ import {operationLog121,operationCapture121,previousBrowser121} from './shell121
 import {preferences120} from './storage120.js';
 import {mountLauncher,transitionStill,finishTransition} from './launcher121.js';
 import {$,esc,api,setConfig,config,toast,status,bootAuth,savedText} from './common.js';
-import {ShowGUN} from './showgun.js?v=7';import {SomaTO} from './somato.js?v=62';
+import {ShowGUN} from './showgun.js?v=7&r=2';import {SomaTO} from './somato.js?v=62';
 import * as v2theme from './core/theme.js';import {prefs} from './core/prefs.js';import {notify} from './core/notify.js';import * as v2ui from './core/ui.js';import {createHooks} from './core/hooks.js';   // E1: new foundation, added last
 
 let product='IkkiTosen',launcherImage=false,launcherSrc='/api/launcher-image';
