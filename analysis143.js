@@ -287,6 +287,7 @@ export function installSomaAnalysis143(ctrl) {
       const pbcs = [];           // PBC report (method, or split-frame warning for raw-coordinate built-ins) of each System's job
       const windows = [];        // E3: the `window` (time range, stride, frames) of each System's job, kept with the combined result
       let resultKind = kind.value;
+      const skipped = [];
       for (const [index, system] of ctrl.systems.entries()) {
         const stride = Math.max(1, Number(find(root, '#analysisStride')?.value) || 1);
         const startText = find(root, '#analysisStart')?.value || '';
@@ -296,7 +297,8 @@ export function installSomaAnalysis143(ctrl) {
         const selection = find(root, '#analysisSelection')?.value || 'protein';
         const fit = find(root, '#analysisFit')?.value || 'all';
         const feature = find(root, '#analysisFeature')?.value || 'all';
-        let job;
+        let job, result;
+        try {
         if (kind.value === 'rmsd') {
           job = await api('/api/somato/rmsd', {sid: system.id, fit, feature, stride, start, end, selection_text: selection, language: system.language});
         } else {
@@ -314,13 +316,18 @@ export function installSomaAnalysis143(ctrl) {
           }
           job = await api('/api/somato/analyze', body);
         }
-        const result = await runJob(job, ctrl.signal, makeJobUI);
+        result = await runJob(job, ctrl.signal, makeJobUI);
+        } catch (error) {   // D19: a condition that was not recorded for this System is skipped; the other Systems are still shown (the shared popup names the unavailable one)
+          if (/not available in the web demo/i.test(String(error?.message || error))) { skipped.push(system.name); continue; }
+          throw error;
+        }
         resultKind = result.kind || resultKind;
         if (result.pbc) pbcs.push({...result.pbc, source_system: result.pbc.system, system: system.id, system_name: system.name});   // r9: the recorded job's own id is provenance only; everything keyed by the public System id
         if (result.window) windows.push({...result.window, source_system: result.window.system, system: system.id, system_name: system.name});
         const rows = result.records || (result.times_ps && result.rmsd ? result.times_ps.map((time, frame) => ({frame, time, time_ps: time, rmsd: result.rmsd[frame]})) : []);
         for (const row of rows) { const raw = String(row.id ?? row.frame ?? all.length); all.push({...row, id: raw.startsWith(system.id + ':') ? raw : `${system.id}:${raw}`, system: system.id, system_name: system.name, system_index136: index}); }   // E3: the built-in RMSD rows already carry '<sid>:<frame>'
       }
+      if (!all.length && skipped.length) throw Error('Not available in the web demo: this condition was not recorded for ' + skipped.join(', '));
       const systems = ctrl.systems.map((system, index) => ({id: system.id, name: system.name, color: colorArray(ctrl.s.systemColors?.[system.id], index)}));
       const combined = await api('/api/analysis143/combine', {kind: resultKind, analysis_title: title, records: all, systems, ...(windows.length ? {windows} : {}), ...(pbcs.length ? {pbc: pbcs} : {})});
       ctrl.showAnalysis(combined, true);
