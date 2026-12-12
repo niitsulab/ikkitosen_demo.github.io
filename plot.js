@@ -242,7 +242,26 @@ export class Distribution {
     const high = values.length ? Math.max(...values) : 1;
     const bins = new Map(), points = [];
     const neutral = light ? [112,126,142] : [91,105,123];
-    rows.forEach((row, index) => {
+    /* D19: time-series min/max envelope. One pixel column per series keeps its lowest, highest, first and last record (plus every picked record), so a 20000-frame
+       trace is drawn as at most ~4 points per column without losing any extreme; zoom/resize recompute it from the full rows. 2-D scatter plots are never thinned. */
+    const inRange = row => { const px = x(row[axes[0]]), py = y(row[axes[1]]); return px >= pad.l && px <= pad.l+plotWidth && py >= pad.t && py <= pad.t+plotHeight; };
+    const eligible = axes.length === 2 && /^(time|time_ps|time_ns|frame)$/.test(axes[0]) && !this.settings.noDecimate && rows.length > 4*Math.max(1,plotWidth);
+    let order = rows.map((_, i) => i), inView = rows.length;
+    if (eligible) {
+      const col = new Map(), keep = new Set(); inView = 0;
+      rows.forEach((row, i) => {
+        if (!inRange(row)) return;
+        inView++;
+        if (this.selected.has(row.id)) { keep.add(i); return; }
+        const k = seriesKey(row)+'|'+Math.floor(x(row[axes[0]])), v = row[axes[1]], b = col.get(k);
+        if (!b) col.set(k, {lo:i, hi:i, first:i, last:i});
+        else { if (v < rows[b.lo][axes[1]]) b.lo = i; if (v > rows[b.hi][axes[1]]) b.hi = i; b.last = i; }
+      });
+      for (const b of col.values()) { keep.add(b.lo); keep.add(b.hi); keep.add(b.first); keep.add(b.last); }
+      order = [...keep].sort((p, q) => p-q);
+    }
+    order.forEach(index => {
+      const row = rows[index];
       const px = x(row[axes[0]]);
       let py;
       if (axes.length === 2) py = y(row[axes[1]]);
@@ -282,6 +301,7 @@ export class Distribution {
       ticks:{x:makeTicks(extent.x[0],extent.x[1],{target:Math.max(2,Math.min(8,Math.round(plotWidth/70))),integer:isIntegerData(rows,axes[0])}),
              y:axes.length===2?makeTicks(extent.y[0],extent.y[1],{target:Math.max(2,Math.min(8,Math.round(plotHeight/36))),integer:isIntegerData(rows,axes[1])}):[]},
       plotWidth,plotHeight,points,groups:[...groups.values()],
+      decimation:{eligible, original:rows.length, inView, rendered:points.length},
       settings:{...this.settings}
     };
   }
@@ -295,7 +315,9 @@ export class Distribution {
     canvas.height = Math.round(height*dpr);
     const ctx = this.ctx;
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    const t0 = performance.now();
     const state = this.makeState(width,height);
+    this.decimation = {...state.decimation, stateMs:performance.now()-t0, plotWidth:state.plotWidth, plotHeight:state.plotHeight};
     this.state = state;
     this.pad = state.pad;
     this.pw = state.plotWidth;
