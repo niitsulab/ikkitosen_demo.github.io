@@ -58,7 +58,7 @@ export function enhanceShowGUN121(ctrl){
     (pointerup / pointercancel / lostpointercapture / blur / buttons==0). Listeners are bound once per controller (ctrl.signal). */
  const dockMin=()=>parseFloat(getComputedStyle(dock).minHeight)||150;
  const dockMax=()=>{let fixed=6;for(const k of center.children){if(k===dock||k===divider)continue;const cs=getComputedStyle(k);if(cs.display==='none'||cs.position==='absolute')continue;fixed+=(parseFloat(cs.flexShrink)>0&&cs.minHeight!=='auto')?(parseFloat(cs.minHeight)||0):k.offsetHeight}return Math.max(dockMin(),center.clientHeight-fixed)};
- const defaultDock=()=>Math.round(Math.min(640,Math.max(300,innerHeight*.52)));
+ const defaultDock=()=>Math.round(Math.min(640,Math.max(300,innerHeight*(innerHeight<700?.6:.52))));
  const clampDock=h=>Math.max(dockMin(),Math.min(dockMax(),h));
  ctrl.dockInfo121=()=>({min:dockMin(),max:dockMax(),pref:s.analysisHeight121,dragging:!!drag,h:dock.getBoundingClientRect().height,ch:center.clientHeight});
  function applyDock(){if(dock.classList.contains('domains-off124'))return;center.classList.toggle('r7-compact',center.clientHeight<560);dock.style.height=clampDock(s.analysisHeight121||defaultDock())+'px';resizePlots()}

@@ -408,3 +408,12 @@ body[data-theme="light"] :is(.somato142,.somato143) #loadProgress114 {
 .soma-analysis>#somaVariables{order:1}.soma-analysis>.soma-system-legend137{order:2}.soma-analysis>.plot-holder{order:3;height:clamp(120px,calc(var(--soma-detail-height,340px) - 210px),220px)!important;min-height:120px}
 .soma-analysis>.radius-holder110{order:4}.soma-analysis>.graph-actions{order:5}.soma-analysis>.analysis-window{order:6}.soma-analysis>.soma-frame-picker142{order:7}.soma-analysis>#graphSizeBar{order:8}
 .soma-registry10 [data-r=info]{flex-basis:100%;font-size:calc(11px * var(--ui-font-scale,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* R10.2 PLOT-02: short viewports (center < 560 px) - compact chrome so a single structure plot keeps >= 180 px */
+.release133 .r7-compact .structure-plot-title133{min-height:20px;padding:2px 9px}
+.release133 .r7-compact .structure-plot-pane133 #variableTabs{min-height:26px;padding:1px 6px}
+.release133 .r7-compact .structure-plot-pane133 #variableTabs button{min-height:20px;padding:1px 7px}
+[data-app="showgn"] .r7-compact .structure-plot-pane133 .axis-bar{flex-wrap:nowrap;overflow-x:auto;gap:0 var(--sp-3);padding:1px var(--sp-3)}
+[data-app="showgn"] .r7-compact .structure-plot-pane133 .axis-bar select,[data-app="showgn"] .r7-compact .structure-plot-pane133 .axis-bar input[type=number]{min-height:20px}
+[data-app="showgn"] .r7-compact .structure-plot-pane133 .axis-bar button{min-height:22px}
+.release133 .r7-compact .structure-plot-pane133 .plot-tools{min-height:0;padding-block:0}
