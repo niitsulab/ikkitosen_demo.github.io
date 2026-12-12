@@ -4,7 +4,7 @@ import {installSomaE3} from './somato/e23.js';
 import {enhanceSomaTO143} from './release143fix.js';
 import {enhanceSomaTO142} from './release142fix.js';
 import {enhanceSomaTO141} from './release141fix.js';
-import {enhanceSomaTO138} from './release138.js';
+import {enhanceSomaTO138} from './release138.js?r=3';
 import {enhanceSomaTO137} from './release137.js';
 import {enhanceSomaTO136} from './release136.js';
 import {installDisplay127} from './display127.js';

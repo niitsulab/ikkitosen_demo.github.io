@@ -1,6 +1,6 @@
 import {$} from './common.js';
 import {enhanceImport120} from './import120.js';
-import {enhanceEnsemble120} from './ensemble120.js?v=62';
+import {enhanceEnsemble120} from './ensemble120.js?v=62&r=3';
 export function enhanceShowGUN120(ctrl){
  enhanceImport120(ctrl);
  const toolbar=ctrl.root.querySelector('.center>.toolbar'),axis=$('galleryAxes117'),gallery=toolbar.querySelector('[data-view="gallery"]'),xyz=$('galleryXYZ117');
