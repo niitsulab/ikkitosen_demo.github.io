@@ -4,31 +4,31 @@ import {installLipidNotice,installVideoExportNotice} from './core/lipid_notice.j
 import {installConsole127} from './console127.js';
 import {operationLog121,operationCapture121,previousBrowser121} from './shell121.js';
 import {preferences120} from './storage120.js';
-import {mountLauncher,transitionStill,finishTransition} from './launcher121.js';
+import {mountLauncher,mountReturnOpening,waitOpeningDeadline,OPENING_DELAY_MS,transitionStill,finishTransition} from './launcher121.js';
 import {$,esc,api,setConfig,config,toast,status,bootAuth,savedText} from './common.js';
 import {ShowGUN} from './showgun.js?v=7&r=3';import {SomaTO} from './somato.js?v=62&r=3';
 import * as v2theme from './core/theme.js';import {prefs} from './core/prefs.js';import {notify} from './core/notify.js';import * as v2ui from './core/ui.js';import {createHooks} from './core/hooks.js';   // E1: new foundation, added last
 
 let product='IkkiTosen',launcherImage=false,launcherSrc='/api/launcher-image';
-let launcherController=null;
+let launcherController=null,pendingDemoState=null;
 installAriaSync101();installFontScale();installLipidNotice();installVideoExportNotice();document.getElementById('dialogClose')?.addEventListener('click',()=>document.getElementById('dialog').close());   // was an inline onclick: blocked by the Content-Security-Policy (B-22)
 let controller=null,current='home',revision=0,homeState={theme:'dark'},saveTimer=null,saveQueue=Promise.resolve(),transitioning=false;
 const clientId115=(globalThis.crypto?.randomUUID?.()||('browser-'+Math.random().toString(36).slice(2)));let heartbeat115=null;
-function renderHome(){
+function renderHome(settled=false){
  controller=null;document.body.classList.add('launcher-home');$('brandName').textContent='IkkiTosen';$('brandSubtitle').textContent='MOLECULAR WORKBENCH';document.title='IkkiTosen';
- launcherController?.dispose();launcherController=mountLauncher($('app'),launcherSrc,switchTo);
+ launcherController?.dispose();launcherController=mountLauncher($('app'),launcherSrc,switchTo,{settled});
  $('workspaceTitle').textContent='Choose your workspace';$('switchButton').hidden=true;$('resourceStatus').textContent='';status('Choose ShowGN or SomaTO.');applyTheme();
 }
 function showSwitchTransition(target){if(product!=='IkkiTosen'||target==='home')return null;return transitionStill(target,launcherSrc)}
 function finishSwitchTransition(o){finishTransition(o)}
 
 function moduleLoading124(target){
- let host=document.getElementById('moduleLoading124');if(!host){host=document.createElement('div');host.id='moduleLoading124';host.className='module-loading124';document.body.append(host)}
+ document.getElementById('moduleLoading124')?.remove();let host=document.createElement('div');host.id='moduleLoading124';host.className='module-loading124';document.body.append(host);
  const name=target==='showgun'?'ShowGN':target==='somato'?'SomaTO':'IkkiTosen';host.innerHTML=`<div class="module-loading-card124"><b>Loading ${name}…</b><small>Restoring view, selection and local analysis state</small><div class="module-loading-line124"></div></div>`;requestAnimationFrame(()=>host.classList.add('active'));return {host,start:performance.now()};
 }
 async function closeModuleLoading124(x){if(!x)return;const wait=0;if(wait)await new Promise(r=>setTimeout(r,wait));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));x.host.classList.remove('active');setTimeout(()=>x.host?.remove(),180);}
 function setModeChrome(target){document.body.classList.toggle('mode-showgun',target==='showgun');document.body.classList.toggle('mode-somato',target==='somato');if(target==='home'){document.body.classList.remove('mode-showgun','mode-somato');return}const b=$('switchButton');if(b){b.classList.toggle('switch-to-soma107',target==='showgun');b.classList.toggle('switch-to-showgun107',target==='somato');b.innerHTML=target==='showgun'?'<span class="switch-icon107">⇄</span> SomaTO':'<span class="switch-icon107">⇄</span> ShowGN';b.setAttribute('aria-label',target==='showgun'?'Switch to SomaTO':'Switch to ShowGN');b.title=b.getAttribute('aria-label');}}
-function state(){return controller?controller.serialize():homeState}
+function state(){return controller?controller.serialize():pendingDemoState??homeState}
 function applyTheme(){const eff=v2theme.apply();controller?.setTheme(eff);}   // E1: the preference (System / Light / Dark) lives in core/prefs, not in the module state
 function scheduleSave(){if(transitioning)return;v2ui.setSaveBadge('dirty');clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNow().catch(()=>{}),650)}   // saveNow reports failures itself (error notification, never auto-dismissed)
 function saveNow(){clearTimeout(saveTimer);const module=current;saveQueue=saveQueue.catch(()=>{}).then(async()=>{if(module!==current||transitioning)return;v2ui.setSaveBadge('saving');try{const result=await api('/api/session/'+module,{state:state(),revision});revision=result.revision;v2ui.setSaveBadge('saved');prefs.flush()}catch(e){v2ui.setSaveBadge('failed');const conflict=/revision/i.test(e.message);notify.error(conflict?'Another window saved newer state. Reload to continue.':'Save failed: '+e.message,{key:'save-failed',action:conflict?{label:'Reload',run:()=>location.reload()}:{label:'Retry',run:()=>saveNow().catch(()=>{})}});throw e}});return saveQueue;}
@@ -45,22 +45,43 @@ function resume126(c){
 async function switchTo(target){
  if(transitioning||(target===current&&(!controller||!controller.closed)))return;
  if(controller?.movieRunning||controller?.exporting127){toast('Finish or cancel the active export before switching.');return;}
- const loading=target==='home'?null:moduleLoading124(target);transitioning=true;$('switchButton').setAttribute('aria-busy','true');clearTimeout(saveTimer);
+ let loading=null,opening=null,openingDeadline=null,returnAfterConfirm=false;transitioning=true;
+ const beginOpening=()=>{
+  if(product!=='IkkiTosen')return;
+  if(current==='home'&&launcherController&&target!=='home')opening=launcherController.begin(target);
+  else if(target==='home'&&current!=='home')opening=mountReturnOpening(current);
+  if(opening)openingDeadline=performance.now()+OPENING_DELAY_MS;
+ };
+ beginOpening();if(!opening&&target!=='home')loading=moduleLoading124(target);$('switchButton').setAttribute('aria-busy','true');clearTimeout(saveTimer);
  let switchingFrom=current;
  try{
   controller?.pause();if(controller?.pending)await controller.pending;
   await saveQueue.catch(()=>{});
   const server=await api('/api/status');
-  if(server.busy){if(!(await ask('Cancel the active compute task before switching?',{title:'Compute task running',confirm:'Cancel task and switch',cancel:'Keep running'})))return;await api('/api/jobs/cancel',{});}
+  if(server.busy){if(opening){opening.cancel();opening=null;openingDeadline=null;}if(!(await ask('Cancel the active compute task before switching?',{title:'Compute task running',confirm:'Cancel task and switch',cancel:'Keep running'})))return;await api('/api/jobs/cancel',{});beginOpening();}
   const oldState=state();
-  const result=await api('/api/switch',{current,target,state:oldState,revision});
+  if(openingDeadline!==null)await waitOpeningDeadline(openingDeadline);
+  if(target!=='home'&&!loading)loading=moduleLoading124(target);
+  let result=await api('/api/switch',{current,target,state:oldState,revision});
   if(controller){retained126.set(current,controller);park126(controller);}controller=null;
   launcherController?.dispose();launcherController=null;
-  current=target;revision=result.session.revision;
+  current=target;revision=result.session.revision;pendingDemoState=null;
   if(target==='home'){
-   homeState={theme:document.body.dataset.theme||'dark',...result.session.state};renderHome();setModeChrome('home');
+   homeState={theme:document.body.dataset.theme||'dark',...result.session.state};renderHome(true);setModeChrome('home');
   }else{
    document.body.classList.remove('launcher-home');setModeChrome(target);
+   // Arrive at the selected workspace on the actual 2.5-second switch. A
+   // first entry still requires the original demo data confirmation before
+   // any controller is constructed or dataset is applied to the workspace.
+   if(switchingFrom==='home'&&opening&&typeof window.IKKI_DEMO_CONFIRM_LOAD==='function'){
+    pendingDemoState=result.session.state||{};
+    const arrive=()=>{const name=target==='showgun'?'ShowGN':'SomaTO';$('brandName').textContent=name;$('brandSubtitle').textContent='IKKITOSEN / MOLECULAR WORKBENCH';$('workspaceTitle').textContent=name+' / Demo data';$('switchButton').hidden=false;document.title='IkkiTosen / '+name;history.replaceState(null,'',window.location.href.split('#')[0]+'#'+target);const h=document.createElement('div');h.className='home';h.dataset.demoAwaitingConfirmation='true';const t=document.createElement('h1');t.textContent=name;const p=document.createElement('p');p.textContent='Review the demo dataset and confirm Load to open the workbench.';h.append(t,p);$('app').replaceChildren(h);status('Waiting for demo data confirmation.');};
+    arrive();if(loading){await closeModuleLoading124(loading);loading=null;}
+    const choice=await window.IKKI_DEMO_CONFIRM_LOAD(target);
+    if(!choice){returnAfterConfirm=true;return;}
+    if(choice!==target){result=await api('/api/switch',{current,target:choice,state:pendingDemoState,revision});target=choice;current=target;revision=result.session.revision;pendingDemoState=result.session.state||{};setModeChrome(target);arrive();}
+    pendingDemoState=null;
+   }
    const name=target==='showgun'?'ShowGN':'SomaTO';
    $('workspaceTitle').textContent=target==='showgun'?'ShowGN / Protein design overview':'SomaTO / Molecular trajectories';
    $('switchButton').hidden=product!=='IkkiTosen';$('brandName').textContent=name;
@@ -81,10 +102,10 @@ async function switchTo(target){
   // Never strand the application behind disabled Home buttons after a failed init.
   toast(e.message);status('Workspace could not open: '+e.message);
   if(controller&&!retained126.has(current)){try{controller.dispose()}catch{}}
-  controller=null;current='home';
+  controller=null;current='home';pendingDemoState=null;
   try{const s=await api('/api/session/home');revision=s.revision;homeState={theme:'dark',...s.state};}catch{}
   renderHome();setModeChrome('home');
- }finally{transitioning=false;$('switchButton').removeAttribute('aria-busy');await closeModuleLoading124(loading);}
+ }finally{if(opening){opening.finish();if(current===switchingFrom)opening.cancel();}transitioning=false;$('switchButton').removeAttribute('aria-busy');await closeModuleLoading124(loading);if(returnAfterConfirm)queueMicrotask(()=>switchTo('home'));}
 }
 $('homeButton').onclick=()=>{if(product==='IkkiTosen')switchTo('home')};$('switchButton').onclick=()=>switchTo(current==='showgun'?'somato':'showgun');$('themeButton').onclick=()=>{v2theme.cycle();if(!controller)homeState.theme=v2theme.effective();applyTheme();scheduleSave()};
 async function showLog115(){return operationLog121()}

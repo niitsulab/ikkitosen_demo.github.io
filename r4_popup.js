@@ -32,7 +32,7 @@
 <p>For several structures and analysis plots at the same time a large monitor (1920 x 1080 or more) is recommended. Smaller screens still work: use the Panels buttons and the plot Style menu to give the 3D view or one plot more room.</p>`
     }
   };
-  let modal, active = 'adk', pending = null, confirmed = false, loading = false;
+  let modal, active = 'adk', pending = null, confirmed = false, loading = false, arrivalResolve = null;
   const css = document.createElement('style');
   css.textContent = '.r4back{position:fixed;inset:0;background:#0009;z-index:99999;display:flex;align-items:center;justify-content:center}.r4box{background:#0f1726;color:#d7deea;border:1px solid #2a3a55;border-radius:10px;width:min(960px,94vw);max-height:92vh;display:flex;flex-direction:column;font:13px/1.5 system-ui,sans-serif}.r4head{padding:12px 18px;border-bottom:1px solid #2a3a55;font-weight:600;font-size:15px}.r4tabs{display:flex;gap:6px;padding:8px 18px 0}.r4tabs button{background:#16223a!important;color:#b9c6dd!important;opacity:1!important;border:1px solid #2a3a55;border-radius:6px 6px 0 0;padding:6px 12px;cursor:pointer}.r4tabs button.on{background:#223760!important;color:#fff!important}.r4body{padding:10px 18px;overflow:auto;flex:1}.r4body h4{margin:12px 0 4px;color:#9fc2ff}.r4body img{max-width:100%;border:1px solid #2a3a55;border-radius:6px;background:#0b1220}.r4seq{white-space:pre-wrap;word-break:break-all;background:#0b1220;padding:6px 8px;border-radius:6px;font-size:11px}.r4flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.r4flow span{background:#16223a;border:1px solid #2f4468;border-radius:6px;padding:5px 8px;text-align:center}.r4flow small{color:#93a4c0}.r4note{color:#93a4c0;font-size:12px}.r4foot{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid #2a3a55}.r4foot .st{flex:1;color:#93a4c0;font-size:12px}.r4foot button{padding:7px 16px;border-radius:6px;border:1px solid #3a4f78;background:#16223a!important;color:#dbe6ff!important;opacity:1!important;cursor:pointer}.r4foot button.go{background:#2c5bd0!important;border-color:#4a76e8;color:#fff!important}.r4foot button:disabled{opacity:.5;cursor:default}';
   css.textContent += '.r4foot .st.err{color:#ff8f8f}.r4img{overflow:hidden;border:1px solid #2a3a55;border-radius:6px;background:#0b1220}.r4img img{display:block;width:100%;border:0;border-radius:0}[data-theme="light"] .r4back{background:#2a334466}[data-theme="light"] .r4box{background:#fff;color:#1c2433;border-color:#c7d0de}[data-theme="light"] .r4head,[data-theme="light"] .r4foot{border-color:#d5dcea}[data-theme="light"] .r4tabs button{background:#eef2f9!important;color:#34425a!important;border-color:#c7d0de}[data-theme="light"] .r4tabs button.on{background:#dbe6ff!important;color:#0f2a66!important}[data-theme="light"] .r4body h4{color:#2a5db0}[data-theme="light"] .r4seq,[data-theme="light"] .r4body img,[data-theme="light"] .r4img{background:#f4f6fb;border-color:#c7d0de}[data-theme="light"] .r4flow span{background:#eef2f9;border-color:#c7d0de}[data-theme="light"] .r4flow small,[data-theme="light"] .r4note,[data-theme="light"] .r4foot .st{color:#53627c}[data-theme="light"] .r4foot button{background:#eef2f9!important;color:#1c2433!important;border-color:#b6c2d8}[data-theme="light"] .r4foot button.go{background:#2c5bd0!important;color:#fff!important;border-color:#2c5bd0}[data-theme="light"] .r4foot .st.err{color:#b3261e}';
@@ -56,7 +56,7 @@ document.head.append(css);
     modal.querySelector('.r4body').innerHTML = (d.crop ? '<div class="r4img" style="aspect-ratio:' + d.crop + '"><img alt="structures contained in the demo" src="' + d.img + '"></div><p class="r4note">' + d.caption + '</p>' : '<img alt="structures contained in the demo" src="' + d.img + '">') + d.body;
     modal.querySelector('.go').textContent = 'Load Demo Data (' + d.app + ')';
   }
-  function close() { if (loading) return; modal?.remove(); modal = null; pending = null; }
+  function close() { if (loading) return; modal?.remove(); modal = null; pending = null; if(arrivalResolve){const resolve=arrivalResolve;arrivalResolve=null;resolve(null);} }
   function open(k) {
     active = k; if (modal) modal.remove();
     modal = document.createElement('div'); modal.className = 'r4back'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Demo data information');
@@ -65,12 +65,14 @@ document.head.append(css);
     modal.querySelectorAll('.r4tabs button').forEach(b => b.onclick = () => { active = b.dataset.k; render(); });
     modal.querySelector('.cancel').onclick = close;
     modal.onclick = e => { if (e.target === modal) close(); };
-    modal.querySelector('.go').onclick = () => { if (loading) return; if (modal.querySelector('.go').dataset.retry) { prefetch(); return; } loading = true; modal.querySelector('.go').disabled = true; st().textContent = 'Loading...'; const btn = document.querySelector(H[active].btn); confirmed = true; modal.remove(); modal = null; loading = false; if (btn) btn.click(); else confirmed = false; };
+    modal.querySelector('.go').onclick = () => { if (loading) return; if (modal.querySelector('.go').dataset.retry) { prefetch(); return; } loading = true; modal.querySelector('.go').disabled = true; st().textContent = 'Loading...'; const btn = document.querySelector(H[active].btn); confirmed = true; modal.remove(); modal = null; loading = false; if(arrivalResolve){const resolve=arrivalResolve;arrivalResolve=null;confirmed=false;resolve(active==='cctm'?'somato':'showgun');return;} if (btn) btn.click(); else confirmed = false; };
     prefetch(); modal.querySelector('.go').focus();
   }
+  window.IKKI_DEMO_CONFIRM_LOAD=target=>new Promise(resolve=>{if(modal)close();arrivalResolve=resolve;open(target==='somato'?'cctm':'adk');});
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal) close(); });
   document.addEventListener('click', e => {
     const b = e.target.closest?.('#enterShowGUN,#enterSomaTO'); if (!b) return;
+    if (b.classList.contains('opening-hit321')) return; // New opening animates before the existing explicit confirmation.
     if (confirmed) { confirmed = false; return; }
     e.stopImmediatePropagation(); e.preventDefault(); open(b.id === 'enterSomaTO' ? 'cctm' : 'adk');
   }, true);
