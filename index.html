@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="ikki-public-mode" content="coming-soon-v1">
+  <meta name="ikki-public-mode" content="coming-soon-v2">
   <title>IkkiTosen</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <style>
@@ -12,7 +12,10 @@
     html, body { margin: 0; background: #02060b; color: #f5f3ee; }
     body { font-family: system-ui, sans-serif; }
     main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
-    .launcher { display: block; width: min(100vw, calc(100vh * 16 / 9)); width: min(100vw, calc(100svh * 16 / 9)); height: auto; user-select: none; }
+    .opening-fit { position: relative; width: min(100vw, calc(100vh * 1200 / 620)); width: min(100vw, calc(100svh * 1200 / 620)); aspect-ratio: 1200 / 620; overflow: hidden; user-select: none; }
+    .opening-art { position: absolute; inset: 0; pointer-events: none; }
+    .launcher { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+    .launcher[hidden] { display: none; }
     dialog { width: min(27rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: clamp(1.25rem, 5vw, 2rem); border: 1px solid #7e93a6; border-radius: .9rem; background: #101923; color: #f5f3ee; text-align: center; box-shadow: 0 1rem 3rem #0009; }
     dialog::backdrop { background: #02060b9c; }
     .eyebrow { margin: 0 0 .6rem; color: #b5c5d4; font-size: .75rem; letter-spacing: .22em; }
@@ -26,7 +29,10 @@
 <body>
   <!-- Public holding page only. The interactive workbench assets are not loaded here. -->
   <main aria-label="IkkiTosen start screen">
-    <img id="launcher" class="launcher" src="assets/launcher.png" alt="IkkiTosen Molecular Workbench. ShowGN on the left and SomaTO on the right." draggable="false" fetchpriority="high">
+    <div class="opening-fit" role="img" aria-label="IkkiTosen Molecular Workbench. ShowGN and SomaTO are coming soon.">
+      <img id="launcher" class="launcher" src="assets/launcher.png" alt="" draggable="false" fetchpriority="high">
+      <div id="opening-art" class="opening-art" aria-hidden="true"></div>
+    </div>
   </main>
   <dialog id="release-notice" aria-labelledby="release-title" aria-describedby="release-message">
     <p class="eyebrow">IKKITOSEN</p>
@@ -38,7 +44,6 @@
   <noscript><p class="fallback">Coming Soon. This site is under construction. Please check back for the full version of IkkiTosen.</p></noscript>
   <script>
     (() => {
-      const art = document.getElementById('launcher');
       const notice = document.getElementById('release-notice');
       let queued = false;
       const afterPreview = () => {
@@ -46,12 +51,31 @@
         queued = true;
         window.setTimeout(() => notice.showModal(), 7000);
       };
-      if (art.complete) afterPreview();
-      else {
-        art.addEventListener('load', afterPreview, { once: true });
-        art.addEventListener('error', afterPreview, { once: true });
-      }
+      document.addEventListener('ikki-preview-ready', afterPreview, { once: true });
+      window.addEventListener('load', () => window.setTimeout(afterPreview, 250), { once: true });
     })();
+  </script>
+  <script type="module">
+    import { mountOpeningArt } from './opening_art321.js';
+    const host = document.getElementById('opening-art');
+    const shadow = host.attachShadow({mode:'open'});
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = './opening_scene321.css';
+    const root = document.createElement('main'); root.id = 'opening';
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) root.classList.add('opening-settled');
+    const previews = document.createElement('div'); previews.id = 'previews'; root.append(previews);
+    let engine;
+    const init = () => {
+      if (engine) return;
+      engine = mountOpeningArt(root, {settled:reduced, reduced});
+      document.getElementById('launcher').hidden = true;
+      document.dispatchEvent(new Event('ikki-preview-ready'));
+    };
+    css.addEventListener('load', init, {once:true});
+    shadow.append(css,root);
+    if (css.sheet) init();
+    window.addEventListener('pagehide', e => {if (!e.persisted) engine?.dispose();}, {once:true});
+    // Holding page: intentionally no module buttons, click routes, API, or data loading.
   </script>
 </body>
 </html>
