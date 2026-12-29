@@ -49,7 +49,7 @@
       const afterPreview = () => {
         if (queued) return;
         queued = true;
-        window.setTimeout(() => notice.showModal(), 7000);
+        window.setTimeout(() => notice.showModal(), 10000);
       };
       document.addEventListener('ikki-preview-ready', afterPreview, { once: true });
       window.addEventListener('load', () => window.setTimeout(afterPreview, 250), { once: true });
